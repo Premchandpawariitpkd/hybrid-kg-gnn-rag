@@ -1,0 +1,178 @@
+{
+  "module": "ADC",
+  "description": "Analog-to-Digital Converter module for reading analog signals in an embedded system",
+  "files": [
+    {
+      "name": "main.c",
+      "type": "source",
+      "description": "Entry point of the program, initializes ADC and calls ADC functions",
+      "includes": ["adc.h"],
+      "functions_called": ["adc_init", "adc_read"],
+      "variables_used": ["adc_value"],
+      "content": {
+        "functions": [
+          {
+            "name": "main",
+            "description": "Main function that initializes ADC and reads values",
+            "calls": ["adc_init", "adc_read"],
+            "uses_variables": ["adc_value"]
+          }
+        ]
+      }
+    },
+    {
+      "name": "adc.c",
+      "type": "source",
+      "description": "Implementation of ADC functions (initialization and reading)",
+      "includes": ["adc.h"],
+      "functions_defined": [
+        {
+          "name": "adc_init",
+          "description": "Initializes the ADC module with configured settings",
+          "uses_macros": ["ADC_RESOLUTION", "ADC_CHANNEL"]
+        },
+        {
+          "name": "adc_read",
+          "description": "Reads an analog value and converts it to digital",
+          "uses_variables": ["adc_value"],
+          "modifies_variables": ["adc_value"]
+        }
+      ],
+      "variables_defined": [
+        {
+          "name": "adc_value",
+          "type": "int",
+          "description": "Global variable to store the latest ADC reading"
+        }
+      ]
+    },
+    {
+      "name": "adc.h",
+      "type": "header",
+      "description": "Header file declaring ADC functions and variables",
+      "includes": ["adc_config.h"],
+      "functions_declared": ["adc_init", "adc_read"],
+      "variables_declared": [
+        {
+          "name": "adc_value",
+          "type": "int",
+          "description": "External declaration of ADC value variable"
+        }
+      ]
+    },
+    {
+      "name": "adc_config.h",
+      "type": "header",
+      "description": "Configuration macros for the ADC module",
+      "macros_defined": [
+        {
+          "name": "ADC_RESOLUTION",
+          "value": "12",
+          "description": "Defines ADC resolution in bits"
+        },
+        {
+          "name": "ADC_CHANNEL",
+          "value": "0",
+          "description": "Defines ADC channel to read from"
+        },
+        {
+          "name": "ADC_REFERENCE_VOLTAGE",
+          "value": "5.0",
+          "description": "Defines ADC reference voltage in volts"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "from": "main.c",
+      "to": "adc.h",
+      "type": "includes"
+    },
+    {
+      "from": "adc.c",
+      "to": "adc.h",
+      "type": "includes"
+    },
+    {
+      "from": "adc.h",
+      "to": "adc_config.h",
+      "type": "includes"
+    },
+    {
+      "from": "adc.h",
+      "to": "adc_init",
+      "type": "declares_function"
+    },
+    {
+      "from": "adc.h",
+      "to": "adc_read",
+      "type": "declares_function"
+    },
+    {
+      "from": "adc.h",
+      "to": "adc_value",
+      "type": "declares_variable"
+    },
+    {
+      "from": "adc.c",
+      "to": "adc_init",
+      "type": "defines_function"
+    },
+    {
+      "from": "adc.c",
+      "to": "adc_read",
+      "type": "defines_function"
+    },
+    {
+      "from": "adc.c",
+      "to": "adc_value",
+      "type": "defines_variable"
+    },
+    {
+      "from": "main.c",
+      "to": "adc_init",
+      "type": "calls_function"
+    },
+    {
+      "from": "main.c",
+      "to": "adc_read",
+      "type": "calls_function"
+    },
+    {
+      "from": "main.c",
+      "to": "adc_value",
+      "type": "uses_variable"
+    },
+    {
+      "from": "adc_read",
+      "to": "adc_value",
+      "type": "modifies_variable"
+    },
+    {
+      "from": "adc_init",
+      "to": "ADC_RESOLUTION",
+      "type": "uses_macro"
+    },
+    {
+      "from": "adc_init",
+      "to": "ADC_CHANNEL",
+      "type": "uses_macro"
+    },
+    {
+      "from": "adc_config.h",
+      "to": "ADC_RESOLUTION",
+      "type": "defines_macro"
+    },
+    {
+      "from": "adc_config.h",
+      "to": "ADC_CHANNEL",
+      "type": "defines_macro"
+    },
+    {
+      "from": "adc_config.h",
+      "to": "ADC_REFERENCE_VOLTAGE",
+      "type": "defines_macro"
+    }
+  ]
+}
