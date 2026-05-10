@@ -1,0 +1,78 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Checkpoints and model weights (too large for GitHub without LFS)
+gnn/checkpoints_*/
+gnn/checkpoint/
+gnn/temp_checkpoints/
+*.ckpt
+*.pt
+*.bin
+*.safetensors
+
+# NumPy binary (entity embeddings — regenerated at startup)
+data/entity_embeddings.npy
+
+# Proprietary engineering data — DO NOT COMMIT
+# Only sample_entity.json and README.md are tracked in ADC_cleaned/
+ADC_cleaned/_*.json
+ADC_cleaned/Adc_Info.json
+
+# Proprietary training/evaluation data — DO NOT COMMIT
+# Only README.md is tracked in data/
+data/train.json
+data/dev.json
+data/test.json
+data/entities.txt
+data/relations.txt
+data/vocab.txt
+data/entity_meta.json
+data/entity_names.json
+data/kg_adj_index.json
+data/entity_embeddings.npy
+data/domain_summary.json
+data/stats.json
+data/qa_pairs_*.json
+data/new_eval_200_*.json
+evaluation/results.json
+evaluation/cache.jsonl
+
+# Credentials
+.env                 # contains your API key — NEVER commit this
+# .env.example is intentionally tracked (safe template)
+ca-bundle.crt
+*.crt
+*.pem
+*.key
+.env
+
+# IDE / OS
+.vscode/
+.idea/
+*.DS_Store
+Thumbs.db
+
+# Logs and output
+*.log
+*.out
+*.txt.bak
+__pycache__/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Evaluation cache
+evaluation/cache.jsonl

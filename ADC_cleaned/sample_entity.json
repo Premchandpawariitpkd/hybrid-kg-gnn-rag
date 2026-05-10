@@ -1,0 +1,41 @@
+[
+  {
+    "guid": "AABBCC01",
+    "name": "SampleComponent",
+    "shortName": "SampleComp",
+    "description": "A synthetic sample component for pipeline testing. Replace with real engineering data.",
+    "asilLevel": "ASIL-B",
+    "type": "Component",
+    "relations": [
+      {
+        "relationType": "HAS_INTERFACE",
+        "targetGuid": "AABBCC02",
+        "targetName": "SampleInterface"
+      }
+    ]
+  },
+  {
+    "guid": "AABBCC02",
+    "name": "SampleInterface",
+    "shortName": "SampleIf",
+    "description": "A synthetic sample interface. Replace with real engineering data.",
+    "asilLevel": "ASIL-A",
+    "type": "Interface",
+    "relations": []
+  },
+  {
+    "guid": "AABBCC03",
+    "name": "SampleFunction",
+    "shortName": "SampleFn",
+    "description": "A synthetic sample function that processes sensor data.",
+    "asilLevel": "ASIL-D",
+    "type": "Function",
+    "relations": [
+      {
+        "relationType": "CALLS",
+        "targetGuid": "AABBCC01",
+        "targetName": "SampleComponent"
+      }
+    ]
+  }
+]
