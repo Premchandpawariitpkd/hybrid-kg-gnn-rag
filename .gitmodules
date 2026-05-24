@@ -1,0 +1,3 @@
+[submodule "hybrid-kg-gnn-rag"]
+	path = hybrid-kg-gnn-rag
+	url = https://github.com/Premchandpawariitpkd/hybrid-kg-gnn-rag.git
