@@ -45,3 +45,6 @@ Thumbs.db
 # Lock files
 uv.lock
 package-lock.json
+
+# Large model files - stored locally only
+*.ckpt
