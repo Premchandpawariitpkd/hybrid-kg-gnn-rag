@@ -1,0 +1,9 @@
+GNN-RAG paper:
+Title: GNN-RAG: Graph Neural Retrieval for Large Language Model Reasoning
+ArXiv abstract: https://arxiv.org/abs/2405.20139v1
+PDF: https://arxiv.org/pdf/2405.20139v1
+
+ReaRev paper:
+Title: ReaRev: Adaptive Reasoning for Question Answering over Knowledge Graphs
+ArXiv abstract: https://arxiv.org/abs/2210.13650v1
+PDF: https://arxiv.org/pdf/2210.13650v1

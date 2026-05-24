@@ -1,0 +1,28 @@
+[project]
+name = "knowledgegraphs"
+version = "0.1.0"
+description = "Knowledge Graph RAG System for querying structured data"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.28.1",
+    "langchain>=1.1.2",
+    "langchain-openai>=1.1.0",
+    "langchain-community>=0.3.0",
+    "langgraph>=0.2.0",
+    "neo4j>=5.28.2",
+    "neo4j-graphrag>=1.10.1",
+    "pandas>=2.3.3",
+    "pydantic>=2.12.5",
+    "python-dotenv>=1.2.1",
+    "streamlit>=1.40.0",
+    "rank-bm25>=0.2.2",
+]
+
+[project.scripts]
+kg-rag = "main:main"
+kg-rag-web = "streamlit_app:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

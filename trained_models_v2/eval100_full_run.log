@@ -1,0 +1,132 @@
+building word index ...
+Entity: 1569, Relation in KB: 137, Relation in use: 138 
+loading data from C:\Users\VINDRA~1\AppData\Local\Temp\adc_eval100full_duncu9d2/dev.json
+skip set()
+max_facts:  316
+converting global to local entity index ...
+avg local entity:  20.896551724137932
+max local entity:  118
+29 cases in total, 0 cases without query entity, 28 cases with single query entity, 1 cases with multiple query entities
+building word index ...
+Entity: 1569, Relation in KB: 137, Relation in use: 138 
+loading data from C:\Users\VINDRA~1\AppData\Local\Temp\adc_eval100full_duncu9d2/test.json
+skip set()
+max_facts:  316
+converting global to local entity index ...
+avg local entity:  20.896551724137932
+max local entity:  118
+29 cases in total, 0 cases without query entity, 28 cases with single query entity, 1 cases with multiple query entities
+Num Word 0
+Entity: 1569, Relation: 138, Word: 0
+word_dim 768
+Total Params 109482240
+Freezing LM params
+Load ckpt from C:\git-repos\knowledgegraphs\trained_models_v2/adc-ReaRev-simcse-h1.ckpt
+Entity: 1569, Relation: 138, Word: 7489
+Loading pre trained model from C:\git-repos\knowledgegraphs\trained_models_v2/adc-ReaRev-simcse-h1.ckpt
+evaluation.......
+how many eval samples...... 29
+avg_em 0.0
+avg_hits 0.0
+avg_f1 0.0
+avg_precision 0.2413793103448276
+avg_recall 0.0
+{3: 22, 2: 7}
+evaluation.......
+how many eval samples...... 29
+avg_em 0.0
+avg_hits 0.0
+avg_f1 0.0
+avg_precision 0.2413793103448276
+avg_recall 0.0
+{3: 22, 2: 7}
+2026-03-05 19:33:01,565 - root - INFO - PARAMETER----------
+2026-03-05 19:33:01,566 - root - INFO - ALG=bfs
+2026-03-05 19:33:01,566 - root - INFO - BATCH_SIZE=8
+2026-03-05 19:33:01,566 - root - INFO - CHAR2ID=chars.txt
+2026-03-05 19:33:01,566 - root - INFO - CHECKPOINT_DIR=C:\git-repos\knowledgegraphs\trained_models_v2/
+2026-03-05 19:33:01,566 - root - INFO - DATA_EFF=False
+2026-03-05 19:33:01,566 - root - INFO - DATA_FOLDER=C:\Users\VINDRA~1\AppData\Local\Temp\adc_eval100full_duncu9d2/
+2026-03-05 19:33:01,566 - root - INFO - DECAY_RATE=0.0
+2026-03-05 19:33:01,566 - root - INFO - ENTITY2ID=entities.txt
+2026-03-05 19:33:01,566 - root - INFO - ENTITY_DIM=50
+2026-03-05 19:33:01,566 - root - INFO - ENTITY_EMB_FILE=None
+2026-03-05 19:33:01,566 - root - INFO - EPS=0.95
+2026-03-05 19:33:01,566 - root - INFO - EVAL_EVERY=2
+2026-03-05 19:33:01,566 - root - INFO - EXPERIMENT_NAME=adc-eval100full
+2026-03-05 19:33:01,566 - root - INFO - FACT_DROP=0
+2026-03-05 19:33:01,567 - root - INFO - FACT_SCALE=3
+2026-03-05 19:33:01,567 - root - INFO - GRADIENT_CLIP=1.0
+2026-03-05 19:33:01,567 - root - INFO - IS_EVAL=True
+2026-03-05 19:33:01,567 - root - INFO - KG_DIM=100
+2026-03-05 19:33:01,567 - root - INFO - KGE_FROZEN=0
+2026-03-05 19:33:01,567 - root - INFO - LABEL_SMOOTH=0.1
+2026-03-05 19:33:01,567 - root - INFO - LINEAR_DROPOUT=0.2
+2026-03-05 19:33:01,567 - root - INFO - LM=simcse
+2026-03-05 19:33:01,567 - root - INFO - LM_DROPOUT=0.3
+2026-03-05 19:33:01,567 - root - INFO - LM_FROZEN=1
+2026-03-05 19:33:01,567 - root - INFO - LOAD_CKPT_FILE=None
+2026-03-05 19:33:01,567 - root - INFO - LOAD_EXPERIMENT=adc-ReaRev-simcse-h1.ckpt
+2026-03-05 19:33:01,567 - root - INFO - LOG_LEVEL=info
+2026-03-05 19:33:01,567 - root - INFO - LOSS_TYPE=kl
+2026-03-05 19:33:01,567 - root - INFO - LR=0.0005
+2026-03-05 19:33:01,567 - root - INFO - LR_SCHEDULE=False
+2026-03-05 19:33:01,567 - root - INFO - MAX_TRAIN=200000
+2026-03-05 19:33:01,567 - root - INFO - MODEL_NAME=ReaRev
+2026-03-05 19:33:01,568 - root - INFO - NAME=webqsp
+2026-03-05 19:33:01,568 - root - INFO - NORM_REL=False
+2026-03-05 19:33:01,568 - root - INFO - NORMALIZED_GNN=False
+2026-03-05 19:33:01,568 - root - INFO - NUM_EPOCH=100
+2026-03-05 19:33:01,568 - root - INFO - NUM_GNN=4
+2026-03-05 19:33:01,568 - root - INFO - NUM_INS=3
+2026-03-05 19:33:01,568 - root - INFO - NUM_ITER=2
+2026-03-05 19:33:01,568 - root - INFO - POS_EMB=False
+2026-03-05 19:33:01,568 - root - INFO - Q_TYPE=seq
+2026-03-05 19:33:01,568 - root - INFO - REL_WORD_IDS=rel_word_idx.npy
+2026-03-05 19:33:01,568 - root - INFO - RELATION2ID=relations.txt
+2026-03-05 19:33:01,568 - root - INFO - RELATION_EMB_FILE=None
+2026-03-05 19:33:01,568 - root - INFO - RELATION_WORD_EMB=True
+2026-03-05 19:33:01,568 - root - INFO - SEED=19960626
+2026-03-05 19:33:01,568 - root - INFO - TEST_BATCH_SIZE=10
+2026-03-05 19:33:01,568 - root - INFO - USE_CUDA=False
+2026-03-05 19:33:01,568 - root - INFO - USE_SELF_LOOP=True
+2026-03-05 19:33:01,569 - root - INFO - WARMUP_EPOCH=0
+2026-03-05 19:33:01,569 - root - INFO - WORD2ID=vocab.txt
+2026-03-05 19:33:01,569 - root - INFO - WORD_DIM=300
+2026-03-05 19:33:01,569 - root - INFO - WORD_EMB_FILE=word_emb.npy
+2026-03-05 19:33:01,569 - root - INFO - -------------------
+
+0it [00:00, ?it/s]
+29it [00:00, 24463.96it/s]
+
+  0%|          | 0/29 [00:00<?, ?it/s]
+100%|â–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆ| 29/29 [00:00<00:00, 121634.82it/s]
+
+  0%|          | 0/29 [00:00<?, ?it/s]
+100%|â–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆ| 29/29 [00:00<00:00, 5916.38it/s]
+
+0it [00:00, ?it/s]
+29it [00:00, 49485.28it/s]
+
+  0%|          | 0/29 [00:00<?, ?it/s]
+100%|â–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆ| 29/29 [00:00<00:00, 160045.81it/s]
+
+  0%|          | 0/29 [00:00<?, ?it/s]
+100%|â–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆ| 29/29 [00:00<00:00, 6243.77it/s]
+2026-03-05 19:33:07,220 - torchao - WARNING - Skipping import of cpp extensions due to incompatible torch version 2.7.1+cu118 for torchao version 0.14.1             Please see https://github.com/pytorch/ao/issues/2919 for more info
+W0305 19:33:07.952000 20544 site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+We strongly recommend passing in an `attention_mask` since your input_ids may be padded. See https://huggingface.co/docs/transformers/troubleshooting#incorrect-output-when-padding-tokens-arent-masked.
+
+  0%|          | 0/3 [00:00<?, ?it/s]
+ 33%|â–ˆâ–ˆâ–ˆâ–Ž      | 1/3 [00:01<00:02,  1.05s/it]
+ 67%|â–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–‹   | 2/3 [00:02<00:01,  1.09s/it]
+100%|â–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆ| 3/3 [00:02<00:00,  1.10it/s]
+100%|â–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆ| 3/3 [00:02<00:00,  1.05it/s]
+2026-03-05 19:33:15,886 - root - INFO - EVAL F1: 0.0000, H1: 0.0000, EM 0.0000
+
+  0%|          | 0/3 [00:00<?, ?it/s]
+ 33%|â–ˆâ–ˆâ–ˆâ–Ž      | 1/3 [00:00<00:01,  1.09it/s]
+ 67%|â–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–‹   | 2/3 [00:01<00:00,  1.03it/s]
+100%|â–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆ| 3/3 [00:02<00:00,  1.13it/s]
+100%|â–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆ| 3/3 [00:02<00:00,  1.11it/s]
+2026-03-05 19:33:18,596 - root - INFO - TEST F1: 0.0000, H1: 0.0000, EM 0.0000

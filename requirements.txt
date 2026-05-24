@@ -1,0 +1,24 @@
+# Requirements for CWQ GNN training
+# Install BEFORE going to GPU server:  pip install -r requirements.txt
+
+# --- Core ---
+torch>=2.0.0
+numpy>=1.24.0,<2.0
+scipy>=1.11.0,<1.17
+
+# --- HuggingFace / Transformers (all dependencies) ---
+transformers==4.45.2
+tokenizers>=0.20,<0.21
+sentence-transformers==2.7.0
+huggingface-hub>=0.23.0
+safetensors>=0.4.0
+regex
+pyyaml
+packaging
+filelock
+requests
+
+# --- ML / Utilities ---
+scikit-learn>=1.3.0
+nltk>=3.8
+tqdm>=4.65.0

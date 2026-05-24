@@ -1,0 +1,642 @@
+WARNING:torchao:Skipping import of cpp extensions due to incompatible torch version 2.7.1+cu118 for torchao version 0.14.1             Please see https://github.com/pytorch/ao/issues/2919 for more info
+W0419 01:53:45.238000 4048 site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+INFO:sentence_transformers.SentenceTransformer:Use pytorch device_name: cpu
+INFO:sentence_transformers.SentenceTransformer:Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+
+=== V4 LLM-Only Demo ===
+Retrieval: SBERT-ranked Cypher ΓåÆ LLM-generated Cypher ΓåÆ BFS
+Synthesis: LLM for ALL question types (GNN never used)
+
+Loaded 40 questions (category=mh)
+Pre-warming models (SBERT + entity index + relation index)...
+
+Batches:   0%|          | 0/50 [00:00<?, ?it/s]
+Batches:   2%|ΓûÅ         | 1/50 [00:01<00:49,  1.00s/it]
+Batches:   4%|Γûì         | 2/50 [00:01<00:44,  1.08it/s]
+Batches:   6%|Γûî         | 3/50 [00:02<00:46,  1.02it/s]
+Batches:   8%|Γûè         | 4/50 [00:03<00:43,  1.07it/s]
+Batches:  10%|Γûê         | 5/50 [00:04<00:40,  1.11it/s]
+Batches:  12%|ΓûêΓûÅ        | 6/50 [00:05<00:39,  1.11it/s]
+Batches:  14%|ΓûêΓûì        | 7/50 [00:06<00:35,  1.22it/s]
+Batches:  16%|ΓûêΓûî        | 8/50 [00:07<00:35,  1.18it/s]
+Batches:  18%|ΓûêΓûè        | 9/50 [00:07<00:31,  1.28it/s]
+Batches:  20%|ΓûêΓûê        | 10/50 [00:08<00:29,  1.34it/s]
+Batches:  22%|ΓûêΓûêΓûÅ       | 11/50 [00:09<00:28,  1.39it/s]
+Batches:  24%|ΓûêΓûêΓûì       | 12/50 [00:09<00:26,  1.44it/s]
+Batches:  26%|ΓûêΓûêΓûî       | 13/50 [00:10<00:23,  1.55it/s]
+Batches:  28%|ΓûêΓûêΓûè       | 14/50 [00:10<00:21,  1.68it/s]
+Batches:  30%|ΓûêΓûêΓûê       | 15/50 [00:11<00:20,  1.75it/s]
+Batches:  32%|ΓûêΓûêΓûêΓûÅ      | 16/50 [00:11<00:19,  1.76it/s]
+Batches:  34%|ΓûêΓûêΓûêΓûì      | 17/50 [00:12<00:17,  1.85it/s]
+Batches:  36%|ΓûêΓûêΓûêΓûî      | 18/50 [00:12<00:16,  1.94it/s]
+Batches:  38%|ΓûêΓûêΓûêΓûè      | 19/50 [00:13<00:15,  1.95it/s]
+Batches:  40%|ΓûêΓûêΓûêΓûê      | 20/50 [00:13<00:14,  2.08it/s]
+Batches:  42%|ΓûêΓûêΓûêΓûêΓûÅ     | 21/50 [00:14<00:14,  2.07it/s]
+Batches:  44%|ΓûêΓûêΓûêΓûêΓûì     | 22/50 [00:14<00:13,  2.02it/s]
+Batches:  46%|ΓûêΓûêΓûêΓûêΓûî     | 23/50 [00:15<00:12,  2.15it/s]
+Batches:  48%|ΓûêΓûêΓûêΓûêΓûè     | 24/50 [00:15<00:11,  2.25it/s]
+Batches:  50%|ΓûêΓûêΓûêΓûêΓûê     | 25/50 [00:15<00:11,  2.21it/s]
+Batches:  52%|ΓûêΓûêΓûêΓûêΓûêΓûÅ    | 26/50 [00:16<00:10,  2.35it/s]
+Batches:  54%|ΓûêΓûêΓûêΓûêΓûêΓûì    | 27/50 [00:16<00:09,  2.41it/s]
+Batches:  56%|ΓûêΓûêΓûêΓûêΓûêΓûî    | 28/50 [00:17<00:08,  2.53it/s]
+Batches:  58%|ΓûêΓûêΓûêΓûêΓûêΓûè    | 29/50 [00:17<00:08,  2.60it/s]
+Batches:  60%|ΓûêΓûêΓûêΓûêΓûêΓûê    | 30/50 [00:17<00:07,  2.51it/s]
+Batches:  62%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûÅ   | 31/50 [00:18<00:07,  2.64it/s]
+Batches:  64%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûì   | 32/50 [00:18<00:06,  2.76it/s]
+Batches:  66%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûî   | 33/50 [00:18<00:05,  2.86it/s]
+Batches:  68%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûè   | 34/50 [00:19<00:05,  3.05it/s]
+Batches:  70%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûê   | 35/50 [00:19<00:04,  3.19it/s]
+Batches:  72%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûÅ  | 36/50 [00:19<00:04,  3.25it/s]
+Batches:  74%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûì  | 37/50 [00:19<00:03,  3.46it/s]
+Batches:  76%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûî  | 38/50 [00:20<00:03,  3.59it/s]
+Batches:  78%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûè  | 39/50 [00:20<00:02,  3.69it/s]
+Batches:  80%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê  | 40/50 [00:20<00:02,  3.78it/s]
+Batches:  82%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûÅ | 41/50 [00:20<00:02,  3.84it/s]
+Batches:  84%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûì | 42/50 [00:21<00:02,  3.88it/s]
+Batches:  86%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûî | 43/50 [00:21<00:01,  4.00it/s]
+Batches:  88%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûè | 44/50 [00:21<00:01,  4.22it/s]
+Batches:  90%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê | 45/50 [00:21<00:01,  4.41it/s]
+Batches:  92%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûÅ| 46/50 [00:21<00:00,  4.64it/s]
+Batches:  94%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûì| 47/50 [00:22<00:00,  4.90it/s]
+Batches:  96%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûî| 48/50 [00:22<00:00,  5.19it/s]
+Batches:  98%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûè| 49/50 [00:22<00:00,  5.35it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 50/50 [00:22<00:00,  2.22it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  6.83it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  6.81it/s]
+INFO:sentence_transformers.SentenceTransformer:Use pytorch device_name: cpu
+INFO:sentence_transformers.SentenceTransformer:Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  6.23it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  6.22it/s]
+  Models ready.
+
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][A
+
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][A[A
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 15.29it/s]
+
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 15.56it/s]
+
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 13.93it/s]
+INFO:sentence_transformers.SentenceTransformer:Use pytorch device_name: cpu
+INFO:sentence_transformers.SentenceTransformer:Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][A
+
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][A[A
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 20.03it/s]
+
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 19.54it/s]
+
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 19.47it/s]
+Device set to use cpu
+Initializing Infineon LLM client...
+Initializing Infineon LLM client...
+Initializing Infineon LLM client...
+Infineon LLM client initialized successfully.
+Infineon LLM client initialized successfully.
+Infineon LLM client initialized successfully.
+
+[1] mh01  [hop]  43761ms  Γ£ù
+  Q: Which function is ultimately called by Adc_EnDisBrokenWireDetection through its data structure when an error needs to be reported?
+  Evidence (1 lines): dependent: ADC: Default value of the AdcEnableDiagnostics parameter...
+  Answer: Insufficient evidence. The only provided knowledge graph entry is ΓÇ£dependent: ADC: Default value of the AdcEnableDiagnostics parameter,ΓÇ¥ which is a configuration parameter dependency and does not reference Adc_EnDisBrokenWireDetection, its data structure, any caller, or an error-reporting function. 
+  Expected: ['Adc_lReportError']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  5.61it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  5.60it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 20.04it/s]
+
+[2] mh04  [hop]  6033ms  Γ£ù
+  Q: When Adc_lDeInitEruCh invokes Adc_lUnLockProt in the AUTOSAR ADC MCAL, which memory section contains the Adc_lUnLockProt function?
+  Evidence (1 lines): caller: Adc_lDeInitEruCh...
+  Answer: Insufficient evidence. The knowledge graph only shows a caller relationship: Adc_lDeInitEruCh calls Adc_lUnLockProt, but it provides no information about the memory section where Adc_lUnLockProt is placed. Therefore, the memory section containing Adc_lUnLockProt cannot be determined from the given e
+  Expected: ['ADC_@@@@_SEC_CODE_ASIL_D']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  7.25it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  7.24it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 31.20it/s]
+
+[3] mh03  [hop]  50623ms  Γ£ù
+  Q: In the call chain starting from Adc_lValidateCdspEvent, which function is ultimately invoked through Adc_lReportError?
+  Evidence (10 lines): caller: Adc_lCdspErrorEventHandler...
+  Answer: Adc_lValidateCdspEvent (function) is listed as a caller of the target entity, Adc_lReportError. Therefore, in that call chain, the function ultimately invoked is Adc_lReportError. The evidence does not specify any further callee invoked by Adc_lReportError.
+
+Referenced entities: Adc_lValidateCdspEve
+  Expected: ['Mcal_ReportSafetyError']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 13.47it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 21.73it/s]
+
+[4] mh02  [hop]  51214ms  Γ£ù
+  Q: Which function is ultimately checked by Adc_lResetStopGrp when it processes group status after handling post-processed groups?
+  Evidence (5 lines): caller: Adc_lResetStopGrp...
+  Answer: Insufficient evidence: the knowledge graph does not name the function being checked. It only shows that Adc_lResetStopGrp is a caller of the target entity, and that the same target is also referenced by callers Adc_lCdspErrorEventHandler, Adc_lPreparePostProcessedGrp, Adc_lResetStopPostProcessedGrp,
+  Expected: ['Adc_lValidateGrpStatus']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 15.32it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 16.59it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 16.93it/s]
+
+[5] mh06  [hop]  7873ms  Γ£ù
+  Q: Which memory section contains the function that Adc_lInitCheckTimerAtomChannel uses to obtain the timer module ID?
+  Evidence (10 lines): caller: Adc_lDeInitTimerAtomChannel...
+  Answer: Insufficient evidence. The knowledge graph only shows that Adc_lInitCheckTimerAtomChannel is a caller of the function that returns the timer module ID (relation type: caller), along with other callers such as Adc_lInitTimerAtomChannel and Adc_lStartHwTrigger. It does not specify the memory section w
+  Expected: ['ADC_@@@@_SEC_CODE_ASIL_D']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  8.10it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  8.06it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 18.72it/s]
+
+[6] mh07  [hop]  13431ms  Γ£ô
+  Q: What is the dedicated service request node used by the missed hardware trigger notification mechanism to handle missed hardware trigger events?
+  Evidence (6 lines): has_cEleM: ADC: Dedicated service request node for handling missed hardware trigger event | Service ...
+  Answer: Per has_cEleM ΓÇ£ADC: Dedicated service request node for handling missed hardware trigger event,ΓÇ¥ the mechanism uses Service request node 5 of each TMADC kernel to detect and notify missed hardware trigger events. As noted in has_rationale, the AdcGroupΓÇÖs default service request node handles result/bo
+  Expected: ['ADC: Dedicated service request node for handling missed hardware trigger event']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  5.46it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  5.45it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 25.47it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 14.33it/s]
+
+[7] mh08  [hop]  17101ms  Γ£ù
+  Q: Starting from Adc_lValidateGroupNotification, which function is ultimately invoked through Adc_lValidateGrp?
+  Evidence (8 lines): caller: Adc_lGetStreamLastPointer...
+  Answer: Adc_lValidateGrp.  
+Evidence shows ΓÇ£caller: Adc_lValidateGroupNotification,ΓÇ¥ meaning this function calls (invokes) the function Adc_lValidateGrp.
+
+Referenced entities: Adc_lValidateGrpStatus; Adc_lValidateGrp; Adc_lValidateHwTriggerStatus; Adc_lValidateGrpResourceStatus; Adc_lGrpStateTransition
+  Expected: ['Adc_lGetGrpPartitionIndex']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  7.12it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  7.10it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 18.92it/s]
+
+[8] mh05  [hop]  28061ms  Γ£ù
+  Q: Which function ultimately handles the error reporting when Adc_lCdspErrorEventHandler triggers an error through its reporting mechanism?
+  Evidence (10 lines): caller: Adc_lCdspErrorEventHandler...
+  Answer: The error is ultimately handled by the common errorΓÇæreporting function that Adc_lCdspErrorEventHandler calls (the target entity of these relations). This same target is called by all listed callers, including Adc_lCdspResultEventHandler, Adc_lDeInit, Adc_lInit, Adc_lValidateCdspEvent, Adc_lValidateE
+  Expected: ['Det_ReportRuntimeError']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  9.76it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  9.74it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 23.57it/s]
+
+[9] mh10  [hop]  9012ms  Γ£ù
+
+  Q: In the call chain starting from Adc_lDeInitTimerChannel and passing through Adc_lDeInitTimerAtomChannel, which function is ultimately called?
+  Evidence (1 lines): caller: Adc_lDeInitTimerChannel...
+  Answer: Insufficient evidence. The only provided knowledge-graph edge is a caller relation: caller: Adc_lDeInitTimerChannel, with no links showing that Adc_lDeInitTimerChannel calls Adc_lDeInitTimerAtomChannel or any further callee. Therefore, the ultimate function in the chain cannot be determined from the
+  Expected: ['Gtm_GetBaseAddrAgc']
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 12.24it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 21.42it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 18.68it/s]
+
+[10] mh09  [hop]  22014ms  Γ£ô
+  Q: Adc_lExtractInterruptInfo calls Adc_lGetHwUnitIndex; in which memory section is Adc_lGetHwUnitIndex stored?
+  Evidence (10 lines): (reverse) has_memsec: Adc_EnDisBrokenWireDetection...
+  Answer: Insufficient evidence. The graph shows that Adc_lExtractInterruptInfo references_via_Adc_lGetHwUnitIndex the function Adc_lGetHwUnitIndex, and that Adc_lExtractInterruptInfo itself has_memsec ADC_@@@@_SEC_CODE_ASIL_D (ASIL D code section). However, there is no has_memsec entry for Adc_lGetHwUnitInde
+  Expected: ['ADC_@@@@_SEC_CODE_ASIL_D']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  6.53it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  6.52it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 28.90it/s]
+
+[11] mh11  [hop]  16281ms  Γ£ù
+  Q: Which function does Adc_lResetStopPostProcessedGrp ultimately trigger through its call chain when stopping a post-processed group?
+  Evidence (5 lines): caller: Adc_lResetStopGrp...
+  Answer: Insufficient evidence. The graph only shows that Adc_lResetStopPostProcessedGrp is a caller of an unspecified target function (relation type: caller), which is also called by Adc_lResetStopGrp, Adc_lCdspErrorEventHandler, Adc_lPreparePostProcessedGrp, and Adc_lPrepareGrp. The actual calleeΓÇÖs name (t
+  Expected: ['Cdsp_Disable']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  9.31it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  9.29it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 19.38it/s]
+
+[12] mh13  [hop]  10449ms  Γ£ù
+  Q: In the AUTOSAR MCAL ADC module, when Adc_lValidateEvent calls Adc_lReportError, which function is ultimately invoked through that path?
+  Evidence (10 lines): caller: Adc_lValidateGrpStatus...
+  Answer: Insufficient evidence. The knowledge graph only shows a caller relation: ΓÇ£caller: Adc_lValidateEvent,ΓÇ¥ indicating that function calls the target entity (Adc_lReportError). It does not provide any dependent/callee information for Adc_lReportError, so the ultimately invoked function through that path 
+  Expected: ['Dem_SetEventStatus']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 11.92it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 23.67it/s]
+
+[13] mh14  [hop]  10141ms  Γ£ô
+  Q: In the ADC driver, Adc_lValidatePartition references Adc_lReportError; which memory section contains Adc_lReportError?
+  Evidence (10 lines): caller: Adc_lValidateGroupNotification...
+  Answer: Insufficient evidence. The provided knowledge graph only shows caller relationships to Adc_lReportError (function), including Adc_lValidatePartition (caller), but it does not specify any memory section (e.g., MemMap) placement for Adc_lReportError. Therefore, the memory section containing Adc_lRepor
+  Expected: ['ADC_@@@@_SEC_CODE_ASIL_D']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 12.52it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 18.22it/s]
+
+[14] mh15  [hop]  7677ms  Γ£ù
+  Q: In the call chain starting at Adc_lInitTimerAtomChannel, which function is ultimately invoked through Adc_lTimerResetDelay?
+  Evidence (3 lines): caller: Adc_lInitTimerChannel...
+  Answer: Adc_lTimerResetDelay is the function ultimately invoked. Evidence shows Adc_lInitTimerAtomChannel is a caller of Adc_lTimerResetDelay (relation: caller); other callers are Adc_lInitTimerChannel and Adc_lInitTimerTomChannel.
+
+Referenced entities: Adc_lInitTimerChannel; Adc_lInitTimerTomChannel; Adc_l
+  Expected: ['MCALUTIL_GETCOREID']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 13.26it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 16.82it/s]
+
+[15] mh17  [hop]  8202ms  Γ£ù
+  Q: Which memory section contains the function that Adc_lGetStartupCalibStatus uses to determine the hardware unit index?
+  Evidence (4 lines): caller: Adc_lValidateGroupNotification...
+  Answer: Insufficient evidence. The provided knowledge graph only shows callers related to the target entity ΓÇö Adc_lValidateGroupNotification, Adc_lInitErrCheck, Adc_lValidateGrp, and Adc_lValidatePartition ΓÇö but contains no information about memory sections. Therefore, the memory section that contains the f
+  Expected: ['ADC_@@@@_SEC_CODE_ASIL_D']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 10.10it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 30.28it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 21.78it/s]
+
+[16] mh16  [hop]  10402ms  Γ£ù
+  Q: In the AUTOSAR MCAL ADC driver, when Adc_lStartHwTrigger invokes Adc_lGetTimerModuleType, which memory section contains the Adc_lGetTimerModuleType function?
+  Evidence (8 lines): caller: Adc_lDeInitTimerAtomChannel...
+  Answer: Insufficient evidence. The knowledge graph only shows the callers of Adc_lGetTimerModuleType (caller: Adc_lDeInitTimerAtomChannel, caller: Adc_lDeInitTimerTomChannel, caller: Adc_lInitCheckTimerAtomChannel, caller: Adc_lInitCheckTimerTomChannel, caller: Adc_lInitTimerAtomChannel, caller: Adc_lInitTi
+  Expected: ['ADC_@@@@_SEC_CODE_ASIL_D']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 10.27it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 13.88it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 18.17it/s]
+
+[17] mh12  [hop]  42937ms  Γ£ù
+  Q: In the AUTOSAR MCAL ADC driver, when Adc_lInitTimerChannel invokes Adc_lGetTimerModuleType, which memory section is Adc_lGetTimerModuleType placed in?
+  Evidence: (none)
+  Answer: Insufficient evidence. The provided knowledge graph returns no results and contains no caller: or dependent: entries for Adc_lGetTimerModuleType or Adc_lInitTimerChannel, so the memory section placement of Adc_lGetTimerModuleType cannot be determined from this evidence.
+
+Referenced entities: ADC_<fe
+  Expected: ['ADC_@@@@_SEC_CODE_ASIL_D']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  7.65it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  7.64it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 29.02it/s]
+
+[18] mh18  [hop]  16781ms  Γ£ô
+  Q: What is the rationale for the dependency that AdcPostProcessingConfig introduces on another configuration container?
+  Evidence (2 lines): has_rationale: Dependency on AdcPostProcessingConfig container | The post-processed result of an Adc...
+  Answer: has_rationale: Dependency on AdcPostProcessingConfig container ΓÇö The post-processed result of an AdcGroup configured with post-processing is based on multiple ADC inputs, so the conversion depends on several sources. Therefore, AdcPostProcessingConfig introduces a dependency to the configuration con
+  Expected: ['Dependency on AdcOnChipMonitoringConfig container node']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  7.04it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  7.03it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 24.27it/s]
+
+[19] mh21  [hop]  8498ms  Γ£ù
+  Q: In which memory section is the function ultimately called by Adc_lStartEruCh through its runtime protection exit placed?
+  Evidence (3 lines): caller: Adc_lStartRegularGrp...
+  Answer: Insufficient evidence. The provided graph only lists callers Adc_lStartRegularGrp and Adc_lStartHwTrigger and a dependent ΓÇ£ADC:The reentrancy of the function,ΓÇ¥ with no mention of Adc_lStartEruCh or any memory section information. Therefore, the memory section where the ultimately called function (vi
+  Expected: ['0B6410E0_memsec']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  7.83it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  7.81it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 17.13it/s]
+
+[20] mh20  [hop]  12463ms  Γ£ô
+  Q: When Dma_GetEvents accesses its data structure, which function does that structure in turn reference through SchM_Enter_Dma_ChannelConfigUpdateRP?
+  Evidence (1 lines): caller: Adc_lUpdateDmaSingleAccessGrpState...
+  Answer: caller: Adc_lUpdateDmaSingleAccessGrpState.
+
+Based on the available evidence, the only function identified as calling or referencing Dma_GetEvents is Adc_lUpdateDmaSingleAccessGrpState (relation type: caller). There is no evidence provided linking SchM_Enter_Dma_ChannelConfigUpdateRP or indicating a
+  Expected: ['SchM_Enter_Dma_ChannelConfigUpdateRP[x]']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  7.32it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  7.31it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 28.31it/s]
+
+[21] mh23  [hop]  7679ms  Γ£ù
+  Q: Adc_lSetupDmaTcsLinkedList calls Adc_lGetGrpBufferMode; in which memory section is the Adc_lGetGrpBufferMode function located?
+  Evidence (2 lines): caller: Adc_lSetupDmaTcsLinkedList...
+  Answer: Insufficient evidence. The knowledge graph only shows caller relations for the function Adc_lGetGrpBufferMode: it is called by the functions Adc_lSetupDmaTcsLinkedList and Adc_lValidResultEventHandler (relation type: caller). No memory section (e.g., code/data segment) information is provided in the
+  Expected: ['ADC_@@@@_SEC_CODE_ASIL_D']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  3.81it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  3.81it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 37.71it/s]
+
+[22] mh19  [hop]  33624ms  Γ£ô
+  Q: Which header files are ultimately required by Adc_Data.h through its dependency on another header?
+  Evidence (10 lines): has_dependencies: Adc_MemMap.h | File (static) containing the memory section definitions used by the...
+  Answer: Insufficient evidence: the graph shows no has_dependencies edge for Adc_Data.h, so its downstream includes cannot be confirmed. The only internal chain present is Adc_Local.h has_dependencies Adc.h, and Adc.h has_dependencies the following headers: Adc_MemMap.h (File, static), Adc_PBcfg.h (Header fi
+  Expected: ['Adc_Cfg.h', 'Adc_PBcfg.h', 'Adc_MemMap.h']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 13.58it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 10.05it/s]
+
+[23] mh25  [hop]  8399ms  Γ£ù
+  Q: When Adc_lDeInit calls Adc_lTmadcStateChkWithDelay in the AUTOSAR MCAL ADC driver, which memory section contains Adc_lTmadcStateChkWithDelay?
+  Evidence (2 lines): caller: Adc_lDeInit...
+  Answer: Insufficient evidence. The knowledge graph only shows ΓÇ£callerΓÇ¥ relations indicating that Adc_lDeInit and Adc_lInit call Adc_lTmadcStateChkWithDelay. It does not provide any memory section information for Adc_lTmadcStateChkWithDelay, so the containing memory section cannot be determined from this evi
+  Expected: ['ADC_@@@@_SEC_CODE_ASIL_D']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  5.71it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  5.69it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 33.36it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 18.48it/s]
+
+[24] mh22  [hop]  20380ms  Γ£ù
+  Q: In the ADC MCAL, when Adc_lValidatePartition reports an error through Adc_lReportError, which function is ultimately called?
+  Evidence (10 lines): caller: Adc_lCdspErrorEventHandler...
+  Answer: Adc_lReportError. The knowledge graph shows ΓÇ£caller: Adc_lValidatePartition,ΓÇ¥ meaning Adc_lValidatePartition calls the target entity, which here is Adc_lReportError. Thus, when Adc_lValidatePartition reports an error, it ultimately invokes Adc_lReportError.
+
+Referenced entities: Adc_lReportError; Ad
+  Expected: ['Dem_SetEventStatus']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  7.31it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  7.30it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 29.44it/s]
+
+[25] mh27  [hop]  10445ms  Γ£ù
+  Q: From Adc_lInitTimerChannel, what function is ultimately called through Adc_lInitTimerAtomChannel in the call chain?
+  Evidence (1 lines): caller: Adc_lInitTimerChannel...
+  Answer: Insufficient evidence. The only knowledge-graph relation provided is ΓÇ£caller: Adc_lInitTimerChannel,ΓÇ¥ which merely shows a caller relation but does not include Adc_lInitTimerAtomChannel or any downstream callees. No dependent entries or additional caller links are given to identify the ultimate func
+  Expected: ['Gtm_GetBaseAddrAgc']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  9.13it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  9.11it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 21.89it/s]
+
+[26] mh26  [hop]  14544ms  Γ£ù
+  Q: In which memory section is the base address retrieval function, used by Adc_lStartTimerAtomCh, placed?
+  Evidence (10 lines): has_memsec: ADC_@@@@_SEC_CODE_ASIL_D...
+  Answer: DMA_@@@@_SEC_CODE_ASIL_D. 
+Evidence: the base-address retrieval API McalUtil_GetGlobalAddress (references_via_McalUtil_GetGlobalAddress) is placed in the DMA_@@@@_SEC_CODE_ASIL_D memory section (has_memsec), indicating an ASIL D code section.
+
+Referenced entities: Adc_lResetData; Dma_lGetGlobalAddre
+  Expected: ['C844D9A2_memsec']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  4.66it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  4.65it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 25.79it/s]
+
+[27] mh24  [hop]  27443ms  Γ£ù
+  Q: In the call chain originating from Adc_lValidateGrpStatus and proceeding through Adc_lValidateGrpResourceStatus, which function is ultimately invoked?
+  Evidence (7 lines): caller: Adc_lGetStreamLastPointer...
+  Answer: Adc_lValidateGrpResourceStatus is the ultimately invoked function. Evidence shows a caller relation where Adc_lValidateGrpStatus (function) calls the target entity, and additional callers (functions) include Adc_lGetStreamLastPointer, Adc_lPreparePostProcessedGrp, Adc_lPrepareRegularGrp, Adc_lReadGr
+  Expected: ['ActiveChMask']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  9.18it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  9.16it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 14.03it/s]
+
+[28] mh28  [hop]  11643ms  Γ£ô
+  Q: Adc_lInitCheckTimerTomChannel calls Adc_lGetTimerHwType; which memory section contains Adc_lGetTimerHwType?
+  Evidence (8 lines): caller: Adc_lDeInitTimerAtomChannel...
+  Answer: Insufficient evidence. The provided knowledge graph only shows that Adc_lInitCheckTimerTomChannel (caller) invokes Adc_lGetTimerHwType (along with other callers like Adc_lDeInitTimerTomChannel, Adc_lInitTimerTomChannel, Adc_lStartTimerTomCh, etc.), but it does not specify any memory section mapping.
+  Expected: ['ADC_@@@@_SEC_CODE_ASIL_D']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  4.63it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  4.63it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 32.76it/s]
+
+[29] mh29  [hop]  9778ms  Γ£ù
+  Q: In which memory section is the function ultimately called by Adc_lUpdateDmaSingleAccessGrpState to clear DMA channel status placed?
+  Evidence (6 lines): caller: Adc_lStartRegularGrp...
+  Answer: Insufficient evidence. The provided knowledge graph only shows that the target entity is called by Adc_lStartRegularGrp, Adc_lPrepareRegularGrpResources, Adc_lResetRegularGrp, Adc_lValidateDmaChannelStatus, Adc_lValidateDmaEvent, and Adc_lValidateGrpStatus (relation type: caller). It does not identi
+  Expected: ['DMA_@@@@_SEC_CODE_ASIL_D']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 16.32it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 19.60it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 15.43it/s]
+
+[30] mh31  [hop]  10301ms  Γ£ù
+  Q: Which memory section stores the function Adc_lGetTimerModuleId that is called by Adc_lInitCheckTimerTomChannel?
+  Evidence (6 lines): caller: Adc_lDeInitTimerAtomChannel...
+  Answer: Insufficient evidence. The knowledge graph only shows ΓÇ£callerΓÇ¥ relations for Adc_lGetTimerModuleId (including Adc_lInitCheckTimerTomChannel, Adc_lInitCheckTimerAtomChannel, Adc_lInitTimerTomChannel, Adc_lInitTimerAtomChannel, Adc_lDeInitTimerTomChannel, Adc_lDeInitTimerAtomChannel) and provides no m
+  Expected: ['ADC_@@@@_SEC_CODE_ASIL_D']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  7.81it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  7.79it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 18.75it/s]
+
+
+[31] mh30  [hop]  22016ms  Γ£ù
+  Q: From Adc_lInitErrCheck, which function is ultimately invoked through Adc_lReportError?
+  Evidence (10 lines): caller: Adc_lCdspErrorEventHandler...
+  Answer: Adc_lInitErrCheck is listed as a caller of the target entity, Adc_lReportError. Therefore, from Adc_lInitErrCheck, the function ultimately invoked is Adc_lReportError (relation type: caller). The evidence does not show any further callee beyond Adc_lReportError, so no additional invocation (e.g., DE
+  Expected: ['Det_ReportError']
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  6.10it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  6.09it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 32.37it/s]
+
+[32] mh33  [hop]  12562ms  Γ£ù
+  Q: In the call chain starting at Adc_lInitTimerChannel, which function is ultimately invoked through Adc_lInitTimerTomChannel?
+  Evidence (1 lines): caller: Adc_lInitTimerChannel...
+  Answer: Insufficient evidence. The only provided relation is ΓÇ£caller: Adc_lInitTimerChannel,ΓÇ¥ which shows Adc_lInitTimerChannel calls the (unspecified) target entity. There is no knowledge graph entry mentioning Adc_lInitTimerTomChannel or any ΓÇ£dependent:ΓÇ¥/additional ΓÇ£caller:ΓÇ¥ that would identify the ultima
+  Expected: ['Gtm_GetBaseAddrTom']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 12.19it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 18.88it/s]
+
+[33] mh34  [hop]  11619ms  Γ£ù
+  Q: In the AUTOSAR MCAL ADC driver, which memory section contains the Adc_lGetTimerGCId function that Adc_lInitTimerTomChannel invokes?
+  Evidence (5 lines): caller: Adc_lGetStreamLastPointer...
+  Answer: Insufficient evidence. The provided knowledge graph only shows callers of Adc_lGetTimerGCId ΓÇö including Adc_lInitTimerTomChannel (caller relation) ΓÇö but does not specify any memory section for Adc_lGetTimerGCId. Therefore, the memory section containing this function cannot be determined from the giv
+  Expected: ['ADC_@@@@_SEC_CODE_ASIL_D']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 13.85it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 19.08it/s]
+
+[34] mh32  [hop]  31278ms  Γ£ô
+  Q: What is the reasoning behind the maximum number of AdcCdspFilterChainConfig containers allowed in the ADC configuration?
+  Evidence (3 lines): has_rationale: Upper multiplicity of the AdcCdspFilterChainConfig container | The upper multiplicity...
+  Answer: Per has_rationale: Upper multiplicity of the AdcCdspFilterChainConfig container, the maximum number is chosen to optimize the software while still accommodating dependent features. This reflects has_rationale: Dependency on AdcOnChipMonitoringConfig container node, where on-chip monitoring channels 
+  Expected: ['Upper multiplicity of the AdcCdspFilterChainConfig container']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 10.04it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 17.56it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 14.35it/s]
+
+[35] mh35  [hop]  13413ms  Γ£ù
+  Q: Starting from Adc_lInitTimerChannel, which function is ultimately invoked through Adc_lInitTimerAtomChannel?
+  Evidence (1 lines): caller: Adc_lInitTimerChannel...
+  Answer: Insufficient evidence. The only provided relation is caller: Adc_lInitTimerChannel, which indicates Adc_lInitTimerChannel calls the target function (likely Adc_lInitTimerAtomChannel). However, there are no dependent or additional caller entries showing what Adc_lInitTimerAtomChannel invokes next, so
+  Expected: ['MCALUTIL_COUNTLEADINGZEROS']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 15.80it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 18.76it/s]
+
+[36] mh36  [hop]  8757ms  Γ£ù
+  Q: Which memory section contains the referenced function Adc_lUnLockProtRuntime that Adc_lStartEruCh calls?
+  Evidence (4 lines): caller: Adc_lStartEruCh...
+  Answer: Insufficient evidence. The provided knowledge graph only shows caller relationships to Adc_lUnLockProtRuntime (called by Adc_lStartEruCh, Adc_lDeInitEruCh, Adc_lStartHwTrigger, and Adc_lStartRegularGrp) and does not specify any memory section placement. Therefore, the memory section containing Adc_l
+  Expected: ['ADC_@@@@_SEC_CODE_ASIL_D']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 10.79it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 12.28it/s]
+
+[37] mh37  [hop]  12518ms  Γ£ô
+  Q: When Adc_lValidResultEventHandler stops a regular group via its associated function, where is the code for that stop operation located in memory?
+  Evidence (10 lines): has_memsec: ADC_@@@@_SEC_CODE_ASIL_D...
+  Answer: The stop operation is implemented by the local function Adc_lStopRegularGrp (relation: references_via_Adc_lStopRegularGrp) and resides in the ASIL D code memory section identified by has_memsec: ADC_@@@@_SEC_CODE_ASIL_D. Therefore, when Adc_lValidResultEventHandler invokes this stop, it executes fro
+  Expected: ['ADC_@@@@_SEC_CODE_ASIL_D']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  8.70it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  8.63it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 22.14it/s]
+
+[38] mh38  [hop]  13416ms  Γ£ù
+  Q: From Adc_lInit in the AUTOSAR MCAL ADC driver, which function is ultimately invoked through Adc_lReportError to report the diagnostic error?
+  Evidence (10 lines): caller: Adc_lCdspErrorEventHandler...
+  Answer: Insufficient evidence. The knowledge graph shows that Adc_lInit is a caller of the target entity Adc_lReportError (relation type: caller: Adc_lInit), but it does not list what Adc_lReportError calls internally. Therefore, the ΓÇ£ultimateΓÇ¥ diagnostic reporting function (e.g., DET/DEM) invoked by Adc_lR
+  Expected: ['Det_ReportError']
+
+[39] mh39  [hop]  13030ms  Γ£ù
+  Q: In the AUTOSAR MCAL ADC driver, which memory section contains Adc_lGetConfigPtr, the function that Adc_lValidatePartition references?
+  Evidence (4 lines): caller: Adc_lValidateGroupNotification...
+  Answer: Insufficient evidence. The knowledge graph only shows that the function Adc_lGetConfigPtr (function) is referenced by the callers (relation type: caller) Adc_lValidateGroupNotification, Adc_lInitErrCheck, Adc_lValidateGrp, and Adc_lValidatePartition. However, no memory section information (e.g., cod
+  Expected: ['ADC_@@@@_SEC_CODE_ASIL_D']
+
+[40] mh40  [hop]  15963ms  Γ£ù
+  Q: Which timer channel start function is ultimately called when Adc_lStartRegularGrp initiates a hardware-triggered group?
+  Evidence (7 lines): caller: Adc_lStartPostProcessedGrp...
+  Answer: Insufficient evidence. The knowledge graph only shows that the target timer-channel start function (callee) is called by the following functions (caller relation): Adc_lStartRegularGrp, Adc_lStartPostProcessedGrp, Adc_lPrepareRegularGrpResources, Adc_lPreparePostProcessedGrpResources, Adc_lPrepareRe
+  Expected: ['Adc_lStartTimerAtomCh']
+
+============================================================
+LLM-Only Results: 9/40 Hit@1  (22.5%)
+Total questions: 40  |  Avg latency: 17544ms
+
+Per-category Hit@1:
+  mh  ΓûêΓûêΓûêΓûêΓûæΓûæΓûæΓûæΓûæΓûæΓûæΓûæΓûæΓûæΓûæΓûæΓûæΓûæΓûæΓûæ  9/40 (22.5%)
+============================================================
+
+Results saved to: C:\git-repos\knowledgegraphs\v4\demo\llm_only_results.json

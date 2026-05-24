@@ -1,0 +1,69 @@
+============================================================
+GNN-RAG Eval on eval_100_questions.json (GNN subset)
+============================================================
+[KG] 1407 entities, 2209310 triples loaded
+
+[LOAD] 40 GNN questions found
+  2-hop: 20
+  3-hop: 20
+
+[PREP] Prepared 27 questions, skipped 13
+  SKIP eval_2h_006: no resolvable seed entities
+  SKIP eval_2h_014: no resolvable seed entities
+  SKIP eval_2h_016: no resolvable seed entities
+  SKIP eval_2h_019: no resolvable seed entities
+  SKIP eval_3h_001: no resolvable seed entities
+  SKIP eval_3h_003: no resolvable seed entities
+  SKIP eval_3h_004: no resolvable seed entities
+  SKIP eval_3h_005: unresolvable answer: Enum
+  SKIP eval_3h_006: no resolvable seed entities
+  SKIP eval_3h_009: no resolvable seed entities
+  SKIP eval_3h_012: no resolvable seed entities
+  SKIP eval_3h_016: no resolvable seed entities
+  SKIP eval_3h_018: unresolvable answer: Typedef
+
+[RUN] Wrote 27 questions to C:\Users\VINDRA~1\AppData\Local\Temp\adc_eval100_c2j2qsv5\test.json
+[RUN] Using checkpoint: adc-ReaRev-simcse-h1.ckpt, LM: simcse
+[RUN] Command: C:\Users\Vindravath\AppData\Local\Programs\Python\Python313\python.exe C:\git-repos\knowledgegraphs\GNN-RAG\gnn\main.py ReaRev --data_folder C:\Users\VINDRA~1\AppData\Local\Temp\adc_eval100_c2j2qsv5/ --lm simcse --experiment_name adc-ReaRev-simcse-eval100 --checkpoint_dir C:\git-repos\knowledgegraphs\trained_models_v2/ --load_experiment adc-ReaRev-simcse-h1.ckpt --is_eval --num_gnn 4 --num_iter 2 --num_ins 3 --batch_size 8 --test_batch_size 10
+
+============================================================
+GNN EVAL OUTPUT (last 30 lines):
+============================================================
+ 90%|########9 | 166/185 [11:40<01:26,  4.58s/it]
+ 90%|######### | 167/185 [11:44<01:18,  4.37s/it]
+ 91%|######### | 168/185 [11:48<01:11,  4.22s/it]
+ 91%|#########1| 169/185 [11:52<01:09,  4.35s/it]
+ 92%|#########1| 170/185 [11:56<01:03,  4.24s/it]
+ 92%|#########2| 171/185 [12:00<00:58,  4.16s/it]
+ 93%|#########2| 172/185 [12:04<00:52,  4.06s/it]
+ 94%|#########3| 173/185 [12:08<00:48,  4.01s/it]
+ 94%|#########4| 174/185 [12:14<00:48,  4.43s/it]
+ 95%|#########4| 175/185 [12:18<00:43,  4.38s/it]
+ 95%|#########5| 176/185 [12:22<00:40,  4.46s/it]
+ 96%|#########5| 177/185 [12:28<00:37,  4.68s/it]
+ 96%|#########6| 178/185 [12:34<00:35,  5.05s/it]
+ 97%|#########6| 179/185 [12:38<00:29,  4.99s/it]
+ 97%|#########7| 180/185 [12:43<00:24,  4.97s/it]
+ 98%|#########7| 181/185 [12:48<00:19,  4.81s/it]
+ 98%|#########8| 182/185 [12:52<00:14,  4.78s/it]
+ 99%|#########8| 183/185 [12:57<00:09,  4.66s/it]
+ 99%|#########9| 184/185 [13:01<00:04,  4.64s/it]
+100%|##########| 185/185 [13:04<00:00,  4.04s/it]
+100%|##########| 185/185 [13:04<00:00,  4.24s/it]
+2026-03-05 19:17:19,028 - root - INFO - EVAL F1: 0.6860, H1: 0.7075, EM 0.9653
+
+  0%|          | 0/3 [00:00<?, ?it/s]
+ 33%|###3      | 1/3 [00:01<00:03,  1.93s/it]
+ 67%|######6   | 2/3 [00:04<00:02,  2.44s/it]
+100%|##########| 3/3 [00:06<00:00,  2.00s/it]
+100%|##########| 3/3 [00:06<00:00,  2.07s/it]
+2026-03-05 19:17:25,293 - root - INFO - TEST F1: 0.0370, H1: 0.0370, EM 0.0370
+
+
+============================================================
+FINAL RESULTS ù eval_100 GNN subset
+============================================================
+Questions evaluated : 27
+Hits@1             : 0.0370  (3.7%)
+F1                 : 0.0370
+EM                 : 0.0370  (3.7%)

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="480">
+<rect width="860" height="480" fill="#ffffff"/>
+<defs>
+  <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+    <path d="M0,0 L0,6 L8,3 z" fill="#333"/>
+  </marker>
+</defs>
+<text x="430" y="22.0" font-family="Arial,sans-serif" font-size="15" fill="#111" font-weight="bold" text-anchor="middle" dominant-baseline="middle">GNN Retrieval and Fallback Strategy - Overview</text>
+<rect x="350" y="45" width="160" height="40" rx="7" fill="#1f6fbe" stroke="#333" stroke-width="1.5"/>
+<text x="430" y="57.025" font-family="Arial,sans-serif" font-size="11" fill="white" font-weight="normal" text-anchor="middle" dominant-baseline="middle">Natural Language</text>
+<text x="430" y="72.975" font-family="Arial,sans-serif" font-size="11" fill="white" font-weight="normal" text-anchor="middle" dominant-baseline="middle">Question</text>
+<line x1="430" y1="85" x2="430" y2="135" stroke="#333" stroke-width="1.7" marker-end="url(#arr)"/>
+<rect x="320" y="135" width="220" height="40" rx="7" fill="#4a4a4a" stroke="#333" stroke-width="1.5"/>
+<text x="430" y="155.0" font-family="Arial,sans-serif" font-size="11" fill="white" font-weight="normal" text-anchor="middle" dominant-baseline="middle">Phase 1 Classification  +  Phase 2 Entity Linking</text>
+<polyline points="430,175 430,193 150,193 150,233" fill="none" stroke="#333" stroke-width="1.7" marker-end="url(#arr)"/>
+<text x="95" y="187.0" font-family="Arial,sans-serif" font-size="9" fill="#555" font-weight="normal" text-anchor="start" dominant-baseline="middle">direct_lookup</text>
+<line x1="430" y1="175" x2="430" y2="232" stroke="#333" stroke-width="1.7" marker-end="url(#arr)"/>
+<text x="436" y="200.0" font-family="Arial,sans-serif" font-size="9" fill="#555" font-weight="normal" text-anchor="start" dominant-baseline="middle">hop</text>
+<polyline points="430,175 430,193 710,193 710,233" fill="none" stroke="#333" stroke-width="1.7" marker-end="url(#arr)"/>
+<text x="696" y="187.0" font-family="Arial,sans-serif" font-size="9" fill="#555" font-weight="normal" text-anchor="start" dominant-baseline="middle">analytical</text>
+<rect x="65" y="233" width="170" height="44" rx="7" fill="#0e7490" stroke="#333" stroke-width="1.5"/>
+<text x="150" y="247.025" font-family="Arial,sans-serif" font-size="11" fill="white" font-weight="normal" text-anchor="middle" dominant-baseline="middle">Direct Cypher</text>
+<text x="150" y="262.975" font-family="Arial,sans-serif" font-size="11" fill="white" font-weight="normal" text-anchor="middle" dominant-baseline="middle">Property Lookup</text>
+<rect x="345" y="233" width="170" height="44" rx="7" fill="#5b2d8e" stroke="#333" stroke-width="1.5"/>
+<text x="430" y="247.025" font-family="Arial,sans-serif" font-size="11" fill="white" font-weight="normal" text-anchor="middle" dominant-baseline="middle">ReaRev GNN</text>
+<text x="430" y="262.975" font-family="Arial,sans-serif" font-size="11" fill="white" font-weight="normal" text-anchor="middle" dominant-baseline="middle">Ensemble Retrieval</text>
+<rect x="625" y="233" width="170" height="44" rx="7" fill="#4a4a4a" stroke="#333" stroke-width="1.5"/>
+<text x="710" y="247.025" font-family="Arial,sans-serif" font-size="11" fill="white" font-weight="normal" text-anchor="middle" dominant-baseline="middle">Sub-question Chain</text>
+<text x="710" y="262.975" font-family="Arial,sans-serif" font-size="11" fill="white" font-weight="normal" text-anchor="middle" dominant-baseline="middle">(ELECTRA decompose)</text>
+<line x1="430" y1="277" x2="430" y2="333" stroke="#333" stroke-width="1.7" marker-end="url(#arr)"/>
+<text x="436" y="297.0" font-family="Arial,sans-serif" font-size="9" fill="#b35c00" font-weight="normal" text-anchor="start" dominant-baseline="middle">if not relevant</text>
+<rect x="330" y="333" width="200" height="44" rx="7" fill="#b35c00" stroke="#333" stroke-width="1.5"/>
+<text x="430" y="347.025" font-family="Arial,sans-serif" font-size="11" fill="white" font-weight="normal" text-anchor="middle" dominant-baseline="middle">Tier Fallback Cascade</text>
+<text x="430" y="362.97499999999997" font-family="Arial,sans-serif" font-size="11" fill="white" font-weight="normal" text-anchor="middle" dominant-baseline="middle">(Cypher -> LLM Cypher -> BFS)</text>
+<polyline points="150,277 150,435 285,435" fill="none" stroke="#333" stroke-width="1.7" marker-end="url(#arr)"/>
+<polyline points="430,377 430,412" fill="none" stroke="#333" stroke-width="1.7" marker-end="url(#arr)"/>
+<polyline points="515,255 545,255 545,435 575,435" fill="none" stroke="#333" stroke-width="1.7" marker-end="url(#arr)"/>
+<text x="551" y="277.0" font-family="Arial,sans-serif" font-size="9" fill="#217a45" font-weight="normal" text-anchor="start" dominant-baseline="middle">if relevant</text>
+<polyline points="710,277 710,435 575,435" fill="none" stroke="#333" stroke-width="1.7" marker-end="url(#arr)"/>
+<rect x="280" y="413" width="300" height="44" rx="8" fill="#217a45" stroke="#333" stroke-width="1.5"/>
+<text x="430" y="426.3" font-family="Arial,sans-serif" font-size="12" fill="white" font-weight="bold" text-anchor="middle" dominant-baseline="middle">Final Answer</text>
+<text x="430" y="443.7" font-family="Arial,sans-serif" font-size="12" fill="white" font-weight="bold" text-anchor="middle" dominant-baseline="middle">(Template or LLM Synthesis)</text>
+</svg>

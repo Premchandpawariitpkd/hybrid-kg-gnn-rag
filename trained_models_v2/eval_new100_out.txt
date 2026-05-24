@@ -1,0 +1,125 @@
+=================================================================
+eval_new100.py  --  GNN evaluation on new_eval_100.json
+=================================================================
+[KG]  1,407 entities, 2,158 unique triples
+
+[LOAD] 100 questions from new_eval_100.json
+  analytical: 20
+  cross_cutting: 20
+  multi_hop: 20
+  semantic: 20
+  single_hop: 20
+[PREP] 57 evaluable | 43 skipped
+  SKIP new-sh02 (single_hop): answer 'Mutex protection for ADC initialization and de-initializatio' not a KG entity
+  SKIP new-sh07 (single_hop): answer 'DMA channel ID map is shared across multiple APIs requiring ' not a KG entity
+  SKIP new-sh08 (single_hop): seed entity 'None' not in KG
+  SKIP new-sh10 (single_hop): answer 'Partition-specific SchM functions are shared across multiple' not a KG entity
+  SKIP new-sh11 (single_hop): answer 'Partition index helper returns clamped index value' not a KG entity
+  SKIP new-sh14 (single_hop): seed entity 'None' not in KG
+  SKIP new-sh17 (single_hop): answer 'Execution-unit-to-partition mapping is shared across multipl' not a KG entity
+  SKIP new-sh19 (single_hop): seed entity 'None' not in KG
+  SKIP new-mh07 (multi_hop): answer 'Group index extraction from symbolic group ID design specifi' not a KG entity
+  SKIP new-mh09 (multi_hop): answer 'Result buffer update design specification for streaming grou' not a KG entity
+  SKIP new-mh11 (multi_hop): answer 'STM tick-based timeout design specification' not a KG entity
+  SKIP new-mh15 (multi_hop): answer 'GTM ATOM base-address retrieval design specification' not a KG entity
+  SKIP new-mh19 (multi_hop): answer 'ATOM channel initialization check timing design specificatio' not a KG entity
+  SKIP new-se01 (semantic): answer 'Mutex protection for ADC initialization and de-initializatio' not a KG entity
+  SKIP new-se02 (semantic): answer 'Partition-specific SchM functions are shared across multiple' not a KG entity
+  SKIP new-se03 (semantic): answer 'Partition data pointers are shared globally to allow cross-A' not a KG entity
+  SKIP new-se04 (semantic): answer 'ASIL-D code separation ensures freedom-from-interference bet' not a KG entity
+  SKIP new-se05 (semantic): answer 'Partition validation prevents one partition from interfering' not a KG entity
+  SKIP new-se07 (semantic): answer 'Partition-scoped HW unit group map ensures each partition on' not a KG entity
+  SKIP new-se08 (semantic): answer 'Active CDSP core tracking array enables software-managed CDS' not a KG entity
+  SKIP new-se09 (semantic): answer 'Partition-local DMA channel tracking prevents cross-partitio' not a KG entity
+  SKIP new-se11 (semantic): answer 'Single-responsibility separation of access-mode extraction f' not a KG entity
+  SKIP new-se12 (semantic): answer 'Execution-unit-to-partition mapping is shared across multipl' not a KG entity
+  SKIP new-se13 (semantic): answer 'Centralized error routing through Adc_lReportError ensures u' not a KG entity
+  SKIP new-se14 (semantic): answer 'Hardware trigger data is partition-specific to ensure spatia' not a KG entity
+  SKIP new-se15 (semantic): answer 'Supervision diagnostic groups require separate common-partit' not a KG entity
+  SKIP new-se16 (semantic): answer 'TMADC state check with STM-based delay avoids interrupt depe' not a KG entity
+  SKIP new-se18 (semantic): answer 'Regular and post-processed group preparation differs in CDSP' not a KG entity
+  SKIP new-se19 (semantic): answer 'Duplicate initialization detection prevents state corruption' not a KG entity
+  SKIP new-se20 (semantic): answer 'Stream last pointer tracks the most recently completed sampl' not a KG entity
+  SKIP new-an01 (analytical): answer 'Enumerate all ADC function entities with has_memsec relation' not a KG entity
+  SKIP new-an02 (analytical): answer 'Mutex protection for ADC initialization and de-initializatio' not a KG entity
+  SKIP new-an11 (analytical): seed entity 'None' not in KG
+  SKIP new-an13 (analytical): answer 'STM tick-based timeout design specification' not a KG entity
+  SKIP new-an14 (analytical): answer 'DMA channel ID map is shared across multiple APIs requiring ' not a KG entity
+  SKIP new-cc01 (cross_cutting): answer 'Partition validation prevents one partition from interfering' not a KG entity
+  SKIP new-cc03 (cross_cutting): answer 'Hardware trigger data is partition-specific to ensure spatia' not a KG entity
+  SKIP new-cc04 (cross_cutting): seed entity 'None' not in KG
+  SKIP new-cc07 (cross_cutting): answer 'Partition data pointers are shared globally to allow cross-A' not a KG entity
+  SKIP new-cc09 (cross_cutting): answer 'Partition-local DMA channel tracking prevents cross-partitio' not a KG entity
+  SKIP new-cc10 (cross_cutting): answer 'GTM ATOM base-address retrieval design specification' not a KG entity
+  SKIP new-cc11 (cross_cutting): answer 'Single-responsibility separation of access-mode extraction f' not a KG entity
+  SKIP new-cc14 (cross_cutting): seed entity 'None' not in KG
+
+[GNN] 57 questions -> C:\Users\VINDRA~1\AppData\Local\Temp\adc_new100_75a825bq
+[GNN] checkpoint: adc-ReaRev-simcse-h1.ckpt  LM: simcse
+[GNN] running ...
+
+[LOG] raw output -> C:\git-repos\knowledgegraphs\trained_models_v2\adc-new100_run.log
+
+--- GNN output (last 40 lines) ---
+0it [00:00, ?it/s]
+57it [00:00, 8080.42it/s]
+
+  0%|          | 0/57 [00:00<?, ?it/s]
+100%|##########| 57/57 [00:00<00:00, 47862.93it/s]
+
+  0%|          | 0/57 [00:00<?, ?it/s]
+100%|##########| 57/57 [00:00<00:00, 2129.18it/s]
+
+0it [00:00, ?it/s]
+57it [00:00, 19097.00it/s]
+
+  0%|          | 0/57 [00:00<?, ?it/s]
+100%|##########| 57/57 [00:00<00:00, 78205.86it/s]
+
+  0%|          | 0/57 [00:00<?, ?it/s]
+100%|##########| 57/57 [00:00<00:00, 1870.36it/s]
+2026-03-05 23:16:44,790 - torchao - WARNING - Skipping import of cpp extensions due to incompatible torch version 2.7.1+cu118 for torchao version 0.14.1             Please see https://github.com/pytorch/ao/issues/2919 for more info
+W0305 23:16:45.574000 25588 site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+We strongly recommend passing in an `attention_mask` since your input_ids may be padded. See https://huggingface.co/docs/transformers/troubleshooting#incorrect-output-when-padding-tokens-arent-masked.
+
+  0%|          | 0/6 [00:00<?, ?it/s]
+ 17%|#6        | 1/6 [00:01<00:06,  1.35s/it]
+ 33%|###3      | 2/6 [00:02<00:05,  1.38s/it]
+ 50%|#####     | 3/6 [00:04<00:04,  1.38s/it]
+ 67%|######6   | 4/6 [00:05<00:02,  1.39s/it]
+ 83%|########3 | 5/6 [00:07<00:01,  1.45s/it]
+100%|##########| 6/6 [00:08<00:00,  1.48s/it]
+100%|##########| 6/6 [00:08<00:00,  1.44s/it]
+2026-03-05 23:17:00,577 - root - INFO - EVAL F1: 0.0437, H1: 0.0175, EM 0.1053
+
+  0%|          | 0/6 [00:00<?, ?it/s]
+ 17%|#6        | 1/6 [00:01<00:08,  1.72s/it]
+ 33%|###3      | 2/6 [00:03<00:06,  1.55s/it]
+ 50%|#####     | 3/6 [00:04<00:04,  1.44s/it]
+ 67%|######6   | 4/6 [00:05<00:02,  1.37s/it]
+ 83%|########3 | 5/6 [00:07<00:01,  1.35s/it]
+100%|##########| 6/6 [00:08<00:00,  1.27s/it]
+100%|##########| 6/6 [00:08<00:00,  1.36s/it]
+2026-03-05 23:17:08,734 - root - INFO - TEST F1: 0.0437, H1: 0.0175, EM 0.1053
+
+=================================================================
+RESULTS -- new_eval_100.json (GNN only)
+=================================================================
+
+Category            Total   Eval   Skip   Hits@1    Hit%
+--------------------------------------------------------
+  single_hop           20     12      8        0    0.0%
+  multi_hop            20     15      5        0    0.0%
+  semantic             20      3     17        0    0.0%
+  analytical           20     15      5        0    0.0%
+  cross_cutting        20     12      8        0    0.0%
+--------------------------------------------------------
+  TOTAL               100     57     43        0    0.0%
+
+Aggregate GNN metrics (over 57 evaluable):
+  Hits@1  : 0.0175
+  F1      : 0.0437
+  EM      : 0.1053
+
+Note: 'Skip' = answer is not a KG entity (likely semantic/analytical
+  free-text answers); GNN scores these 0 by design.

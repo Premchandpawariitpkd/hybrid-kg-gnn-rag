@@ -1,0 +1,1700 @@
+{
+  "top_k": 3,
+  "hit_at_1": 0.6,
+  "hit_at_k": 0.64,
+  "hit_at_1_n": 120,
+  "hit_at_k_n": 128,
+  "total": 200,
+  "recovered": 8,
+  "per_category": {
+    "an": {
+      "missed": 28,
+      "recovered": 8,
+      "recovery_rate": 0.2857
+    },
+    "cc": {
+      "missed": 15,
+      "recovered": 0,
+      "recovery_rate": 0.0
+    },
+    "mh": {
+      "missed": 22,
+      "recovered": 0,
+      "recovery_rate": 0.0
+    },
+    "se": {
+      "missed": 3,
+      "recovered": 0,
+      "recovery_rate": 0.0
+    },
+    "sh": {
+      "missed": 12,
+      "recovered": 0,
+      "recovery_rate": 0.0
+    }
+  },
+  "miss_details": [
+    {
+      "id": "sh10",
+      "question": "In which memory section is the function Adc_lValidateEvent placed?",
+      "expected_answers": [
+        {
+          "text": "ADC_@@@@_SEC_CODE_ASIL_D",
+          "kb_id": "21D8547D-E70F-4307-842F-E3C7D7535947_memsec"
+        }
+      ],
+      "top_k_evidence": [
+        "display: 57F7E5DA_memsec | _fqn: AURIX_3G/AURIX_3G_MCAL/Stubs/Dem/Exported SW Interfaces/API Functions",
+        "_name: DMA_@@@@_SEC_CODE_ASIL_D | display: DMA_@@@@_SEC_CODE_ASIL_D | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Dma/Architecture/Static view/Exported SW interfaces/API functions",
+        "display: 6DFF1863_memsec | _fqn: AURIX_3G/AURIX_3G_MCAL/Stubs/Det/Exported Interfaces/API Functions"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 137731.5
+    },
+    {
+      "id": "sh11",
+      "question": "Which memory section is used to store Dma_Data variables that are cleared at startup for ASIL D local unspecified data?",
+      "expected_answers": [
+        {
+          "text": "DMA___@@@@_SEC_VAR_CLEARED_ASIL_D_LOCAL_UNSPECIFIED",
+          "kb_id": "12194D39-7192-48BE-88C8-9D8A4015B89F_memsec"
+        }
+      ],
+      "top_k_evidence": [
+        "has_memsec: DMA_@@@@_SEC_CONST_ASIL_D_32 | Array to hold the pointers to the partition specific RAM data. A global variable is needed as this variable is accessed ",
+        "has_memsec: DMA_@@@@_SEC_CONST_ASIL_D_32",
+        "(reverse) has_memsec: Dma_<EcucPartitionName>Data"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 140166.6
+    },
+    {
+      "id": "sh02",
+      "question": "Which memory section is used to store Adc_kHwUnitGrpConfig post-build ASIL D unspecified configuration data?",
+      "expected_answers": [
+        {
+          "text": "ADC_@@@@_SEC_CONFIG_DATA_POSTBUILD_ASIL_D_UNSPECIFIED",
+          "kb_id": "03E94AEC-CAE1-427B-81B3-5EBFFF28962F_memsec"
+        }
+      ],
+      "top_k_evidence": [
+        "_name: ADC _@@@@_SEC_CONFIG_DATA_POSTBUILD_ASIL_D_UNSPECIFIED | display: ADC _@@@@_SEC_CONFIG_DATA_POSTBUILD_ASIL_D_UNSPECIFIED | _description: Memory map section for configuration data belonging to a particular partition. &nbsp; When MCAL is configured to execute in a non-partition environment (as a monolithic software) the partition specifi | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Memory sections",
+        "(reverse) has_memsec: Adc_Config[_<PartitionName>_<VariantName>]",
+        "_name: ADC_CONFIGROOT _@@@@_SEC_CONFIG_DATA_POSTBUILD_ASIL_D_UNSPECIFIED | display: ADC_CONFIGROOT _@@@@_SEC_CONFIG_DATA_POSTBUILD_ASIL_D_UNSPECIFIED | _description: The configuration structure variable contains a set of configurations for initializing the ADC driver and AdcHwUnit(s) on the associated partition. | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Configuration script description/Configuration structure variables"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 140236.2
+    },
+    {
+      "id": "sh15",
+      "question": "Which configuration parameters are associated with AdcChannel in the ADC driver?",
+      "expected_answers": [
+        {
+          "text": "AdcHwResultRegister",
+          "kb_id": "6D41F023-8A28-4393-A9C5-1DF7AF38599B"
+        },
+        {
+          "text": "AdcChannelRangeSelect",
+          "kb_id": "8B1C1853-C817-448A-982B-CB15F700C87D"
+        },
+        {
+          "text": "AdcChannelLimitCheck",
+          "kb_id": "6C8938E0-F362-4CDC-8711-6D4B429215B3"
+        },
+        {
+          "text": "AdcHwConverter",
+          "kb_id": "640897C6-424D-497F-9700-C55845CF0C4D"
+        },
+        {
+          "text": "AdcChannelId",
+          "kb_id": "482B876B-9787-4E46-875A-559B7A1427F2"
+        },
+        {
+          "text": "AdcChannelSampTime",
+          "kb_id": "D11259AC-99D0-488F-9CC6-A66170FBB368"
+        }
+      ],
+      "top_k_evidence": [
+        "_name: Default value of the AdcEnableDiagnostics parameter | display: Default value of the AdcEnableDiagnostics parameter | Type: rationale | _description: The executable code size can be optimized by switching off the availability of the diagnostics feature. | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/Configuration/Containers and parameters",
+        "_name: Default value of the AdcEnableMissedHwTrigger parameter | display: Default value of the AdcEnableMissedHwTrigger parameter | Type: rationale | _description: The executable code size can be optimized by switching off the availability of the missed hardware trigger feature. | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/Configuration/Containers and parameters",
+        "_name: Lower multiplicity of ModCommonPartitionRef and ModMappableElementPartitionRef | display: Lower multiplicity of ModCommonPartitionRef and ModMappableElementPartitionRef | _description: The lower multiplicity of ModCommonPartitionRef and ModMappableElementPartitionRef will be 0. Hence such parameters are optional. | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Common/Architecture/Architectural view/Architectural decisions"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 3459.6
+    },
+    {
+      "id": "sh19",
+      "question": "What decisions are associated with the ADC: Dependency on AdcOnChipMonitoringConfig container node?",
+      "expected_answers": [
+        {
+          "text": "ADC: Constraints on configuration of monitoring AdcGroups",
+          "kb_id": "78C78971-F1AC-431A-8486-F733B3E46C68"
+        }
+      ],
+      "top_k_evidence": [
+        "_name: ADC: Conversion complete notification for AdcGroup, with multiple hardware triggers | display: ADC: Conversion complete notification for AdcGroup, with multiple hardware triggers | _description: The ADC driver provides an optional alternate AdcNotificationWithTriggerSource configuration parameter, along with the AdcNotification configuration parameter for the AdcGroups, configured with two di | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/Architectural decisions",
+        "_name: Hardware limitations for configuration of on-chip monitoring feature | display: Hardware limitations for configuration of on-chip monitoring feature | Type: rationale | _description: As per hardware, constraints on monitoring channels are as follows: Monitor channels do no support hardware triggered conversions Monitor channel 0 is connected to TMADC converter core-0 and its resul | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/Architectural decisions",
+        "_name: Constraints due to AdcGroup level configuration | display: Constraints due to AdcGroup level configuration | Type: rationale | _description: Configuring more than one monitoring AdcChannel with each AdcGroup, results in wastage of resource as both the AdcChannels, configured with the AdcGroup, monitor the same on-chip signal. | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/Architectural decisions"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 3402.4
+    },
+    {
+      "id": "sh16",
+      "question": "Which memory section is used for the implementation of Adc_lGetTimerHwType?",
+      "expected_answers": [
+        {
+          "text": "ADC_@@@@_SEC_CODE_ASIL_D",
+          "kb_id": "0B71F4C4-6211-4EE0-8CFF-AE6C67AC1796_memsec"
+        }
+      ],
+      "top_k_evidence": [
+        "_name: ADC_ _@@@@_SEC_CONST_ASIL_D_32 | display: ADC_ _@@@@_SEC_CONST_ASIL_D_32 | _description: The constant global data structure variable holds the data associated to partition-specific resources of the ADC driver. A global structure variable is needed to extract partition-specific data, as th | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Global variables",
+        "_name: ADC_ _@@@@_SEC_VAR_CLEARED_ASIL_D_LOCAL_UNSPECIFIED | display: ADC_ _@@@@_SEC_VAR_CLEARED_ASIL_D_LOCAL_UNSPECIFIED | _description: The global data array holds set of AdcGroup data for the AdcHwUnit. A global array is needed to access AdcGroup-specific data based on the AdcGroup index, as this information is shared across multiple | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Global variables",
+        "_name: ADC_@@@@_SEC_CONST_ASIL_D_32 | display: ADC_@@@@_SEC_CONST_ASIL_D_32 | _description: The global constant data array holds pointers to the data structure variables for the AdcHwUnits configured for a partition and the data array for the associated AdcGroups and their TCS linked list, i | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Global variables"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 5405.5
+    },
+    {
+      "id": "mh02",
+      "question": "Which function is ultimately checked by Adc_lResetStopGrp when it processes group status after handling post-processed groups?",
+      "expected_answers": [
+        {
+          "text": "Adc_lValidateGrpStatus",
+          "kb_id": "622B4DE0-9B3E-4C24-B133-87F6B33C790C"
+        }
+      ],
+      "top_k_evidence": [
+        "has_desDec: ADC: Action on CDSP core disable failure | The function proceeds to reset the flags and map entries corresponding to the requested post-processed AdcGroup even if ",
+        "has_memsec: ADC_@@@@_SEC_CODE_ASIL_D",
+        "references_via_ElementGuid: Adc_<PartitionName>HwUnit<HwUnitId>GrpData | The global data array holds set of AdcGroup data for the AdcHwUnit. A global array is needed to access AdcGroup-specific"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 4109.6
+    },
+    {
+      "id": "mh01",
+      "question": "Which function is ultimately called by Adc_EnDisBrokenWireDetection through its data structure when an error needs to be reported?",
+      "expected_answers": [
+        {
+          "text": "Adc_lReportError",
+          "kb_id": "E18DFAE9-7AE2-4EA6-AEE3-82D5A44CCFF0"
+        }
+      ],
+      "top_k_evidence": [
+        "_name: ADC_@@@@_SEC_CODE_ASIL_D | display: ADC_@@@@_SEC_CODE_ASIL_D | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Local functions",
+        "_name: Adc_lValidateGrpResourceStatus | display: Adc_lValidateGrpResourceStatus | _description: The local function validates that the hardware resources, used by the requested AdcGroup, are not already in use. | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Local functions | Images: [{\"_name\": \"Adc_lValidateGrpResourceStatus\", \"_notes\": \"\", \"_guid\": null, \"_type\": \"\", \"_diagram\": {}}]",
+        "_name: Adc_lValidateHwTriggerStatus | display: Adc_lValidateHwTriggerStatus | _description: The local function validates that the hardware trigger sources, which are configured to trigger the requested AdcGroup and are to be configured using ADC driver APIs, are not already in use. | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Local functions | Images: [{\"_name\": \"Adc_lValidateHwTriggerStatus\", \"_notes\": \"\", \"_guid\": null, \"_type\": \"\", \"_diagram\": {}}]"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 8207.1
+    },
+    {
+      "id": "mh03",
+      "question": "In the call chain starting from Adc_lValidateCdspEvent, which function is ultimately invoked through Adc_lReportError?",
+      "expected_answers": [
+        {
+          "text": "Mcal_ReportSafetyError",
+          "entity_id": ""
+        }
+      ],
+      "top_k_evidence": [
+        "display: 45745FB5_memsec | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/McalUtil/Architecture/Static view/Exported SW interfaces/API functions",
+        "_name: Det_ReportRuntimeError | display: Det_ReportRuntimeError | _description: Service to report runtime errors. If a callout has been configured then this callout shall be called. | _fqn: AURIX_3G/AURIX_3G_MCAL/Stubs/Det/Exported Interfaces/API Functions",
+        "display: 6DFF1863_memsec | _fqn: AURIX_3G/AURIX_3G_MCAL/Stubs/Det/Exported Interfaces/API Functions"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 5086.2
+    },
+    {
+      "id": "mh04",
+      "question": "When Adc_lDeInitEruCh invokes Adc_lUnLockProt in the AUTOSAR ADC MCAL, which memory section contains the Adc_lUnLockProt function?",
+      "expected_answers": [
+        {
+          "text": "ADC_@@@@_SEC_CODE_ASIL_D",
+          "entity_id": ""
+        }
+      ],
+      "top_k_evidence": [
+        "display: 89A4BD0C | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Mcu/Design/SW interfaces/API functions | Images: [{\"_name\": \"Mcu_GetStmTicks\", \"_notes\": \"\", \"_guid\": null, \"_type\": \"\", \"_diagram\": {}}]",
+        "display: 64EA9C82 | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Mcu/Design/SW interfaces/API functions | Images: [{\"_name\": \"Mcu_GetStmResolution\", \"_notes\": \"\", \"_guid\": null, \"_type\": \"\", \"_diagram\": {}}]",
+        "_name: Adc_lGetConfigPtr | display: Adc_lGetConfigPtr | _description: The local function returns the root configuration pointer associated to the requested partition index. | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Local functions"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 4833.2
+    },
+    {
+      "id": "mh08",
+      "question": "Starting from Adc_lValidateGroupNotification, which function is ultimately invoked through Adc_lValidateGrp?",
+      "expected_answers": [
+        {
+          "text": "Adc_lGetGrpPartitionIndex",
+          "entity_id": ""
+        }
+      ],
+      "top_k_evidence": [
+        "_name: Adc_lValidateDmaChannelStatus | display: Adc_lValidateDmaChannelStatus | _description: The local function validates that the DMA channel associated with the requested AdcGroup or the corresponding TCS linked list is not already in use. | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Local functions | Images: [{\"_name\": \"Adc_lValidateDmaChannelStatus\", \"_notes\": \"\", \"_guid\": null, \"_type\": \"\", \"_diagram\": {}}]",
+        "_name: Dma_GetChannelStatus | display: Dma_GetChannelStatus | _description: This API provides the current status of the specified channel | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Dma/Architecture/Static view/Exported SW interfaces/API functions",
+        "_name: Det_ReportError | display: Det_ReportError | _description: Service to report development errors. | _fqn: AURIX_3G/AURIX_3G_MCAL/Stubs/Det/Exported Interfaces/API Functions"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 5047.8
+    },
+    {
+      "id": "mh10",
+      "question": "In the call chain starting from Adc_lDeInitTimerChannel and passing through Adc_lDeInitTimerAtomChannel, which function is ultimately called?",
+      "expected_answers": [
+        {
+          "text": "Gtm_GetBaseAddrAgc",
+          "entity_id": ""
+        }
+      ],
+      "top_k_evidence": [
+        "_name: Adc_lTimerResetDelay | display: Adc_lTimerResetDelay | _description: The local function performs required delay for successful reset of timer channel. | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Local functions | Images: [{\"_name\": \"Adc_lTimerResetDelay\", \"_notes\": \"\", \"_guid\": null, \"_type\": \"\", \"_diagram\": {}}]",
+        "_name: Adc_lGetTimerModuleId | display: Adc_lGetTimerModuleId | _description: The local function extracts timer module ID from the provided TimerGCInfo. | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Local functions",
+        "_name: Adc_lGetTimerHwType | display: Adc_lGetTimerHwType | _description: The local function extracts timer hardware type from the provided TimerGCInfo. | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Local functions"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 5288.4
+    },
+    {
+      "id": "mh11",
+      "question": "Which function does Adc_lResetStopPostProcessedGrp ultimately trigger through its call chain when stopping a post-processed group?",
+      "expected_answers": [
+        {
+          "text": "Cdsp_Disable",
+          "kb_id": "662234D5-17AC-45FC-8205-675A3D332736"
+        }
+      ],
+      "top_k_evidence": [
+        "_name: ADC_@@@@_SEC_CODE_ASIL_D | display: ADC_@@@@_SEC_CODE_ASIL_D | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Local functions",
+        "_name: Adc_lPrepareHwTrig | display: Adc_lPrepareHwTrig | _description: The local function sets the flags corresponding to the hardware trigger sources that are to be internally configured to trigger the requested AdcGroup. | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Local functions | Images: [{\"_name\": \"Adc_lPrepareHwTrig\", \"_notes\": \"\", \"_guid\": null, \"_type\": \"\", \"_diagram\": {}}]",
+        "_name: Adc_k Data | display: Adc_k Data | _description: The constant global data structure variable holds the data associated to partition-specific resources of the ADC driver. A global structure variable is needed to extract partition-specific data, as th | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Global variables"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 5919.3
+    },
+    {
+      "id": "mh13",
+      "question": "In the AUTOSAR MCAL ADC module, when Adc_lValidateEvent calls Adc_lReportError, which function is ultimately invoked through that path?",
+      "expected_answers": [
+        {
+          "text": "Dem_SetEventStatus",
+          "entity_id": ""
+        }
+      ],
+      "top_k_evidence": [
+        "display: 45745FB5_memsec | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/McalUtil/Architecture/Static view/Exported SW interfaces/API functions",
+        "display: 45D364BE | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/McalUtil/Design/SW interfaces/API functions",
+        "display: 6DFF1863_memsec | _fqn: AURIX_3G/AURIX_3G_MCAL/Stubs/Det/Exported Interfaces/API Functions"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 5754.3
+    },
+    {
+      "id": "mh15",
+      "question": "In the call chain starting at Adc_lInitTimerAtomChannel, which function is ultimately invoked through Adc_lTimerResetDelay?",
+      "expected_answers": [
+        {
+          "text": "MCALUTIL_GETCOREID",
+          "entity_id": ""
+        }
+      ],
+      "top_k_evidence": [
+        "_name: Adc_lTimerResetDelay | display: Adc_lTimerResetDelay | _description: The local function performs required delay for successful reset of timer channel. | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Local functions | Images: [{\"_name\": \"Adc_lTimerResetDelay\", \"_notes\": \"\", \"_guid\": null, \"_type\": \"\", \"_diagram\": {}}]",
+        "display: 64EA9C82 | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Mcu/Design/SW interfaces/API functions | Images: [{\"_name\": \"Mcu_GetStmResolution\", \"_notes\": \"\", \"_guid\": null, \"_type\": \"\", \"_diagram\": {}}]",
+        "display: 89A4BD0C | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Mcu/Design/SW interfaces/API functions | Images: [{\"_name\": \"Mcu_GetStmTicks\", \"_notes\": \"\", \"_guid\": null, \"_type\": \"\", \"_diagram\": {}}]"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 4868.2
+    },
+    {
+      "id": "cc03",
+      "question": "List all configuration parameters of AdcCdspMatFBConfig.",
+      "expected_answers": [
+        {
+          "text": "AdcCdspMatSecondaryInputSrc",
+          "kb_id": "EC65660E-98B3-40AC-AF03-68A494618FCE"
+        },
+        {
+          "text": "AdcCdspMatOperation",
+          "kb_id": "AF365CC9-64BA-40FF-8263-C2D1056E98FA"
+        },
+        {
+          "text": "AdcCdspMatConstOp",
+          "kb_id": "B36E8AAE-D7CE-4BFC-B210-20F1A1CDE028"
+        },
+        {
+          "text": "AdcCdspMatBitShift",
+          "kb_id": "73424CDF-C9E8-4E03-8AD4-4E50E8AF053D"
+        }
+      ],
+      "top_k_evidence": [
+        "has_cfgParam: AdcCdspSdaNumOfAccumSamples | The parameter configures the number of SDA filter block input samples to be acquired per SDA accumulation cycle.",
+        "has_cfgParam: AdcCdspSdaGainAdjustment | The parameter specifies the gain adjustment to be performed by right-shift operation on SDA filter block accumulation su",
+        "has_cfgParam: AdcCdspSdaNumOfAccumSamples"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 1021.3
+    },
+    {
+      "id": "cc01",
+      "question": "What is the default value of the parameter in ADC?",
+      "expected_answers": [
+        {
+          "text": "ADC: Conversion complete notification for AdcGroup, with multiple hardware triggers",
+          "kb_id": "23853A07-3812-4457-9786-79A42DF93737"
+        }
+      ],
+      "top_k_evidence": [
+        "_name: Dependency on AdcGroupResultHandlingMode and AdcGroupAccessMode parameters | display: Dependency on AdcGroupResultHandlingMode and AdcGroupAccessMode parameters | Type: rationale | _description: For single access AdcGroups configured with DMA-based result handling, the events are serviced by DMA alone and no notification is provided to user. | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/Configuration/Containers and parameters",
+        "_name: Default value of the parameter | display: Default value of the parameter | Type: rationale | _description: The notification function, referred to by the parameter, is user-defined. | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/Configuration/Containers and parameters",
+        "_name: AdcGroupResultHandlingMode | display: AdcGroupResultHandlingMode | _description: The parameter determines whether the result handling mechanism for the current AdcGroup is CPU or DMA mode. | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/Configuration/Containers and parameters"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 4653.2
+    },
+    {
+      "id": "cc02",
+      "question": "What is the default value of the AdcEnableDiagnostics parameter in ADC?",
+      "expected_answers": [
+        {
+          "text": "ADC: API to support broken-wire detection for a running AdcGroup",
+          "kb_id": "D9F601D2-41C6-487C-96E1-BBD4B3C4C17C"
+        }
+      ],
+      "top_k_evidence": [
+        "_name: API to support broken-wire detection for a running AdcGroup | display: API to support broken-wire detection for a running AdcGroup | Type: rationale | _description: The proper connection between the external sensor and the TMADC analog input pins can be validated only by observing the gradual change on enabling the broken-wire detection as well as the recovery of | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/Architectural decisions",
+        "_name: Default value of the AdcEnableStartStopGroupApi parameter | display: Default value of the AdcEnableStartStopGroupApi parameter | Type: rationale | _description: The executable code size can be optimized by switching off the availability of the software trigger mechanisms Adc_StartGroupConversion() and Adc_StopGroupConversion() at runtime. | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/Configuration/Containers and parameters",
+        "_name: Default value of the AdcEnableLimitCheck parameter | display: Default value of the AdcEnableLimitCheck parameter | Type: rationale | _description: The executable code size can be optimized by switching off the availability of the limit checking feature. | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/Configuration/Containers and parameters"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 4236.9
+    },
+    {
+      "id": "cc06",
+      "question": "What is the configuration parameter of AdcCdspAvgFBConfig?",
+      "expected_answers": [
+        {
+          "text": "AdcCdspAvgFilterLength",
+          "kb_id": "DFCA4EE3-B811-4055-BBAD-5A5A4ECD104D"
+        }
+      ],
+      "top_k_evidence": [
+        "_name: ADC: Dependency on the hardware derivative | display: ADC: Dependency on the hardware derivative | _description: The upper multiplicity of the AdcEcucPartitionRef parameter is one more than the total number of TMADC kernels available on the hardware derivative. Note: Refer to the HW Data Sheet for list of TMADC  | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/Configuration/Containers and parameters",
+        "_name: ADC: Multiplicity 0 of the AdcEcucPartitionRef parameter | display: ADC: Multiplicity 0 of the AdcEcucPartitionRef parameter | _description: The multiplicity of the AdcEcucPartitionRef parameter can be 0 only in non-partitioned mode of execution (the RmaExecutionUnitSel parameter is set to NO_PARTITION). | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/Configuration/Containers and parameters",
+        "_name: ADC: Default value of the AdcEcucPartitionRef parameter | display: ADC: Default value of the AdcEcucPartitionRef parameter | _description: The default value of the AdcEcucPartitionRef parameter is NULL. | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/Configuration/Containers and parameters"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 3152.3
+    },
+    {
+      "id": "cc07",
+      "question": "What is the desDec of AdcOnChipMonitoringInputSelect?",
+      "expected_answers": [
+        {
+          "text": "ADC: Dependency on common partition",
+          "kb_id": "B39F23C1-E49A-4D88-B3D0-F75281CAF5CB"
+        }
+      ],
+      "top_k_evidence": [
+        "_name: AdcGroup level configurations for on-chip signal monitoring feature | display: AdcGroup level configurations for on-chip signal monitoring feature | Type: rationale | _description: Various on-chip signals can be monitored at run-time by reconfiguring the monitoring AdcChannels using the software conversion handling APIs. To achieve this, the on-chip signal configuration is provi | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/Architectural decisions",
+        "_name: Dependency on hardware derivative | display: Dependency on hardware derivative | Type: rationale | _description: The number of hardware triggers to ADC varies across the hardware derivatives. | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/Configuration/Containers and parameters",
+        "_name: Dependency on common partition | display: Dependency on common partition | Type: rationale | _description: The ID of the TMADC kernel, whose output supervision signal is to be monitored by the AdcGroup, is configured in the hardware register for the supervision module select at runtime. This hardware regis | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/Configuration/Containers and parameters"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 3237.8
+    },
+    {
+      "id": "cc08",
+      "question": "What is the decision of ADC: Sharing of hardware resources across AdcGroups?",
+      "expected_answers": [
+        {
+          "text": "ADC: Configuration at AdcGroup level",
+          "kb_id": "006A0B5D-B273-42E7-9E28-E710B5988D46"
+        }
+      ],
+      "top_k_evidence": [
+        "_name: Dependency on AdcOnChipMonitoringConfig container node | display: Dependency on AdcOnChipMonitoringConfig container node | Type: rationale | _description: The conversion of on-chip monitoring channels can only be triggered by software-triggers as per the HW User Manual. | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/Configuration/Containers and parameters",
+        "_name: Priority of result handling | display: Priority of result handling | Type: rationale | _description: The AdcChannels associated with an AdcGroup get converted in a round-robin fashion. However, once the event for an AdcGroup is generated and routed to the CPU or DMA, only the priority of the service  | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/Configuration/Containers and parameters",
+        "_name: ADC: Hardware feature support | display: ADC: Hardware feature support | _description: The ADC driver shall additionally support the following non-AUTOSAR features supported by the hardware (planned for future SW releases) Support for external multiplexed analog inputs | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/Architectural decisions"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 3189.1
+    },
+    {
+      "id": "cc09",
+      "question": "What is the decision of ADC: Unique value of AdcEmuxControlInterfaceId parameter?",
+      "expected_answers": [
+        {
+          "text": "ADC: Hardware feature support",
+          "kb_id": "643972D6-213E-439A-8F7A-D3FC5F212DCB"
+        }
+      ],
+      "top_k_evidence": [
+        "_name: Configuration structure based on dynamic update support for the hardware resources | display: Configuration structure based on dynamic update support for the hardware resources | Type: rationale | _description: The TMADC channels are one-to-one mapped to AdcChannels, hence, the AdcChannel-level configuration parameters cannot be used to modify TMADC channel attributes at run-time. The TMADC channels can be m | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/Architectural decisions",
+        "_name: Hardware feature support | display: Hardware feature support | Type: rationale | _description: The feature for handling of external multiplexed analog inputs can provide user with additional utility and flexibility while using the ADC driver. The feature is also support by the hardware. | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/Architectural decisions",
+        "_name: Flexibility of mapping of ADC channels | display: Flexibility of mapping of ADC channels | Type: rationale | _description: The configurations provide flexibility to the user to map the AdcChannels to any TMADC converter core as well as any result register, belonging to the same TMADC kernel. | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/Architectural decisions"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 3412.1
+    },
+    {
+      "id": "cc12",
+      "question": "List all configuration parameters of AdcChannel.",
+      "expected_answers": [
+        {
+          "text": "AdcHwResultRegister",
+          "kb_id": "6D41F023-8A28-4393-A9C5-1DF7AF38599B"
+        },
+        {
+          "text": "AdcChannelRangeSelect",
+          "kb_id": "8B1C1853-C817-448A-982B-CB15F700C87D"
+        },
+        {
+          "text": "AdcChannelLimitCheck",
+          "kb_id": "6C8938E0-F362-4CDC-8711-6D4B429215B3"
+        },
+        {
+          "text": "AdcHwConverter",
+          "kb_id": "640897C6-424D-497F-9700-C55845CF0C4D"
+        },
+        {
+          "text": "AdcChannelId",
+          "kb_id": "482B876B-9787-4E46-875A-559B7A1427F2"
+        },
+        {
+          "text": "AdcChannelSampTime",
+          "kb_id": "D11259AC-99D0-488F-9CC6-A66170FBB368"
+        }
+      ],
+      "top_k_evidence": [
+        "(reverse) has_cfgParam: AdcGeneral",
+        "has_cfgParam: AdcSystemClockRef | The parameter refers to the system clock configured by the MCU driver.",
+        "has_cfgParam: AdcSystemClockRef"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 972.7
+    },
+    {
+      "id": "cc14",
+      "question": "List all values of Adc_StreamBufferModeType.",
+      "expected_answers": [
+        {
+          "text": "ADC_STREAM_BUFFER_LINEAR",
+          "kb_id": "53264F8B-46BA-4BAC-AC99-AA4CE0776219"
+        },
+        {
+          "text": "ADC_STREAM_BUFFER_CIRCULAR",
+          "kb_id": "DD664BF0-3E2F-49FA-B085-06625F9396F5"
+        }
+      ],
+      "top_k_evidence": [
+        "caller: Adc_lSetupDmaTcsLinkedList",
+        "caller: Adc_lValidResultEventHandler"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 864.6
+    },
+    {
+      "id": "cc16",
+      "question": "What is the desDec of AdcCdspIir6Coeff?",
+      "expected_answers": [
+        {
+          "text": "ADC: Fixed feedback coefficients",
+          "kb_id": "DDC26DF3-01DF-4F52-878D-75E428AC4E69"
+        }
+      ],
+      "top_k_evidence": [
+        "_name: Fixed feedback coefficients | display: Fixed feedback coefficients | Type: rationale | _description: The feedback coefficients a 00 , a 10 and a 20 are fixed by the CDSP firmware to optimize precision and adjust the gain accordingly. | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/Configuration/Containers and parameters",
+        "_name: Upper multiplicity of the AdcCdspFilterChainConfig container | display: Upper multiplicity of the AdcCdspFilterChainConfig container | Type: rationale | _description: The upper multiplicity of the AdcCdspFilterChainConfig container is chosen to optimize the software while also providing flexibility to configure multiple configuration sets for the various supported  | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/Configuration/Containers and parameters",
+        "_name: ADC: No LO filter chain support | display: ADC: No LO filter chain support | _description: The ADC driver does not support LO filter chain. | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/Configuration/Containers and parameters"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 2872.2
+    },
+    {
+      "id": "an02",
+      "question": "How many functions within the ADC module depend on ADC: Usage of DMA linked-list operation for DMA-based result handling?",
+      "expected_answers": [
+        {
+          "text": "ADC: Array size for monitoring AdcGroups",
+          "kb_id": "B2D3BAF0-AEC9-4BDA-8F7C-4A2F093B4976"
+        },
+        {
+          "text": "ADC: Extra set of TCSes for monitoring AdcGroups",
+          "kb_id": "B6116E3D-3F00-4C3D-9382-BA218767DD59"
+        }
+      ],
+      "top_k_evidence": [
+        "dependent: ADC: Array size for monitoring AdcGroups",
+        "dependent: ADC: Extra set of TCSes for monitoring AdcGroups"
+      ],
+      "hit_at_k": true,
+      "backend": "gnn",
+      "latency_ms": 1187.7
+    },
+    {
+      "id": "an01",
+      "question": "Which ADC driver functions utilize ADC: Usage of DMA linked-list operation for DMA-based result handling?",
+      "expected_answers": [
+        {
+          "text": "ADC: Array size for monitoring AdcGroups",
+          "kb_id": "B2D3BAF0-AEC9-4BDA-8F7C-4A2F093B4976"
+        },
+        {
+          "text": "ADC: Extra set of TCSes for monitoring AdcGroups",
+          "kb_id": "B6116E3D-3F00-4C3D-9382-BA218767DD59"
+        }
+      ],
+      "top_k_evidence": [
+        "_name: Hardware feature support | display: Hardware feature support | Type: rationale | _description: The feature for handling of external multiplexed analog inputs can provide user with additional utility and flexibility while using the ADC driver. The feature is also support by the hardware. | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/Architectural decisions",
+        "_name: AdcGroup level configurations for on-chip signal monitoring feature | display: AdcGroup level configurations for on-chip signal monitoring feature | Type: rationale | _description: Various on-chip signals can be monitored at run-time by reconfiguring the monitoring AdcChannels using the software conversion handling APIs. To achieve this, the on-chip signal configuration is provi | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/Architectural decisions",
+        "_name: DMA result handling for single access AdcGroups | display: DMA result handling for single access AdcGroups | Type: rationale | _description: For single access AdcGroups, the DMA hardware is configured by the ADC driver to generate an event after conversion completion of each set of samples for all AdcChannels of an AdcGroup, till the conve | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/Architectural decisions"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 3018.1
+    },
+    {
+      "id": "an04",
+      "question": "How many distinct functions in the ADC driver call Adc_lValidateGrpStatus?",
+      "expected_answers": [
+        {
+          "text": "6",
+          "entity_id": ""
+        }
+      ],
+      "top_k_evidence": [
+        "caller: Adc_lValidateGrpStatus",
+        "caller: Adc_lGetStreamLastPointer",
+        "caller: Adc_lPreparePostProcessedGrp"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 786.9
+    },
+    {
+      "id": "an06",
+      "question": "How many distinct ADC functions rely on ADC: Configuration at AdcGroup level for their operation?",
+      "expected_answers": [
+        {
+          "text": "ADC: Priority of result handling",
+          "kb_id": "AB706135-84D2-4A47-899E-AC355D0EB00A"
+        },
+        {
+          "text": "TMADC: primary hardware peripheral",
+          "kb_id": "838D6665-D459-4F01-B8F4-1B21B651E0C7"
+        },
+        {
+          "text": "ADC: Sharing of hardware resources across AdcGroups",
+          "kb_id": "82B94047-A79B-42CE-B1C4-90B27AC4F5B3"
+        }
+      ],
+      "top_k_evidence": [
+        "dependent: ADC: Priority of result handling",
+        "dependent: ADC: Sharing of hardware resources across AdcGroups",
+        "dependent: TMADC: primary hardware peripheral"
+      ],
+      "hit_at_k": true,
+      "backend": "gnn",
+      "latency_ms": 961.4
+    },
+    {
+      "id": "an08",
+      "question": "How many distinct functions in the AUTOSAR MCAL ADC driver call Adc_lGetHwUnitIndex?",
+      "expected_answers": [
+        {
+          "text": "8",
+          "entity_id": ""
+        }
+      ],
+      "top_k_evidence": [
+        "caller: Adc_lDeInit",
+        "caller: Adc_lExtractInterruptInfo",
+        "caller: Adc_lExtractRuntimeInfo"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 970.0
+    },
+    {
+      "id": "mh12",
+      "question": "In the AUTOSAR MCAL ADC driver, when Adc_lInitTimerChannel invokes Adc_lGetTimerModuleType, which memory section is Adc_lGetTimerModuleType placed in?",
+      "expected_answers": [
+        {
+          "text": "ADC_@@@@_SEC_CODE_ASIL_D",
+          "entity_id": ""
+        }
+      ],
+      "top_k_evidence": [
+        "No results found."
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 32430.3
+    },
+    {
+      "id": "an05",
+      "question": "Which ADC driver functions make use of ADC: Configuration at AdcGroup level?",
+      "expected_answers": [
+        {
+          "text": "ADC: Priority of result handling",
+          "kb_id": "AB706135-84D2-4A47-899E-AC355D0EB00A"
+        },
+        {
+          "text": "TMADC: primary hardware peripheral",
+          "kb_id": "838D6665-D459-4F01-B8F4-1B21B651E0C7"
+        },
+        {
+          "text": "ADC: Sharing of hardware resources across AdcGroups",
+          "kb_id": "82B94047-A79B-42CE-B1C4-90B27AC4F5B3"
+        }
+      ],
+      "top_k_evidence": [
+        "_name: Adc_lReportError | display: Adc_lReportError | _description: The local function calls the appropriate error handlers. | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Local functions | Images: [{\"_name\": \"Adc_lReportError\", \"_notes\": \"\", \"_guid\": null, \"_type\": \"\", \"_diagram\": {}}]",
+        "_name: Adc_lGetPartitionIndex | display: Adc_lGetPartitionIndex | _description: The local function returns the index of the partition associated with the requested execution index. | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Local functions | Images: [{\"_name\": \"Adc_lGetPartitionIndex\", \"_notes\": \"\", \"_guid\": null, \"_type\": \"\", \"_diagram\": {}}]",
+        "_name: Adc_k Data | display: Adc_k Data | _description: The constant global data structure variable holds the data associated to partition-specific resources of the ADC driver. A global structure variable is needed to extract partition-specific data, as th | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Global variables"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 3080.2
+    },
+    {
+      "id": "an11",
+      "question": "Which ADC driver functions rely on ADC: Hardware feature support?",
+      "expected_answers": [
+        {
+          "text": "ADC: Concurrent access protection for data and registers modified at runtime",
+          "kb_id": "2A9F7C5D-4A0C-450F-8F4A-D12E71895138"
+        },
+        {
+          "text": "ADC: Unique value of AdcEmuxControlInterfaceId parameter",
+          "kb_id": "4C05A0D8-7ED4-41AC-B950-9BFFAEB37F9A"
+        },
+        {
+          "text": "ADC: Integrity of application buffer",
+          "kb_id": "EC7C4EE2-3D94-46D5-B7A6-133A4D4BDB4B"
+        },
+        {
+          "text": "TMADC: primary hardware peripheral",
+          "kb_id": "838D6665-D459-4F01-B8F4-1B21B651E0C7"
+        }
+      ],
+      "top_k_evidence": [
+        "_name: ADC: Configuration structure based on dynamic update support for the hardware resources | display: ADC: Configuration structure based on dynamic update support for the hardware resources | _description: The TMADC hardware provides flexibility to reconfigure some attributes at run-time while others are restricted to be configured at init-time. The ADC driver decide whether the configuration parameters | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/Architectural decisions",
+        "_name: Dynamic configuration | display: Dynamic configuration | Type: rationale | _description: The following configurations of the TMADC IP are dynamic and can be altered at run-time: Triggering software triggered conversion for TMADC channel Auto-trigger for TMADC channel Hardware trigger line | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/Architectural decisions",
+        "_name: DMA mode | display: DMA mode | Type: rationale | _description: DMA mode is useful for applications where AdcGroups are started once and then application only expects results to be updated to the application buffers. This would significantly reduce CPU load with t | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/Architectural decisions"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 4116.2
+    },
+    {
+      "id": "an16",
+      "question": "How many functions in the ADC driver depend on ADC: Configurations at AdcChannel-level?",
+      "expected_answers": [
+        {
+          "text": "ADC: Unique value of the AdcHwResultRegister parameter",
+          "kb_id": "CFFEB3A5-97B9-4236-81CB-4A91008F1F33"
+        },
+        {
+          "text": "TMADC: primary hardware peripheral",
+          "kb_id": "838D6665-D459-4F01-B8F4-1B21B651E0C7"
+        }
+      ],
+      "top_k_evidence": [
+        "dependent: ADC: Unique value of the AdcHwResultRegister parameter",
+        "dependent: TMADC: primary hardware peripheral"
+      ],
+      "hit_at_k": true,
+      "backend": "gnn",
+      "latency_ms": 893.9
+    },
+    {
+      "id": "an10",
+      "question": "What is the total number of ADC functions that rely on Adc_lGetTimerHwType?",
+      "expected_answers": [
+        {
+          "text": "Adc_lInitCheckTimerAtomChannel",
+          "kb_id": "6FEF14F4-FDD3-4259-B1DA-F7453B5E1D93"
+        },
+        {
+          "text": "Adc_lInitTimerAtomChannel",
+          "kb_id": "7EE93073-9E44-4A56-B309-96219C6EF3FB"
+        },
+        {
+          "text": "Adc_lStartTimerTomCh",
+          "kb_id": "EC266FD7-2538-46C1-A286-64E21B0ADD5C"
+        },
+        {
+          "text": "Adc_lStartTimerAtomCh",
+          "kb_id": "200C941D-15AF-4D88-9161-9084322C079B"
+        },
+        {
+          "text": "Adc_lInitTimerTomChannel",
+          "kb_id": "FE45B471-E311-4E0C-AAAA-49EB284EE865"
+        },
+        {
+          "text": "Adc_lDeInitTimerAtomChannel",
+          "kb_id": "651575F2-8B4F-4E38-87C4-7F660F2EB6E1"
+        },
+        {
+          "text": "Adc_lInitCheckTimerTomChannel",
+          "kb_id": "EE14B2E5-FAE5-43ED-A0BE-2629FEFDAD4F"
+        },
+        {
+          "text": "Adc_lDeInitTimerTomChannel",
+          "kb_id": "C319E295-6EDC-4216-8C0F-61433FA0B828"
+        }
+      ],
+      "top_k_evidence": [
+        "display: 64EA9C82 | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Mcu/Design/SW interfaces/API functions | Images: [{\"_name\": \"Mcu_GetStmResolution\", \"_notes\": \"\", \"_guid\": null, \"_type\": \"\", \"_diagram\": {}}]",
+        "_name: Mcu_GetStmResolution | display: Mcu_GetStmResolution | _description: Provides the resolution of STM timer in pico-seconds based on the current clock source (backup or PLL). | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Mcu/Architecture/Static view/Exported SW interfaces/API functions",
+        "display: 18976C9F"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 3752.7
+    },
+    {
+      "id": "an15",
+      "question": "Enumerate all ADC driver functions that reference ADC: Configurations at AdcChannel-level.",
+      "expected_answers": [
+        {
+          "text": "ADC: Unique value of the AdcHwResultRegister parameter",
+          "kb_id": "CFFEB3A5-97B9-4236-81CB-4A91008F1F33"
+        },
+        {
+          "text": "TMADC: primary hardware peripheral",
+          "kb_id": "838D6665-D459-4F01-B8F4-1B21B651E0C7"
+        }
+      ],
+      "top_k_evidence": [
+        "dependent: ADC: Unique value of the AdcHwResultRegister parameter",
+        "dependent: TMADC: primary hardware peripheral"
+      ],
+      "hit_at_k": true,
+      "backend": "gnn",
+      "latency_ms": 918.9
+    },
+    {
+      "id": "an18",
+      "question": "How many distinct ADC driver functions call Adc_lGetConfigPtr?",
+      "expected_answers": [
+        {
+          "text": "3",
+          "entity_id": ""
+        }
+      ],
+      "top_k_evidence": [
+        "caller: Adc_lInitErrCheck",
+        "caller: Adc_lValidateGrp",
+        "caller: Adc_lValidatePartition"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 812.6
+    },
+    {
+      "id": "an20",
+      "question": "How many functions within the ADC module depend on ADC: AdcGroup level configurations for on-chip signal monitoring feature?",
+      "expected_answers": [
+        {
+          "text": "ADC: Dependency on common partition",
+          "kb_id": "B39F23C1-E49A-4D88-B3D0-F75281CAF5CB"
+        },
+        {
+          "text": "ADC: Array size for monitoring AdcGroups",
+          "kb_id": "B2D3BAF0-AEC9-4BDA-8F7C-4A2F093B4976"
+        },
+        {
+          "text": "ADC: Synchronize supervision signal selection and start request for corresponding monitoring AdcGroup",
+          "kb_id": "B82C8EC3-3A26-4800-BC5F-D82426DC8EA4"
+        },
+        {
+          "text": "ADC: Extra set of TCSes for monitoring AdcGroups",
+          "kb_id": "B6116E3D-3F00-4C3D-9382-BA218767DD59"
+        }
+      ],
+      "top_k_evidence": [
+        "dependent: ADC: Array size for monitoring AdcGroups",
+        "dependent: ADC: Dependency on common partition",
+        "dependent: ADC: Extra set of TCSes for monitoring AdcGroups"
+      ],
+      "hit_at_k": true,
+      "backend": "gnn",
+      "latency_ms": 1066.7
+    },
+    {
+      "id": "an17",
+      "question": "Which ADC driver functions in the AUTOSAR MCAL codebase call Adc_lGetPartitionIndex?",
+      "expected_answers": [
+        {
+          "text": "Adc_lValidateGroupNotification",
+          "entity_id": ""
+        }
+      ],
+      "top_k_evidence": [
+        "_name: ant_generator.xml | display: ant_generator.xml | _description: Tresos support file to generate and rename multiple post-build configuration when using variation point | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/File structure/Code generator plugin files",
+        "_name: Adc.xdm | display: Adc.xdm | _description: Tresos format XML data schema file for ADC driver | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/File structure/Code generator plugin files",
+        "_name: plugin.properties | display: plugin.properties | _description: Tresos plugin support file for ADC driver | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/File structure/Code generator plugin files"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 3064.0
+    },
+    {
+      "id": "an19",
+      "question": "Which ADC driver functions utilize ADC: AdcGroup level configurations for on-chip signal monitoring feature?",
+      "expected_answers": [
+        {
+          "text": "ADC: Dependency on common partition",
+          "kb_id": "B39F23C1-E49A-4D88-B3D0-F75281CAF5CB"
+        },
+        {
+          "text": "ADC: Array size for monitoring AdcGroups",
+          "kb_id": "B2D3BAF0-AEC9-4BDA-8F7C-4A2F093B4976"
+        },
+        {
+          "text": "ADC: Synchronize supervision signal selection and start request for corresponding monitoring AdcGroup",
+          "kb_id": "B82C8EC3-3A26-4800-BC5F-D82426DC8EA4"
+        },
+        {
+          "text": "ADC: Extra set of TCSes for monitoring AdcGroups",
+          "kb_id": "B6116E3D-3F00-4C3D-9382-BA218767DD59"
+        }
+      ],
+      "top_k_evidence": [
+        "_name: ADC: DMA based result handling | display: ADC: DMA based result handling | _description: In DMA mode, the user can start conversion and once the converted results are available, the results are copied to the application buffer by DMA without any CPU intervention. Note: - ADC driver does n | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/Architectural decisions",
+        "_name: GrpTcsDataPtr | display: GrpTcsDataPtr | _description: Pointer to set of data for the used Dma TCs for AdcGroup belonging to the TMADC kernel corresponding to the AdcHwUnit",
+        "_name: Adc_k _HwUnitGroupMapData | display: Adc_k _HwUnitGroupMapData | _description: The global constant data array holds pointers to the data structure variables for the AdcHwUnits configured for a partition and the data array for the associated AdcGroups and their TCS linked list, i | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Global variables"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 3028.2
+    },
+    {
+      "id": "sh23",
+      "question": "In which memory section is the Adc_EnableGroupNotification function implemented?",
+      "expected_answers": [
+        {
+          "text": "ADC_@@@@_SEC_CODE_ASIL_D",
+          "kb_id": "D5A064E4-DEB5-495B-A477-C8C61BBCB64D_memsec"
+        }
+      ],
+      "top_k_evidence": [
+        "_name: ADC_ _@@@@_SEC_CONST_ASIL_D_32 | display: ADC_ _@@@@_SEC_CONST_ASIL_D_32 | _description: The constant data holds the data for the hardware triggers associated with a partition. A global data array is needed to extract hardware trigger-specific data, as this information is shared across mu | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Global variables",
+        "_name: ADC_ _@@@@_SEC_CONST_ASIL_D_32 | display: ADC_ _@@@@_SEC_CONST_ASIL_D_32 | _description: The constant global data structure variable holds the data associated to partition-specific resources of the ADC driver. A global structure variable is needed to extract partition-specific data, as th | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Global variables",
+        "_name: ADC_ _@@@@_SEC_VAR_CLEARED_ASIL_D_LOCAL_UNSPECIFIED | display: ADC_ _@@@@_SEC_VAR_CLEARED_ASIL_D_LOCAL_UNSPECIFIED | _description: The global data array holds set of AdcGroup data for the AdcHwUnit. A global array is needed to access AdcGroup-specific data based on the AdcGroup index, as this information is shared across multiple | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Global variables"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 3761.6
+    },
+    {
+      "id": "sh24",
+      "question": "What design decision determines the default value for AdcMissedHwTriggerNotification?",
+      "expected_answers": [
+        {
+          "text": "ADC: Default value of the parameter",
+          "kb_id": "FC261D2A-195C-4FDD-8C06-7DA5F4BA91DE"
+        }
+      ],
+      "top_k_evidence": [
+        "_name: Interrupt handler for missed hardware trigger notification | display: Interrupt handler for missed hardware trigger notification | Type: rationale | _description: The different AdcChannels associated with an AdcGroup may have different sampling times. Hence, the hardware trigger may be ignored for some of the AdcChannels and processed for others. This may lead  | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/Architectural decisions",
+        "_name: Dependency on the AdcSafetyErrorDetect parameter | display: Dependency on the AdcSafetyErrorDetect parameter | Type: rationale | _description: Disabling detection of both the runtime and the safety errors may lead to driver misbehavior as the occurrence of certain errors should prevent further processing by the driver to avoid undefined beha | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/Configuration/Containers and parameters",
+        "_name: Missed hardware trigger notification mechanism | display: Missed hardware trigger notification mechanism | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/User Manual/Integration hints/Usage of interfaces/Key information"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 3223.2
+    },
+    {
+      "id": "sh25",
+      "question": "Which memory section contains the implementation of Adc_lGetStreamLastPointer?",
+      "expected_answers": [
+        {
+          "text": "ADC_@@@@_SEC_CODE_ASIL_D",
+          "kb_id": "4F0B2FDD-2DBA-4FF7-87E0-88729E661C82_memsec"
+        }
+      ],
+      "top_k_evidence": [
+        "_name: DMA_ _ _@@@@_SEC_VAR_CLEARED_ASIL_D_LOCAL_UNSPECIFIED | display: DMA_ _ _@@@@_SEC_VAR_CLEARED_ASIL_D_LOCAL_UNSPECIFIED | _description: Structure to hold the partition specific RAM data. A global variable is needed as this variable is accessed by APIs invoked from multiple partitions. | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Dma/Design/Global variables",
+        "_name: ADC_@@@@_SEC_CONST_ASIL_D_32 | display: ADC_@@@@_SEC_CONST_ASIL_D_32 | _description: The global constant data array holds pointers to the data structure variables for the AdcHwUnits configured for a partition and the data array for the associated AdcGroups and their TCS linked list, i | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Global variables",
+        "_name: ADC_ _@@@@_SEC_CONST_ASIL_D_32 | display: ADC_ _@@@@_SEC_CONST_ASIL_D_32 | _description: The constant data holds the data for the hardware triggers associated with a partition. A global data array is needed to extract hardware trigger-specific data, as this information is shared across mu | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Global variables"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 3886.4
+    },
+    {
+      "id": "sh27",
+      "question": "Which enumeration values are defined for Adc_GroupConvModeType to specify the conversion mode?",
+      "expected_answers": [
+        {
+          "text": "ADC_CONV_MODE_CONTINUOUS",
+          "kb_id": "D0179879-8E87-4124-9CAD-82FB591533E0"
+        },
+        {
+          "text": "ADC_CONV_MODE_ONESHOT",
+          "kb_id": "9720C939-5DD2-49DD-B0E2-2A2B898EE653"
+        }
+      ],
+      "top_k_evidence": [
+        "_name: ADC: Default value of the parameter | display: ADC: Default value of the parameter | _description: The default value of the parameter is NULL. | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/Configuration/Containers and parameters",
+        "_name: ADC: Dependency on AdcGroupResultHandlingMode and AdcGroupAccessMode parameters | display: ADC: Dependency on AdcGroupResultHandlingMode and AdcGroupAccessMode parameters | _description: The AdcNotificationWithTriggerSource parameter is not configurable when the AdcGroupResultHandlingMode parameter is configured as ADC_DMA_MODE_RESULT_HANDLING and the AdcGroupAccessMode parameter is c | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/Configuration/Containers and parameters",
+        "_name: ADC: Dependency on AdcPostProcessingConfig container | display: ADC: Dependency on AdcPostProcessingConfig container | _description: The AdcNotificationWithTriggerSource parameter is not configurable for AdcGroups configured with post-processing. | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/Configuration/Containers and parameters"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 3568.5
+    },
+    {
+      "id": "sh36",
+      "question": "Which design decisions are influenced by the ADC: Dependency on the AdcGroupResultHandlingMode parameter?",
+      "expected_answers": [
+        {
+          "text": "ADC: DMA result handling for streaming access AdcGroups",
+          "kb_id": "47DB0549-D97F-419B-819C-B472D0ACFBFA"
+        }
+      ],
+      "top_k_evidence": [
+        "_name: DMA result handling for streaming access AdcGroups | display: DMA result handling for streaming access AdcGroups | Type: rationale | _description: For streaming access AdcGroups, the TMADC hardware is configured by the ADC driver to generate an event after conversion completion of multiple sets of samples for all AdcChannels of an AdcGroup, as c | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/Architectural decisions",
+        "_name: DMA result handling for single access AdcGroups | display: DMA result handling for single access AdcGroups | Type: rationale | _description: For single access AdcGroups, the DMA hardware is configured by the ADC driver to generate an event after conversion completion of each set of samples for all AdcChannels of an AdcGroup, till the conve | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/Architectural decisions",
+        "_name: ADC: Configuration at AdcGroup level | display: ADC: Configuration at AdcGroup level | _description: The following non-AUTOSAR hardware resource related configurations are provided at AdcGroup level: Configuration for trigger source and conversion mode Configuration for hardware trigger lines, associ | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/Architectural decisions"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 3296.1
+    },
+    {
+      "id": "sh39",
+      "question": "What is the designated memory section for the Adc_lStartDmaChannel function?",
+      "expected_answers": [
+        {
+          "text": "ADC_@@@@_SEC_CODE_ASIL_D",
+          "kb_id": "67B8A9F9-8759-411B-B289-F9F1D690DEFF_memsec"
+        }
+      ],
+      "top_k_evidence": [
+        "_name: Adc_MemMap.h | display: Adc_MemMap.h | _description: File (static) containing the memory section definitions used by the ADC driver | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/File structure/C file structure | IncludePreference: Ignore",
+        "_name: ADC_ _@@@@_SEC_CONST_ASIL_D_32 | display: ADC_ _@@@@_SEC_CONST_ASIL_D_32 | _description: The constant global data structure variable holds the data associated to partition-specific resources of the ADC driver. A global structure variable is needed to extract partition-specific data, as th | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Global variables",
+        "_name: ADC_ _@@@@_SEC_VAR_CLEARED_ASIL_D_LOCAL_UNSPECIFIED | display: ADC_ _@@@@_SEC_VAR_CLEARED_ASIL_D_LOCAL_UNSPECIFIED | _description: The global data array holds set of AdcGroup data for the AdcHwUnit. A global array is needed to access AdcGroup-specific data based on the AdcGroup index, as this information is shared across multiple | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Global variables"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 3771.6
+    },
+    {
+      "id": "mh21",
+      "question": "In which memory section is the function ultimately called by Adc_lStartEruCh through its runtime protection exit placed?",
+      "expected_answers": [
+        {
+          "text": "0B6410E0_memsec",
+          "kb_id": "0B6410E0-CE2F-47E6-9F94-75CF12AF51D3_memsec"
+        }
+      ],
+      "top_k_evidence": [
+        "display: 929E351D_memsec | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Mcu/Architecture/Static view/Exported SW interfaces/API functions",
+        "display: 14EC748C_memsec | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Mcu/Architecture/Static view/Exported SW interfaces/API functions",
+        "display: 57F7E5DA_memsec | _fqn: AURIX_3G/AURIX_3G_MCAL/Stubs/Dem/Exported SW Interfaces/API Functions"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 4096.4
+    },
+    {
+      "id": "mh23",
+      "question": "Adc_lSetupDmaTcsLinkedList calls Adc_lGetGrpBufferMode; in which memory section is the Adc_lGetGrpBufferMode function located?",
+      "expected_answers": [
+        {
+          "text": "ADC_@@@@_SEC_CODE_ASIL_D",
+          "entity_id": ""
+        }
+      ],
+      "top_k_evidence": [
+        "_name: ADC_ _@@@@_SEC_CONST_ASIL_D_32 | display: ADC_ _@@@@_SEC_CONST_ASIL_D_32 | _description: The constant global data structure variable holds the data associated to partition-specific resources of the ADC driver. A global structure variable is needed to extract partition-specific data, as th | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Global variables",
+        "_name: Adc_k HwTrigData | display: Adc_k HwTrigData | _description: The constant data holds the data for the hardware triggers associated with a partition. A global data array is needed to extract hardware trigger-specific data, as this information is shared across mu | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Global variables",
+        "_name: Dma_ Data | display: Dma_ Data | _description: Structure to hold the partition specific RAM data. A global variable is needed as this variable is accessed by APIs invoked from multiple partitions. | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Dma/Design/Global variables"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 4280.6
+    },
+    {
+      "id": "se13",
+      "question": "Why does the ADC driver have a dependency on the hardware derivative, and what is the conceptual significance of this relationship in its architecture?",
+      "expected_answers": [
+        {
+          "text": "Dependency on the hardware derivative",
+          "kb_id": "F8B7D71E-E7C0-419F-8CA6-E3F419ADDF6A"
+        }
+      ],
+      "top_k_evidence": [
+        "has_rationale: Dependency on hardware derivative | The number of hardware triggers to ADC varies across the hardware derivatives.",
+        "name: Dependency on hardware derivative | nodeType: rationale",
+        "name: Dependency on hardware derivative"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 52634.8
+    },
+    {
+      "id": "mh24",
+      "question": "In the call chain originating from Adc_lValidateGrpStatus and proceeding through Adc_lValidateGrpResourceStatus, which function is ultimately invoked?",
+      "expected_answers": [
+        {
+          "text": "ActiveChMask",
+          "entity_id": ""
+        }
+      ],
+      "top_k_evidence": [
+        "_name: Adc_lValidateDmaChannelStatus | display: Adc_lValidateDmaChannelStatus | _description: The local function validates that the DMA channel associated with the requested AdcGroup or the corresponding TCS linked list is not already in use. | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Local functions | Images: [{\"_name\": \"Adc_lValidateDmaChannelStatus\", \"_notes\": \"\", \"_guid\": null, \"_type\": \"\", \"_diagram\": {}}]",
+        "_name: Adc_lGetHwUnitIndex | display: Adc_lGetHwUnitIndex | _description: The local function extracts AdcHwUnit index from HwUnitIdMap. | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Local functions",
+        "_name: Adc_lGetConfigPtr | display: Adc_lGetConfigPtr | _description: The local function returns the root configuration pointer associated to the requested partition index. | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Local functions"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 4784.4
+    },
+    {
+      "id": "mh26",
+      "question": "In which memory section is the base address retrieval function, used by Adc_lStartTimerAtomCh, placed?",
+      "expected_answers": [
+        {
+          "text": "C844D9A2_memsec",
+          "kb_id": "C844D9A2-AC98-4B74-8160-46C221B08F08_memsec"
+        }
+      ],
+      "top_k_evidence": [
+        "_name: ADC_@@@@_SEC_CONST_ASIL_D_32 | display: ADC_@@@@_SEC_CONST_ASIL_D_32 | _description: The global constant data array holds pointers to the data structure variables for the AdcHwUnits configured for a partition and the data array for the associated AdcGroups and their TCS linked list, i | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Global variables",
+        "_name: ADC_ _@@@@_SEC_CONST_ASIL_D_32 | display: ADC_ _@@@@_SEC_CONST_ASIL_D_32 | _description: The constant global data structure variable holds the data associated to partition-specific resources of the ADC driver. A global structure variable is needed to extract partition-specific data, as th | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Global variables",
+        "_name: ADC_ _@@@@_SEC_VAR_CLEARED_ASIL_D_LOCAL_UNSPECIFIED | display: ADC_ _@@@@_SEC_VAR_CLEARED_ASIL_D_LOCAL_UNSPECIFIED | _description: The global data array holds set of AdcGroup data for the AdcHwUnit. A global array is needed to access AdcGroup-specific data based on the AdcGroup index, as this information is shared across multiple | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Global variables"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 4586.4
+    },
+    {
+      "id": "mh27",
+      "question": "From Adc_lInitTimerChannel, what function is ultimately called through Adc_lInitTimerAtomChannel in the call chain?",
+      "expected_answers": [
+        {
+          "text": "Gtm_GetBaseAddrAgc",
+          "entity_id": ""
+        }
+      ],
+      "top_k_evidence": [
+        "_name: Adc_lGetTimerHwType | display: Adc_lGetTimerHwType | _description: The local function extracts timer hardware type from the provided TimerGCInfo. | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Local functions",
+        "_name: Adc_lGetTimerModuleId | display: Adc_lGetTimerModuleId | _description: The local function extracts timer module ID from the provided TimerGCInfo. | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Local functions",
+        "_name: Mcu_GetStmResolution | display: Mcu_GetStmResolution | _description: Provides the resolution of STM timer in pico-seconds based on the current clock source (backup or PLL). | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Mcu/Architecture/Static view/Exported SW interfaces/API functions"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 5491.2
+    },
+    {
+      "id": "mh30",
+      "question": "From Adc_lInitErrCheck, which function is ultimately invoked through Adc_lReportError?",
+      "expected_answers": [
+        {
+          "text": "Det_ReportError",
+          "entity_id": ""
+        }
+      ],
+      "top_k_evidence": [
+        "display: 89A4BD0C | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Mcu/Design/SW interfaces/API functions | Images: [{\"_name\": \"Mcu_GetStmTicks\", \"_notes\": \"\", \"_guid\": null, \"_type\": \"\", \"_diagram\": {}}]",
+        "display: 64EA9C82 | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Mcu/Design/SW interfaces/API functions | Images: [{\"_name\": \"Mcu_GetStmResolution\", \"_notes\": \"\", \"_guid\": null, \"_type\": \"\", \"_diagram\": {}}]",
+        "_name: Adc_k Data | display: Adc_k Data | _description: The constant global data structure variable holds the data associated to partition-specific resources of the ADC driver. A global structure variable is needed to extract partition-specific data, as th | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Global variables"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 5331.5
+    },
+    {
+      "id": "mh33",
+      "question": "In the call chain starting at Adc_lInitTimerChannel, which function is ultimately invoked through Adc_lInitTimerTomChannel?",
+      "expected_answers": [
+        {
+          "text": "Gtm_GetBaseAddrTom",
+          "entity_id": ""
+        }
+      ],
+      "top_k_evidence": [
+        "_name: Gtm_GetBaseAddrAgc | display: Gtm_GetBaseAddrAgc | _description: The interface to calculate the base address of the AGC of the ATOM module passed as input. The address calculation is done on the available HW for a specific device and not based on the Gtm driver con | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Gtm/Architecture/Static view/Exported SW interfaces/API functions",
+        "_name: Adc_lGetTimerModuleId | display: Adc_lGetTimerModuleId | _description: The local function extracts timer module ID from the provided TimerGCInfo. | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Local functions",
+        "_name: Adc_lGetTimerHwType | display: Adc_lGetTimerHwType | _description: The local function extracts timer hardware type from the provided TimerGCInfo. | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Local functions"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 5423.9
+    },
+    {
+      "id": "mh35",
+      "question": "Starting from Adc_lInitTimerChannel, which function is ultimately invoked through Adc_lInitTimerAtomChannel?",
+      "expected_answers": [
+        {
+          "text": "MCALUTIL_COUNTLEADINGZEROS",
+          "entity_id": ""
+        }
+      ],
+      "top_k_evidence": [
+        "has_memsec: ADC_@@@@_SEC_CODE_ASIL_D",
+        "references_via_Adc_lGetTimerModuleType: Adc_lGetTimerModuleType | The local function extracts timer module type from  the provided TimerGCInfo.",
+        "references_via_Adc_lInitTimerAtomChannel: Adc_lInitTimerAtomChannel | The local function initialize the ATOM channels belonging to the AGC."
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 3169.0
+    },
+    {
+      "id": "mh36",
+      "question": "Which memory section contains the referenced function Adc_lUnLockProtRuntime that Adc_lStartEruCh calls?",
+      "expected_answers": [
+        {
+          "text": "ADC_@@@@_SEC_CODE_ASIL_D",
+          "entity_id": ""
+        }
+      ],
+      "top_k_evidence": [
+        "display: 2A74538D_memsec | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Local functions",
+        "display: C21389F3_memsec | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Local functions",
+        "_name: ADC_ _@@@@_SEC_CONST_ASIL_D_32 | display: ADC_ _@@@@_SEC_CONST_ASIL_D_32 | _description: The constant global data structure variable holds the data associated to partition-specific resources of the ADC driver. A global structure variable is needed to extract partition-specific data, as th | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Global variables"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 4807.8
+    },
+    {
+      "id": "mh37",
+      "question": "When Adc_lValidResultEventHandler stops a regular group via its associated function, where is the code for that stop operation located in memory?",
+      "expected_answers": [
+        {
+          "text": "ADC_@@@@_SEC_CODE_ASIL_D",
+          "kb_id": "5FE56DA0-BEEA-4723-963E-DB332AC1C369_memsec"
+        }
+      ],
+      "top_k_evidence": [
+        "_name: Adc_lValidateHwTriggerStatus | display: Adc_lValidateHwTriggerStatus | _description: The local function validates that the hardware trigger sources, which are configured to trigger the requested AdcGroup and are to be configured using ADC driver APIs, are not already in use. | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Local functions | Images: [{\"_name\": \"Adc_lValidateHwTriggerStatus\", \"_notes\": \"\", \"_guid\": null, \"_type\": \"\", \"_diagram\": {}}]",
+        "_name: Adc_lValidateGrpResourceStatus | display: Adc_lValidateGrpResourceStatus | _description: The local function validates that the hardware resources, used by the requested AdcGroup, are not already in use. | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Local functions | Images: [{\"_name\": \"Adc_lValidateGrpResourceStatus\", \"_notes\": \"\", \"_guid\": null, \"_type\": \"\", \"_diagram\": {}}]",
+        "_name: Adc_lResetHwTrig | display: Adc_lResetHwTrig | _description: The local function resets the flags corresponding to the hardware trigger sources that are internally configured to trigger the requested AdcGroup. | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Local functions | Images: [{\"_name\": \"Adc_lResetHwTrig\", \"_notes\": \"\", \"_guid\": null, \"_type\": \"\", \"_diagram\": {}}]"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 5165.7
+    },
+    {
+      "id": "mh38",
+      "question": "From Adc_lInit in the AUTOSAR MCAL ADC driver, which function is ultimately invoked through Adc_lReportError to report the diagnostic error?",
+      "expected_answers": [
+        {
+          "text": "Det_ReportError",
+          "entity_id": ""
+        }
+      ],
+      "top_k_evidence": [
+        "display: 45D364BE | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/McalUtil/Design/SW interfaces/API functions",
+        "_name: Adc_lGetGrpResultHandlingMode | display: Adc_lGetGrpResultHandlingMode | _description: The local function extracts result handling mode from the requested AdcGroup symbolic name. | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Local functions",
+        "_name: Adc_k _HwUnitGroupMapData | display: Adc_k _HwUnitGroupMapData | _description: The global constant data array holds pointers to the data structure variables for the AdcHwUnits configured for a partition and the data array for the associated AdcGroups and their TCS linked list, i | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Global variables"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 5235.8
+    },
+    {
+      "id": "mh40",
+      "question": "Which timer channel start function is ultimately called when Adc_lStartRegularGrp initiates a hardware-triggered group?",
+      "expected_answers": [
+        {
+          "text": "Adc_lStartTimerAtomCh",
+          "kb_id": "200C941D-15AF-4D88-9161-9084322C079B"
+        }
+      ],
+      "top_k_evidence": [
+        "has_memsec: ADC_@@@@_SEC_CODE_ASIL_D",
+        "references_via_Adc_lStartEruCh: Adc_lStartEruCh | The local function configures the dynamic properties and starts the ERU triggers associated with the requested AdcGroup.",
+        "references_via_Adc_lGetTimerModuleType: Adc_lGetTimerModuleType | The local function extracts timer module type from  the provided TimerGCInfo."
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 4505.9
+    },
+    {
+      "id": "se21",
+      "question": "What design constraints led to the lower multiplicity of ModCommonPartitionRef and ModMappableElementPartitionRef in the ADC driver?",
+      "expected_answers": [
+        {
+          "text": "Support for monolithic use case",
+          "kb_id": "8F743927-25D5-479C-8D28-5AD3D59EC0BF"
+        }
+      ],
+      "top_k_evidence": [
+        "_name: ADC: DMA result handling for streaming access AdcGroups | display: ADC: DMA result handling for streaming access AdcGroups | _description: DMA based result handling for streaming access software triggered and hardware triggered AdcGroups: DMA transfers the AdcGroup result to the application buffer after every conversion completion. The A | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/Architectural decisions",
+        "_name: Dependency on the AdcGroupResultHandlingMode parameter for limit-checking | display: Dependency on the AdcGroupResultHandlingMode parameter for limit-checking | Type: rationale | _description: Limit-checking feature is usually used for detecting abnormal results and the user may require immediate notification. However, in the DMA result handling mode, notification is either not provided at  | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/Configuration/Containers and parameters",
+        "_name: Dependency on AdcOnChipMonitoringConfig container node | display: Dependency on AdcOnChipMonitoringConfig container node | Type: rationale | _description: The ADC driver does not support grouping together of non-monitoring and monitoring AdcChannels. Note: The AdcChannel IDs 0 to 15 indicate no-monitoring AdcChannels and AdcChannel IDs 16 and 17 indicat | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/Configuration/Containers and parameters"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 3828.5
+    },
+    {
+      "id": "an22",
+      "question": "How many distinct ADC driver functions call Adc_lValidatePartition?",
+      "expected_answers": [
+        {
+          "text": "1",
+          "entity_id": ""
+        }
+      ],
+      "top_k_evidence": [
+        "caller: Adc_lValidateGroupNotification"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 1116.3
+    },
+    {
+      "id": "an24",
+      "question": "How many distinct ADC driver functions call Dem_SetEventStatus?",
+      "expected_answers": [
+        {
+          "text": "8",
+          "entity_id": ""
+        }
+      ],
+      "top_k_evidence": [
+        "caller: Adc_lCdspErrorEventHandler",
+        "caller: Adc_lDeInit",
+        "caller: Adc_lInit"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 892.6
+    },
+    {
+      "id": "se31",
+      "question": "What design constraints led to the partitioning of RAM Data and configuration data in the ADC driver?",
+      "expected_answers": [
+        {
+          "text": "Ram and config data partitioning",
+          "kb_id": "248A4FB4-6FDD-4F83-BFC5-BA97513F927F"
+        }
+      ],
+      "top_k_evidence": [
+        "_name: Adc_k Data | display: Adc_k Data | _description: The constant global data structure variable holds the data associated to partition-specific resources of the ADC driver. A global structure variable is needed to extract partition-specific data, as th | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Global variables",
+        "_name: Adc_k HwTrigData | display: Adc_k HwTrigData | _description: The constant data holds the data for the hardware triggers associated with a partition. A global data array is needed to extract hardware trigger-specific data, as this information is shared across mu | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Global variables",
+        "_name: ActiveTimerGCChMaskPtr | display: ActiveTimerGCChMaskPtr | _description: Pointer to set of masks representing the running timer channels associated to the timer GCs associated with the partition"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 3933.7
+    },
+    {
+      "id": "an26",
+      "question": "How many distinct functions in the ADC driver call Adc_lGetGrpIndex?",
+      "expected_answers": [
+        {
+          "text": "3",
+          "entity_id": ""
+        }
+      ],
+      "top_k_evidence": [
+        "caller: Adc_lExtractInterruptInfo",
+        "caller: Adc_lExtractRuntimeInfo",
+        "caller: Adc_lValidateGrp"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 1016.7
+    },
+    {
+      "id": "an28",
+      "question": "How many distinct functions in the ADC driver call Adc_lStopRegularGrp?",
+      "expected_answers": [
+        {
+          "text": "2",
+          "entity_id": ""
+        }
+      ],
+      "top_k_evidence": [
+        "caller: Adc_lPreparePostProcessedGrp",
+        "caller: Adc_lPrepareRegularGrp",
+        "caller: Adc_lResetStopRegularGrp"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 889.8
+    },
+    {
+      "id": "an30",
+      "question": "How many functions depend on ADC: DMA result handling for single access AdcGroups?",
+      "expected_answers": [
+        {
+          "text": "ADC: State diagrams for AdcGroups",
+          "kb_id": "A41E2E1A-B3F0-458C-AC1A-F8D5F3812752"
+        },
+        {
+          "text": "ADC: Dependency on AdcGroupResultHandlingMode  and AdcGroupAccessMode  parameters",
+          "kb_id": "A53736E6-6F18-4055-A6FD-D7320C10C649"
+        }
+      ],
+      "top_k_evidence": [
+        "dependent: ADC: Dependency on AdcGroupResultHandlingMode  and AdcGroupAccessMode  parameters",
+        "dependent: ADC: State diagrams for AdcGroups"
+      ],
+      "hit_at_k": true,
+      "backend": "gnn",
+      "latency_ms": 1232.0
+    },
+    {
+      "id": "an32",
+      "question": "How many ADC routines reference Cdsp_Disable in their implementation?",
+      "expected_answers": [
+        {
+          "text": "Adc_lResetCdspCores",
+          "kb_id": "CD9BF6E6-B41C-45A0-B06F-2C4781C07F67"
+        },
+        {
+          "text": "Adc_lStopPostProcessedGrp",
+          "kb_id": "8168616D-D81F-419D-BB85-2202BB92FE1B"
+        }
+      ],
+      "top_k_evidence": [
+        "caller: Adc_lResetCdspCores",
+        "caller: Adc_lStopPostProcessedGrp"
+      ],
+      "hit_at_k": true,
+      "backend": "gnn",
+      "latency_ms": 958.6
+    },
+    {
+      "id": "an25",
+      "question": "Which functions in the AUTOSAR MCAL ADC driver call Mcal_ReportSafetyError?",
+      "expected_answers": [
+        {
+          "text": "Adc_lReportError",
+          "entity_id": ""
+        },
+        {
+          "text": "Dma_lReportError",
+          "entity_id": ""
+        }
+      ],
+      "top_k_evidence": [
+        "_name: Adc_lGetConfigPtr | display: Adc_lGetConfigPtr | _description: The local function returns the root configuration pointer associated to the requested partition index. | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Local functions",
+        "_name: SchM_Exit_Adc_MutualData | display: SchM_Exit_Adc_MutualData | _description: SchM exit function for critical section, which protects the access to mutually shared ADC driver data. Here \"x\" is the partition name with mapped AdcHwUnit | _fqn: AURIX_3G/AURIX_3G_MCAL/Stubs/SchM/Exported SW Interfaces/API Functions",
+        "_name: MCALUTIL_COUNTLEADINGZEROS | display: MCALUTIL_COUNTLEADINGZEROS | _description: Macro is used to count the number of consecutive leading zeros in the data provided starting with bit 31. | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/McalUtil/Architecture/Static view/Exported SW interfaces/API functions"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 3643.5
+    },
+    {
+      "id": "an34",
+      "question": "How many ADC functions reference MCALUTIL_COUNTLEADINGZEROS?",
+      "expected_answers": [
+        {
+          "text": "Adc_lInitCheckTimerAtomChannel",
+          "kb_id": "6FEF14F4-FDD3-4259-B1DA-F7453B5E1D93"
+        },
+        {
+          "text": "Adc_lInitTimerAtomChannel",
+          "kb_id": "7EE93073-9E44-4A56-B309-96219C6EF3FB"
+        },
+        {
+          "text": "Adc_lResetCdspCores",
+          "kb_id": "CD9BF6E6-B41C-45A0-B06F-2C4781C07F67"
+        },
+        {
+          "text": "Adc_lInitTimerTomChannel",
+          "kb_id": "FE45B471-E311-4E0C-AAAA-49EB284EE865"
+        },
+        {
+          "text": "Adc_lTmadcStateChkWithDelay",
+          "kb_id": "E276A13E-CDBD-435B-BF7D-03E06ADF762A"
+        },
+        {
+          "text": "Adc_lDeInitTimerAtomChannel",
+          "kb_id": "651575F2-8B4F-4E38-87C4-7F660F2EB6E1"
+        },
+        {
+          "text": "Adc_lInitCheckTimerTomChannel",
+          "kb_id": "EE14B2E5-FAE5-43ED-A0BE-2629FEFDAD4F"
+        },
+        {
+          "text": "Adc_lDeInitTimerTomChannel",
+          "kb_id": "C319E295-6EDC-4216-8C0F-61433FA0B828"
+        }
+      ],
+      "top_k_evidence": [
+        "caller: Adc_lDeInitTimerAtomChannel",
+        "caller: Adc_lDeInitTimerTomChannel",
+        "caller: Adc_lInitCheckTimerAtomChannel"
+      ],
+      "hit_at_k": true,
+      "backend": "gnn",
+      "latency_ms": 961.4
+    },
+    {
+      "id": "an36",
+      "question": "How many distinct ADC driver functions call Adc_lGrpStateTransition?",
+      "expected_answers": [
+        {
+          "text": "6",
+          "entity_id": ""
+        }
+      ],
+      "top_k_evidence": [
+        "caller: Adc_lGetStreamLastPointer",
+        "caller: Adc_lPreparePostProcessedGrp",
+        "caller: Adc_lPrepareRegularGrp"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 877.5
+    },
+    {
+      "id": "an38",
+      "question": "How many distinct ADC driver functions call Adc_lGetTimerModuleId?",
+      "expected_answers": [
+        {
+          "text": "6",
+          "entity_id": ""
+        }
+      ],
+      "top_k_evidence": [
+        "caller: Adc_lDeInitTimerAtomChannel",
+        "caller: Adc_lDeInitTimerTomChannel",
+        "caller: Adc_lInitCheckTimerAtomChannel"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 935.4
+    },
+    {
+      "id": "an31",
+      "question": "Which ADC driver functions make use of Cdsp_Disable?",
+      "expected_answers": [
+        {
+          "text": "Adc_lResetCdspCores",
+          "kb_id": "CD9BF6E6-B41C-45A0-B06F-2C4781C07F67"
+        },
+        {
+          "text": "Adc_lStopPostProcessedGrp",
+          "kb_id": "8168616D-D81F-419D-BB85-2202BB92FE1B"
+        }
+      ],
+      "top_k_evidence": [
+        "_name: ADC: Check and error reporting for unsuccessful CDSP core reset | display: ADC: Check and error reporting for unsuccessful CDSP core reset | _description: The ADC driver shall verify that the CDSP reset is successful. In case the CDSP reset is not successful, the ADC driver shall report ADC_E_CDSP_RESET_FAILURE production error with error code 0x6C (108 | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Safety view/Safety measures/Safety measures against HW faults",
+        "display: 5E91C775 | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Cdsp/Design/SW interfaces/API functions",
+        "_name: Infineon-specific Error ID | display: Infineon-specific Error ID | Type: rationale | _description: Infineon-specific error codes added at driver level start from 0x64 (100). | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Safety view/Safety measures/Safety measures against HW faults"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 3328.5
+    },
+    {
+      "id": "an39",
+      "question": "Which ADC driver functions call Adc_lGetTimerModuleType?",
+      "expected_answers": [
+        {
+          "text": "Adc_lInitTimerChannel",
+          "entity_id": ""
+        },
+        {
+          "text": "Adc_lDeInitTimerChannel",
+          "entity_id": ""
+        },
+        {
+          "text": "Adc_lStartTimerAtomCh",
+          "entity_id": ""
+        },
+        {
+          "text": "Adc_lStartTimerTomCh",
+          "entity_id": ""
+        },
+        {
+          "text": "Adc_lStartHwTrigger",
+          "entity_id": ""
+        }
+      ],
+      "top_k_evidence": [
+        "caller: Adc_lDeInitTimerAtomChannel",
+        "caller: Adc_lDeInitTimerTomChannel",
+        "caller: Adc_lInitCheckTimerAtomChannel"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 873.6
+    },
+    {
+      "id": "an40",
+      "question": "How many distinct ADC driver functions call Adc_lReportError?",
+      "expected_answers": [
+        {
+          "text": "17",
+          "entity_id": ""
+        }
+      ],
+      "top_k_evidence": [
+        "caller: Adc_lCdspErrorEventHandler",
+        "caller: Adc_lCdspResultEventHandler",
+        "caller: Adc_lDeInit"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 842.5
+    },
+    {
+      "id": "cc26",
+      "question": "What is the rationale behind ADC: Unique value of the  parameter?",
+      "expected_answers": [
+        {
+          "text": "Unique value of the  parameter",
+          "kb_id": "7D1B67E0-05F5-4389-BBB9-C9626DF15325"
+        }
+      ],
+      "top_k_evidence": [
+        "_name: Configuration structure based on dynamic update support for the hardware resources | display: Configuration structure based on dynamic update support for the hardware resources | Type: rationale | _description: The TMADC channels are one-to-one mapped to AdcChannels, hence, the AdcChannel-level configuration parameters cannot be used to modify TMADC channel attributes at run-time. The TMADC channels can be m | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/Architectural decisions",
+        "_name: Unique value of the AdcHwResultRegister parameter | display: Unique value of the AdcHwResultRegister parameter | Type: rationale | _description: The AdcHwResultRegister parameter is used for one-to-one mapping of the different AdcChannels within each AdcHwUnit to corresponding result registers to avoid overwriting of the conversion results. | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/Configuration/Containers and parameters",
+        "_name: Unique value of the parameter | display: Unique value of the parameter | Type: rationale | _description: The AdcTimerTriggerConfig container provides the configuration for the timer channel referred to by the AdcTimerUsed parameter in context of an AdcGroup. If the AdcTimerUsed parameter of both the AdcT | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/Configuration/Containers and parameters"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 3423.8
+    },
+    {
+      "id": "cc30",
+      "question": "What design decisions apply to Adc_lStopPostProcessedGrp?",
+      "expected_answers": [
+        {
+          "text": "ADC: Action on CDSP core disable failure",
+          "kb_id": "14C10B9B-FF9A-46D1-B0D3-4B57ED7B7347"
+        }
+      ],
+      "top_k_evidence": [
+        "_name: Adc_k Data | display: Adc_k Data | _description: The constant global data structure variable holds the data associated to partition-specific resources of the ADC driver. A global structure variable is needed to extract partition-specific data, as th | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Global variables",
+        "_name: Adc_k HwTrigData | display: Adc_k HwTrigData | _description: The constant data holds the data for the hardware triggers associated with a partition. A global data array is needed to extract hardware trigger-specific data, as this information is shared across mu | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Global variables",
+        "display: 64EA9C82 | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Mcu/Design/SW interfaces/API functions | Images: [{\"_name\": \"Mcu_GetStmResolution\", \"_notes\": \"\", \"_guid\": null, \"_type\": \"\", \"_diagram\": {}}]"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 4225.6
+    },
+    {
+      "id": "cc34",
+      "question": "What design decisions apply to Adc_HwUnitGrpTcsData?",
+      "expected_answers": [
+        {
+          "text": "ADC: Array size for monitoring AdcGroups",
+          "kb_id": "B2D3BAF0-AEC9-4BDA-8F7C-4A2F093B4976"
+        }
+      ],
+      "top_k_evidence": [
+        "_name: Adc_k HwTrigData | display: Adc_k HwTrigData | _description: The constant data holds the data for the hardware triggers associated with a partition. A global data array is needed to extract hardware trigger-specific data, as this information is shared across mu | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Global variables",
+        "_name: Adc_k Data | display: Adc_k Data | _description: The constant global data structure variable holds the data associated to partition-specific resources of the ADC driver. A global structure variable is needed to extract partition-specific data, as th | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Global variables",
+        "_name: HwTrigDataPtr | display: HwTrigDataPtr | _description: Pointer to data for the hardware triggers configured for the partition"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 3395.0
+    },
+    {
+      "id": "cc36",
+      "question": "Which error codes are defined for Adc_StartupCalibStatusType?",
+      "expected_answers": [
+        {
+          "text": "ADC_STARTUP_CALIB_OVER",
+          "kb_id": "F3E2C0CC-505D-44DB-80F7-876BAB331343"
+        },
+        {
+          "text": "ADC_STARTUP_CALIB_ONGOING",
+          "kb_id": "E60B816D-7BC1-4A23-89A4-90645549CE22"
+        },
+        {
+          "text": "ADC_STARTUP_CALIB_NOT_TRIGGERED",
+          "kb_id": "A5438C16-E432-488C-8C4F-B8E8648F4A0C"
+        }
+      ],
+      "top_k_evidence": [
+        "_name: Det_ReportError | display: Det_ReportError | _description: Service to report development errors. | _fqn: AURIX_3G/AURIX_3G_MCAL/Stubs/Det/Exported Interfaces/API Functions",
+        "_name: Adc_lReportError | display: Adc_lReportError | _description: The local function calls the appropriate error handlers. | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Local functions | Images: [{\"_name\": \"Adc_lReportError\", \"_notes\": \"\", \"_guid\": null, \"_type\": \"\", \"_diagram\": {}}]",
+        "_name: Adc_lGetConfigPtr | display: Adc_lGetConfigPtr | _description: The local function returns the root configuration pointer associated to the requested partition index. | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Design/Local functions"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 3838.2
+    },
+    {
+      "id": "cc39",
+      "question": "Which values belong to Adc_LimitCheckSelType?",
+      "expected_answers": [
+        {
+          "text": "ADC_TMADC_BASED_LIMIT_CHECK",
+          "kb_id": "6BA9F7C0-7F8B-4390-A134-D4B28BF37E8B"
+        },
+        {
+          "text": "ADC_CDSP_BASED_LIMIT_CHECK",
+          "kb_id": "F431B07F-BDFA-47B6-A908-17CFE6013F77"
+        },
+        {
+          "text": "ADC_NO_LIMIT_CHECK",
+          "kb_id": "D69966EA-6B89-4DF9-B665-B8EC68E8865B"
+        }
+      ],
+      "top_k_evidence": [
+        "_name: ADC: DMA result handling for streaming access AdcGroups | display: ADC: DMA result handling for streaming access AdcGroups | _description: DMA based result handling for streaming access software triggered and hardware triggered AdcGroups: DMA transfers the AdcGroup result to the application buffer after every conversion completion. The A | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/Architectural decisions",
+        "_name: Dependency on the AdcGroupResultHandlingMode parameter for limit-checking | display: Dependency on the AdcGroupResultHandlingMode parameter for limit-checking | Type: rationale | _description: Limit-checking feature is usually used for detecting abnormal results and the user may require immediate notification. However, in the DMA result handling mode, notification is either not provided at  | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/Configuration/Containers and parameters",
+        "_name: Dependency on the AdcGroupEmuxSupport parameter for limit-checking | display: Dependency on the AdcGroupEmuxSupport parameter for limit-checking | Type: rationale | _description: EMUX channels use single TMADC channel to convert different physical signals connected to EMUX. Each of these physical signals may require different boundary values. But the sequencing of the external | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/Configuration/Containers and parameters"
+      ],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 3075.2
+    },
+    {
+      "id": "an23",
+      "question": "Which functions in the AUTOSAR MCAL ADC driver call MCAL_GETEXECUTIONINDEX?",
+      "expected_answers": [
+        {
+          "text": "Adc_lValidateGroupNotification",
+          "entity_id": ""
+        },
+        {
+          "text": "Adc_lValidateDmaEvent",
+          "entity_id": ""
+        }
+      ],
+      "top_k_evidence": [],
+      "hit_at_k": false,
+      "backend": "gnn",
+      "latency_ms": 21107962.6
+    }
+  ]
+}

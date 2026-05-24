@@ -1,0 +1,116 @@
+WARNING:torchao:Skipping import of cpp extensions due to incompatible torch version 2.7.1+cu118 for torchao version 0.14.1             Please see https://github.com/pytorch/ao/issues/2919 for more info
+W0419 00:19:39.576000 12060 site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+INFO:sentence_transformers.SentenceTransformer:Use pytorch device_name: cpu
+INFO:sentence_transformers.SentenceTransformer:Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+
+=== V4 LLM-Only Demo ===
+Retrieval: SBERT-ranked Cypher ΓåÆ LLM-generated Cypher ΓåÆ BFS
+Synthesis: LLM for ALL question types (GNN never used)
+
+Loaded 40 questions (category=sh)
+
+Batches:   0%|          | 0/50 [00:00<?, ?it/s]
+Batches:   2%|ΓûÅ         | 1/50 [00:00<00:24,  1.98it/s]
+Batches:   4%|Γûì         | 2/50 [00:00<00:20,  2.33it/s]
+Batches:   6%|Γûî         | 3/50 [00:01<00:20,  2.31it/s]
+Batches:   8%|Γûè         | 4/50 [00:01<00:20,  2.30it/s]
+Batches:  10%|Γûê         | 5/50 [00:02<00:19,  2.32it/s]
+Batches:  12%|ΓûêΓûÅ        | 6/50 [00:02<00:19,  2.29it/s]
+Batches:  14%|ΓûêΓûì        | 7/50 [00:02<00:17,  2.52it/s]
+Batches:  16%|ΓûêΓûî        | 8/50 [00:03<00:16,  2.55it/s]
+Batches:  18%|ΓûêΓûè        | 9/50 [00:03<00:15,  2.64it/s]
+Batches:  20%|ΓûêΓûê        | 10/50 [00:03<00:14,  2.77it/s]
+Batches:  22%|ΓûêΓûêΓûÅ       | 11/50 [00:04<00:12,  3.08it/s]
+Batches:  24%|ΓûêΓûêΓûì       | 12/50 [00:04<00:11,  3.33it/s]
+Batches:  26%|ΓûêΓûêΓûî       | 13/50 [00:04<00:10,  3.59it/s]
+Batches:  28%|ΓûêΓûêΓûè       | 14/50 [00:04<00:09,  3.67it/s]
+Batches:  30%|ΓûêΓûêΓûê       | 15/50 [00:05<00:09,  3.57it/s]
+Batches:  32%|ΓûêΓûêΓûêΓûÅ      | 16/50 [00:05<00:09,  3.40it/s]
+Batches:  34%|ΓûêΓûêΓûêΓûì      | 17/50 [00:05<00:09,  3.64it/s]
+Batches:  36%|ΓûêΓûêΓûêΓûî      | 18/50 [00:05<00:07,  4.07it/s]
+Batches:  38%|ΓûêΓûêΓûêΓûè      | 19/50 [00:06<00:07,  4.36it/s]
+Batches:  40%|ΓûêΓûêΓûêΓûê      | 20/50 [00:06<00:06,  4.78it/s]
+Batches:  42%|ΓûêΓûêΓûêΓûêΓûÅ     | 21/50 [00:06<00:05,  4.99it/s]
+Batches:  44%|ΓûêΓûêΓûêΓûêΓûì     | 22/50 [00:06<00:05,  5.07it/s]
+Batches:  46%|ΓûêΓûêΓûêΓûêΓûî     | 23/50 [00:06<00:04,  5.44it/s]
+Batches:  48%|ΓûêΓûêΓûêΓûêΓûè     | 24/50 [00:07<00:04,  5.55it/s]
+Batches:  50%|ΓûêΓûêΓûêΓûêΓûê     | 25/50 [00:07<00:04,  5.31it/s]
+Batches:  52%|ΓûêΓûêΓûêΓûêΓûêΓûÅ    | 26/50 [00:07<00:04,  5.31it/s]
+Batches:  54%|ΓûêΓûêΓûêΓûêΓûêΓûì    | 27/50 [00:07<00:04,  5.04it/s]
+Batches:  56%|ΓûêΓûêΓûêΓûêΓûêΓûî    | 28/50 [00:07<00:04,  5.19it/s]
+Batches:  58%|ΓûêΓûêΓûêΓûêΓûêΓûè    | 29/50 [00:08<00:03,  5.33it/s]
+Batches:  60%|ΓûêΓûêΓûêΓûêΓûêΓûê    | 30/50 [00:08<00:03,  5.64it/s]
+Batches:  62%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûÅ   | 31/50 [00:08<00:03,  5.99it/s]
+Batches:  64%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûì   | 32/50 [00:08<00:02,  6.38it/s]
+Batches:  66%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûî   | 33/50 [00:08<00:02,  6.77it/s]
+Batches:  68%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûè   | 34/50 [00:08<00:02,  7.15it/s]
+Batches:  70%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûê   | 35/50 [00:08<00:01,  7.56it/s]
+Batches:  72%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûÅ  | 36/50 [00:08<00:01,  7.64it/s]
+Batches:  74%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûì  | 37/50 [00:09<00:01,  8.12it/s]
+Batches:  76%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûî  | 38/50 [00:09<00:01,  8.39it/s]
+Batches:  78%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûè  | 39/50 [00:09<00:01,  8.74it/s]
+Batches:  80%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê  | 40/50 [00:09<00:01,  9.02it/s]
+Batches:  82%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûÅ | 41/50 [00:09<00:00,  9.20it/s]
+Batches:  84%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûì | 42/50 [00:09<00:00,  9.30it/s]
+Batches:  88%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûè | 44/50 [00:09<00:00, 10.27it/s]
+Batches:  92%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûÅ| 46/50 [00:09<00:00, 11.38it/s]
+Batches:  96%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûî| 48/50 [00:10<00:00, 12.83it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 50/50 [00:10<00:00,  4.96it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 18.87it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 95.33it/s]
+INFO:sentence_transformers.SentenceTransformer:Use pytorch device_name: cpu
+INFO:sentence_transformers.SentenceTransformer:Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 61.78it/s]
+Device set to use cpu
+INFO:sentence_transformers.SentenceTransformer:Use pytorch device_name: cpu
+INFO:sentence_transformers.SentenceTransformer:Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 11.65it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 55.05it/s]
+Initializing Infineon LLM client...
+Infineon LLM client initialized successfully.
+
+[1] sh01  [hop]  60175ms  Γ£ô
+  Q: What possible event status values are defined for Cdsp_EventStatusType?
+  Evidence (7 lines): has_er: CDSP_EVENT_NOT_OCCURRED | A particular event has not taken place....
+  Answer: The Cdsp_EventStatusType defines the following values (relation type: has_er):
+- CDSP_EVENT_NOT_OCCURRED ΓÇö A particular event has not taken place.
+- CDSP_EVENT_OCCURRED ΓÇö A particular event has taken place.
+- CDSP_FIFO_WRITE_ERROR_EVENT ΓÇö A write access was performed while the FIFO was full.
+- CDSP_
+  Expected: ['CDSP_EVENT_OCCURRED', 'CDSP_EVENT_NOT_OCCURRED']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 48.63it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 68.05it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 76.67it/s]
+
+
+[2] sh02  [hop]  13019ms  Γ£ù
+  Q: Which memory section is used to store Adc_kHwUnitGrpConfig post-build ASIL D unspecified configuration data?
+  Evidence (3 lines): _name: ADC _@@@@_SEC_CONFIG_DATA_POSTBUILD_ASIL_D_UNSPECIFIED | display: ADC _@@@@_SEC_CONFIG_DATA_P...
+  Answer: ADC _@@@@_SEC_CONFIG_DATA_POSTBUILD_ASIL_D_UNSPECIFIED.
+
+- Type: Memory map section for configuration data per partition (AURIX_3G/.../Design/Memory sections).
+- ASIL level and build type: Post-build ASIL D, unspecified.
+- Relation: Referenced via has_memsec by Adc_Config[_<PartitionName>_<VariantNa
+  Expected: ['ADC_@@@@_SEC_CONFIG_DATA_POSTBUILD_ASIL_D_UNSPECIFIED']
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 46.30it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 64.43it/s]
+

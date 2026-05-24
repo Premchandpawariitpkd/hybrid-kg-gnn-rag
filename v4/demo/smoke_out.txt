@@ -1,0 +1,91 @@
+WARNING:torchao:Skipping import of cpp extensions due to incompatible torch version 2.7.1+cu118 for torchao version 0.14.1             Please see https://github.com/pytorch/ao/issues/2919 for more info
+W0419 00:04:03.634000 22040 site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+INFO:sentence_transformers.SentenceTransformer:Use pytorch device_name: cpu
+INFO:sentence_transformers.SentenceTransformer:Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+
+
+=== V4 LLM-Only Demo ===
+Retrieval: SBERT-ranked Cypher ΓåÆ LLM-generated Cypher ΓåÆ BFS
+Synthesis: LLM for ALL question types (GNN never used)
+
+Batches:   0%|          | 0/50 [00:00<?, ?it/s]
+Batches:   2%|ΓûÅ         | 1/50 [00:01<00:55,  1.12s/it]
+Batches:   4%|Γûì         | 2/50 [00:02<00:51,  1.08s/it]
+Batches:   6%|Γûî         | 3/50 [00:03<00:54,  1.17s/it]
+Batches:   8%|Γûè         | 4/50 [00:04<00:53,  1.16s/it]
+Batches:  10%|Γûê         | 5/50 [00:05<00:45,  1.02s/it]
+Batches:  12%|ΓûêΓûÅ        | 6/50 [00:06<00:40,  1.08it/s]
+Batches:  14%|ΓûêΓûì        | 7/50 [00:06<00:35,  1.20it/s]
+Batches:  16%|ΓûêΓûî        | 8/50 [00:07<00:33,  1.27it/s]
+Batches:  18%|ΓûêΓûè        | 9/50 [00:07<00:27,  1.51it/s]
+Batches:  20%|ΓûêΓûê        | 10/50 [00:08<00:23,  1.68it/s]
+Batches:  22%|ΓûêΓûêΓûÅ       | 11/50 [00:08<00:22,  1.72it/s]
+Batches:  24%|ΓûêΓûêΓûì       | 12/50 [00:09<00:20,  1.84it/s]
+Batches:  26%|ΓûêΓûêΓûî       | 13/50 [00:09<00:19,  1.93it/s]
+Batches:  28%|ΓûêΓûêΓûè       | 14/50 [00:10<00:17,  2.09it/s]
+Batches:  30%|ΓûêΓûêΓûê       | 15/50 [00:10<00:15,  2.21it/s]
+Batches:  32%|ΓûêΓûêΓûêΓûÅ      | 16/50 [00:10<00:15,  2.25it/s]
+Batches:  34%|ΓûêΓûêΓûêΓûì      | 17/50 [00:11<00:13,  2.40it/s]
+Batches:  36%|ΓûêΓûêΓûêΓûî      | 18/50 [00:11<00:12,  2.62it/s]
+Batches:  38%|ΓûêΓûêΓûêΓûè      | 19/50 [00:11<00:11,  2.70it/s]
+Batches:  40%|ΓûêΓûêΓûêΓûê      | 20/50 [00:12<00:10,  2.91it/s]
+Batches:  42%|ΓûêΓûêΓûêΓûêΓûÅ     | 21/50 [00:12<00:09,  2.93it/s]
+Batches:  44%|ΓûêΓûêΓûêΓûêΓûì     | 22/50 [00:12<00:09,  2.92it/s]
+Batches:  46%|ΓûêΓûêΓûêΓûêΓûî     | 23/50 [00:13<00:08,  3.21it/s]
+Batches:  48%|ΓûêΓûêΓûêΓûêΓûè     | 24/50 [00:13<00:07,  3.39it/s]
+Batches:  50%|ΓûêΓûêΓûêΓûêΓûê     | 25/50 [00:13<00:07,  3.54it/s]
+Batches:  52%|ΓûêΓûêΓûêΓûêΓûêΓûÅ    | 26/50 [00:13<00:06,  3.76it/s]
+Batches:  54%|ΓûêΓûêΓûêΓûêΓûêΓûì    | 27/50 [00:14<00:06,  3.76it/s]
+Batches:  56%|ΓûêΓûêΓûêΓûêΓûêΓûî    | 28/50 [00:14<00:05,  4.01it/s]
+Batches:  58%|ΓûêΓûêΓûêΓûêΓûêΓûè    | 29/50 [00:14<00:05,  4.11it/s]
+Batches:  60%|ΓûêΓûêΓûêΓûêΓûêΓûê    | 30/50 [00:14<00:04,  4.10it/s]
+Batches:  62%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûÅ   | 31/50 [00:15<00:04,  4.25it/s]
+Batches:  64%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûì   | 32/50 [00:15<00:04,  4.49it/s]
+Batches:  66%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûî   | 33/50 [00:15<00:03,  4.60it/s]
+Batches:  68%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûè   | 34/50 [00:15<00:03,  4.78it/s]
+Batches:  70%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûê   | 35/50 [00:15<00:03,  4.96it/s]
+Batches:  72%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûÅ  | 36/50 [00:16<00:02,  5.03it/s]
+Batches:  74%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûì  | 37/50 [00:16<00:02,  5.33it/s]
+Batches:  76%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûî  | 38/50 [00:16<00:02,  5.48it/s]
+Batches:  78%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûè  | 39/50 [00:16<00:01,  5.55it/s]
+Batches:  80%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê  | 40/50 [00:16<00:01,  5.75it/s]
+Batches:  82%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûÅ | 41/50 [00:16<00:01,  5.83it/s]
+Batches:  84%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûì | 42/50 [00:17<00:01,  5.92it/s]
+Batches:  86%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûî | 43/50 [00:17<00:01,  6.25it/s]
+Batches:  88%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûè | 44/50 [00:17<00:00,  6.77it/s]
+Batches:  90%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê | 45/50 [00:17<00:00,  7.11it/s]
+Batches:  94%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûì| 47/50 [00:17<00:00,  8.21it/s]
+Batches:  98%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûè| 49/50 [00:17<00:00,  8.84it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 50/50 [00:17<00:00,  2.81it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 14.40it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 49.16it/s]
+INFO:sentence_transformers.SentenceTransformer:Use pytorch device_name: cpu
+INFO:sentence_transformers.SentenceTransformer:Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 13.17it/s]
+Device set to use cpu
+INFO:sentence_transformers.SentenceTransformer:Use pytorch device_name: cpu
+INFO:sentence_transformers.SentenceTransformer:Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  4.15it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  4.14it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 17.96it/s]
+Initializing Infineon LLM client...
+Infineon LLM client initialized successfully.
+
+[1] q1  [hop]  102133ms
+  Q: What is the ASIL level of the Adc module?
+  Evidence (5 lines): _name: Adc | display: Adc | ASIL: D | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Model st...
+  Answer: ASIL level: D.
+
+Evidence: In AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Model structure, the entity ΓÇ£AdcΓÇ¥ (type: Adc) is annotated with ASIL: D and has_rationale linking to ΓÇ£Maximum value of AdcChannelId parameter,ΓÇ¥ confirming the safety classification.
+
+Referenced entities: Adc; ADC: Maximum v

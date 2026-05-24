@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Environment / secrets
+.env
+credentials
+ca-bundle.crt
+*.crt
+*.key
+
+# Proprietary / internal data
+ADC_cleaned/*.json
+!ADC_cleaned/sample_entity.json
+!ADC_cleaned/README.md
+data/train.json
+data/entity_meta.json
+data/adc_gnn/
+data/entity_index/
+
+# GNN checkpoints (large binaries — use trained_models_v2/ and trained_models_v3/ instead)
+GNN-RAG/gnn/checkpoint/
+
+# Model downloads (redownloadable)
+GNN-RAG/gnn/data/pretrained_lms/
+GNN-RAG/gnn/pretrained_models/
+
+# Evaluation cache / scratch output
+evaluation/v4/cache.jsonl
+evaluation/v4/*.txt
+evaluation/v4/*.html
+
+# Notebooks scratch
+notebooks/**/.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Lock files
+uv.lock
+package-lock.json

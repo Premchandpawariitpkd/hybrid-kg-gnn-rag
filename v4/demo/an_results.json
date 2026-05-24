@@ -1,0 +1,1229 @@
+[
+  {
+    "id": "an01",
+    "question": "Which ADC driver functions utilize ADC: Usage of DMA linked-list operation for DMA-based result handling?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "dependent: ADC: Array size for monitoring AdcGroups",
+      "dependent: ADC: Extra set of TCSes for monitoring AdcGroups",
+      "dependent: ADC: Integrity of application buffer",
+      "dependent: ADC: Usage of DMA linked-list operation for DMA-based result handling"
+    ],
+    "answer": "Insufficient evidence. The provided knowledge graph excerpt shows only dependent (design decision/feature) relations—e.g., “ADC: Usage of DMA linked-list operation for DMA-based result handling,” along with other dependents—but contains no caller entries that list ADC driver function names. Therefore, the specific ADC driver functions utilizing this DMA linked-list operation cannot be identified from the given evidence.\n\nReferenced entities: ADC: Usage of DMA linked-list operation for DMA-based result handling; ADC: DMA result handling based on the AdcGroup configuration; ADC: DMA based result handling; ADC: Modes of result handling; ADC: DMA result handling for streaming access AdcGroups",
+    "latency_ms": 29537.9,
+    "hit_at_1": false,
+    "expected": [
+      {
+        "text": "ADC: Array size for monitoring AdcGroups",
+        "kb_id": "B2D3BAF0-AEC9-4BDA-8F7C-4A2F093B4976"
+      },
+      {
+        "text": "ADC: Extra set of TCSes for monitoring AdcGroups",
+        "kb_id": "B6116E3D-3F00-4C3D-9382-BA218767DD59"
+      }
+    ]
+  },
+  {
+    "id": "an03",
+    "question": "Which ADC driver functions call Adc_lReportError?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "caller: Adc_lCdspErrorEventHandler",
+      "caller: Adc_lCdspResultEventHandler",
+      "caller: Adc_lDeInit",
+      "caller: Adc_lGetStreamLastPointer",
+      "caller: Adc_lInit",
+      "caller: Adc_lInitErrCheck",
+      "caller: Adc_lPreparePostProcessedGrp",
+      "caller: Adc_lPrepareRegularGrp",
+      "caller: Adc_lReadGroup",
+      "caller: Adc_lResetCdspCores"
+    ],
+    "answer": "The following ADC driver functions have a caller relation to Adc_lReportError (i.e., they call it):\n\n- Adc_lCdspErrorEventHandler\n- Adc_lCdspResultEventHandler\n- Adc_lDeInit\n- Adc_lGetStreamLastPointer\n- Adc_lInit\n- Adc_lInitErrCheck\n- Adc_lPreparePostProcessedGrp\n- Adc_lPrepareRegularGrp\n- Adc_lReadGroup\n- Adc_lResetCdspCores\n- Adc_lResetStopPostProcessedGrp\n- Adc_lResetStopRegularGrp\n- Adc_lStartEruCh\n- Adc_lValidateCdspEvent\n- Adc_lValidateEvent\n- Adc_lValidateGrp\n- Adc_lValidatePartition\n\nReferenced entities: Adc_lReportError; Dependency on the AdcSafetyErrorDetect parameter; Adc_lInitErrCheck; Adc_lDeInit; Adc_lInit",
+    "latency_ms": 33475.2,
+    "hit_at_1": true,
+    "expected": [
+      {
+        "text": "Adc_lInitErrCheck",
+        "entity_id": ""
+      },
+      {
+        "text": "Adc_lValidatePartition",
+        "entity_id": ""
+      },
+      {
+        "text": "Adc_lValidateGrp",
+        "entity_id": ""
+      },
+      {
+        "text": "Adc_lValidateEvent",
+        "entity_id": ""
+      },
+      {
+        "text": "Adc_lValidateCdspEvent",
+        "entity_id": ""
+      },
+      {
+        "text": "Adc_lResetCdspCores",
+        "entity_id": ""
+      },
+      {
+        "text": "Adc_lInit",
+        "entity_id": ""
+      },
+      {
+        "text": "Adc_lDeInit",
+        "entity_id": ""
+      },
+      {
+        "text": "Adc_lStartEruCh",
+        "entity_id": ""
+      },
+      {
+        "text": "Adc_lPrepareRegularGrp",
+        "entity_id": ""
+      },
+      {
+        "text": "Adc_lPreparePostProcessedGrp",
+        "entity_id": ""
+      },
+      {
+        "text": "Adc_lResetStopRegularGrp",
+        "entity_id": ""
+      },
+      {
+        "text": "Adc_lResetStopPostProcessedGrp",
+        "entity_id": ""
+      },
+      {
+        "text": "Adc_lReadGroup",
+        "entity_id": ""
+      },
+      {
+        "text": "Adc_lGetStreamLastPointer",
+        "entity_id": ""
+      },
+      {
+        "text": "Adc_lCdspResultEventHandler",
+        "entity_id": ""
+      },
+      {
+        "text": "Adc_lCdspErrorEventHandler",
+        "entity_id": ""
+      }
+    ]
+  },
+  {
+    "id": "an02",
+    "question": "How many functions within the ADC module depend on ADC: Usage of DMA linked-list operation for DMA-based result handling?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "dependent: ADC: Array size for monitoring AdcGroups",
+      "dependent: ADC: Extra set of TCSes for monitoring AdcGroups"
+    ],
+    "answer": "0.\n\nThe provided knowledge graph includes no caller entries (functions) for “ADC: Usage of DMA linked-list operation for DMA-based result handling.” It only shows two dependent design decisions/features:\n- dependent: ADC: Array size for monitoring AdcGroups\n- dependent: ADC: Extra set of TCSes for monitoring AdcGroups\nTherefore, based on the evidence, there are no listed ADC module functions depending on this DMA linked-list usage.\n\nReferenced entities: ADC: Usage of DMA linked-list operation for DMA-based result handling; ADC: DMA result handling based on the AdcGroup configuration; Adc_lSetupDmaTcsLinkedList; ADC: Maps to identify AdcGroup associated with DMA channel at runtime; ADC_DMA_MODE_RESULT_HANDLING",
+    "latency_ms": 33807.2,
+    "hit_at_1": true,
+    "expected": [
+      {
+        "text": "ADC: Array size for monitoring AdcGroups",
+        "kb_id": "B2D3BAF0-AEC9-4BDA-8F7C-4A2F093B4976"
+      },
+      {
+        "text": "ADC: Extra set of TCSes for monitoring AdcGroups",
+        "kb_id": "B6116E3D-3F00-4C3D-9382-BA218767DD59"
+      }
+    ]
+  },
+  {
+    "id": "an04",
+    "question": "How many distinct functions in the ADC driver call Adc_lValidateGrpStatus?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "caller: Adc_lValidateGrpStatus"
+    ],
+    "answer": "1.\n\nEvidence shows a single caller entry for the target: caller → Adc_lValidateGrpStatus. Thus, only one distinct function (Adc_lValidateGrpStatus itself) is listed as calling Adc_lValidateGrpStatus via the caller relation.\n\nReferenced entities: Adc_lValidateGrpResourceStatus; Adc_lInit; Adc_lValidateHwTriggerStatus; Adc_lValidateGrpStatus; Adc_lDeInit",
+    "latency_ms": 8978.6,
+    "hit_at_1": false,
+    "expected": [
+      {
+        "text": "6",
+        "entity_id": ""
+      }
+    ]
+  },
+  {
+    "id": "an05",
+    "question": "Which ADC driver functions make use of ADC: Configuration at AdcGroup level?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "dependent: ADC: Priority of result handling",
+      "dependent: ADC: Sharing of hardware resources across AdcGroups",
+      "dependent: TMADC: primary hardware peripheral"
+    ],
+    "answer": "Insufficient evidence: the knowledge graph shows no \"caller:\" entries for ADC: Configuration at AdcGroup level, so no ADC driver functions can be identified from this data. Only \"dependent\" relations are provided, indicating design decisions that rely on this configuration: ADC: Priority of result handling; ADC: Sharing of hardware resources across AdcGroups; TMADC: primary hardware peripheral. Without caller evidence, no function names can be listed.\n\nReferenced entities: ADC: AdcGroup symbolic name usage; ADC: Hardware trigger mechanisms; ADC: Configuration at AdcGroup level; Adc_GrpConfigType; Adc_lPrepareHwTrig",
+    "latency_ms": 9931.9,
+    "hit_at_1": true,
+    "expected": [
+      {
+        "text": "ADC: Priority of result handling",
+        "kb_id": "AB706135-84D2-4A47-899E-AC355D0EB00A"
+      },
+      {
+        "text": "TMADC: primary hardware peripheral",
+        "kb_id": "838D6665-D459-4F01-B8F4-1B21B651E0C7"
+      },
+      {
+        "text": "ADC: Sharing of hardware resources across AdcGroups",
+        "kb_id": "82B94047-A79B-42CE-B1C4-90B27AC4F5B3"
+      }
+    ]
+  },
+  {
+    "id": "an06",
+    "question": "How many distinct ADC functions rely on ADC: Configuration at AdcGroup level for their operation?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "has_rationale: Dependency on AdcGroupResultHandlingMode and AdcDmaChannelRef | Each TMADC service request corresponds to a single service request node which allows configuration for one TOS and SRPN.",
+      "has_rationale: Dependency on the AdcChannelLimitCheck parameter | If the AdcGroup has multiple AdcChannels, each AdcChannel may have different boundary conditions which will lead to inco",
+      "has_rationale: Limited functionality for implicitly-stopped AdcGroups | For implicit-stop AdcGroups, the interrupt handler implicitly stops the conversion and resets the flags and map entries ",
+      "has_decisions: ADC: Sequence for starting/stopping or enabling/disabling an AdcGroup | Adc_StartGroupConversion() and Adc_EnableHardwareTrigger() APIs start or enable the AdcGroup in following sequence:\r\n1. "
+    ],
+    "answer": "Insufficient evidence to determine the count. The provided knowledge graph has no caller: entries linking specific ADC functions to “ADC: Configuration at AdcGroup level.” While has_rationale nodes mention dependencies on AdcGroupResultHandlingMode, AdcDmaChannelRef, AdcChannelLimitCheck, and implicitly-stopped AdcGroups, they do not identify functions. A has_decisions entry mentions Adc_StartGroupConversion() and Adc_EnableHardwareTrigger(), but it does not state they rely on the AdcGroup-level configuration, so a function count cannot be derived from the evidence.\n\nReferenced entities: ADC: Dependency on AdcGroupResultHandlingMode and AdcDmaChannelRef; ADC: Dependency on the AdcChannelLimitCheck parameter; ADC: Limited functionality for implicitly-stopped AdcGroups; ADC: Configuration at AdcGroup level; ADC: Constraints on the AdcGroup for which Adc_EnableBrokenWireDetection() API can be invoked",
+    "latency_ms": 12356.2,
+    "hit_at_1": false,
+    "expected": [
+      {
+        "text": "ADC: Priority of result handling",
+        "kb_id": "AB706135-84D2-4A47-899E-AC355D0EB00A"
+      },
+      {
+        "text": "TMADC: primary hardware peripheral",
+        "kb_id": "838D6665-D459-4F01-B8F4-1B21B651E0C7"
+      },
+      {
+        "text": "ADC: Sharing of hardware resources across AdcGroups",
+        "kb_id": "82B94047-A79B-42CE-B1C4-90B27AC4F5B3"
+      }
+    ]
+  },
+  {
+    "id": "an07",
+    "question": "Which AUTOSAR MCAL ADC driver functions call Adc_lExtractRuntimeInfo?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "caller: Adc_lGetStreamLastPointer",
+      "caller: Adc_lReadGroup"
+    ],
+    "answer": "The knowledge graph shows 2 callers for Adc_lExtractRuntimeInfo (relation type: caller). The AUTOSAR MCAL ADC driver functions that call it are:\n- Adc_lGetStreamLastPointer\n- Adc_lReadGroup\n\nReferenced entities: Adc_lExtractRuntimeInfo; Adc_Bswmd.arxml; AppRma; Adc.arxml; Adc_lExtractInterruptInfo",
+    "latency_ms": 8329.1,
+    "hit_at_1": true,
+    "expected": [
+      {
+        "text": "Adc_lReadGroup",
+        "entity_id": ""
+      },
+      {
+        "text": "Adc_lGetStreamLastPointer",
+        "entity_id": ""
+      }
+    ]
+  },
+  {
+    "id": "an09",
+    "question": "List all ADC driver functions that utilize Adc_lGetTimerHwType.",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "caller: Adc_lDeInitTimerAtomChannel",
+      "caller: Adc_lDeInitTimerTomChannel",
+      "caller: Adc_lInitCheckTimerAtomChannel",
+      "caller: Adc_lInitCheckTimerTomChannel",
+      "caller: Adc_lInitTimerAtomChannel",
+      "caller: Adc_lInitTimerTomChannel",
+      "caller: Adc_lStartTimerAtomCh",
+      "caller: Adc_lStartTimerTomCh",
+      "caller: Adc_lDeInitTimerChannel",
+      "caller: Adc_lInitTimerChannel"
+    ],
+    "answer": "The following ADC driver caller functions utilize Adc_lGetTimerHwType (relation type: caller):\n- Adc_lDeInitTimerAtomChannel\n- Adc_lDeInitTimerTomChannel\n- Adc_lInitCheckTimerAtomChannel\n- Adc_lInitCheckTimerTomChannel\n- Adc_lInitTimerAtomChannel\n- Adc_lInitTimerTomChannel\n- Adc_lStartTimerAtomCh\n- Adc_lStartTimerTomCh\n- Adc_lDeInitTimerChannel\n- Adc_lInitTimerChannel\n- Adc_lStartHwTrigger\n- Adc_lGetStreamLastPointer\n- Adc_lReadGroup\n\nReferenced entities: Adc_lGetTimerHwType; Adc_lGetTimerModuleType; Adc_lExtractRuntimeInfo; Adc_lGetTimerModuleId; Adc_lInit",
+    "latency_ms": 10224.1,
+    "hit_at_1": true,
+    "expected": [
+      {
+        "text": "Adc_lInitCheckTimerAtomChannel",
+        "kb_id": "6FEF14F4-FDD3-4259-B1DA-F7453B5E1D93"
+      },
+      {
+        "text": "Adc_lInitTimerAtomChannel",
+        "kb_id": "7EE93073-9E44-4A56-B309-96219C6EF3FB"
+      },
+      {
+        "text": "Adc_lStartTimerTomCh",
+        "kb_id": "EC266FD7-2538-46C1-A286-64E21B0ADD5C"
+      },
+      {
+        "text": "Adc_lStartTimerAtomCh",
+        "kb_id": "200C941D-15AF-4D88-9161-9084322C079B"
+      },
+      {
+        "text": "Adc_lInitTimerTomChannel",
+        "kb_id": "FE45B471-E311-4E0C-AAAA-49EB284EE865"
+      },
+      {
+        "text": "Adc_lDeInitTimerAtomChannel",
+        "kb_id": "651575F2-8B4F-4E38-87C4-7F660F2EB6E1"
+      },
+      {
+        "text": "Adc_lInitCheckTimerTomChannel",
+        "kb_id": "EE14B2E5-FAE5-43ED-A0BE-2629FEFDAD4F"
+      },
+      {
+        "text": "Adc_lDeInitTimerTomChannel",
+        "kb_id": "C319E295-6EDC-4216-8C0F-61433FA0B828"
+      }
+    ]
+  },
+  {
+    "id": "an10",
+    "question": "What is the total number of ADC functions that rely on Adc_lGetTimerHwType?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "caller: Adc_lCdspResultEventHandler",
+      "caller: Adc_lDeInitTimerAtomChannel",
+      "caller: Adc_lDeInitTimerTomChannel",
+      "caller: Adc_lInitCheckTimerAtomChannel",
+      "caller: Adc_lInitCheckTimerTomChannel",
+      "caller: Adc_lInitTimerAtomChannel",
+      "caller: Adc_lInitTimerTomChannel",
+      "caller: Adc_lStartTimerAtomCh",
+      "caller: Adc_lStartTimerTomCh"
+    ],
+    "answer": "9.\n\nBased on the caller relations, the following ADC functions rely on Adc_lGetTimerHwType: Adc_lCdspResultEventHandler, Adc_lDeInitTimerAtomChannel, Adc_lDeInitTimerTomChannel, Adc_lInitCheckTimerAtomChannel, Adc_lInitCheckTimerTomChannel, Adc_lInitTimerAtomChannel, Adc_lInitTimerTomChannel, Adc_lStartTimerAtomCh, and Adc_lStartTimerTomCh.\n\nReferenced entities: Adc_lStmDelay; Adc_lGetTimerHwType; ADC: Dependency on the AdcChannelLimitCheck parameter; ADC: Minimum value of the AdcChannelSampTime parameter; ADC: Default value of AdcChannelSampTime parameter",
+    "latency_ms": 10961.2,
+    "hit_at_1": true,
+    "expected": [
+      {
+        "text": "Adc_lInitCheckTimerAtomChannel",
+        "kb_id": "6FEF14F4-FDD3-4259-B1DA-F7453B5E1D93"
+      },
+      {
+        "text": "Adc_lInitTimerAtomChannel",
+        "kb_id": "7EE93073-9E44-4A56-B309-96219C6EF3FB"
+      },
+      {
+        "text": "Adc_lStartTimerTomCh",
+        "kb_id": "EC266FD7-2538-46C1-A286-64E21B0ADD5C"
+      },
+      {
+        "text": "Adc_lStartTimerAtomCh",
+        "kb_id": "200C941D-15AF-4D88-9161-9084322C079B"
+      },
+      {
+        "text": "Adc_lInitTimerTomChannel",
+        "kb_id": "FE45B471-E311-4E0C-AAAA-49EB284EE865"
+      },
+      {
+        "text": "Adc_lDeInitTimerAtomChannel",
+        "kb_id": "651575F2-8B4F-4E38-87C4-7F660F2EB6E1"
+      },
+      {
+        "text": "Adc_lInitCheckTimerTomChannel",
+        "kb_id": "EE14B2E5-FAE5-43ED-A0BE-2629FEFDAD4F"
+      },
+      {
+        "text": "Adc_lDeInitTimerTomChannel",
+        "kb_id": "C319E295-6EDC-4216-8C0F-61433FA0B828"
+      }
+    ]
+  },
+  {
+    "id": "an11",
+    "question": "Which ADC driver functions rely on ADC: Hardware feature support?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "dependent: ADC: Concurrent access protection for data and registers modified at runtime",
+      "dependent: ADC: Integrity of application buffer",
+      "dependent: ADC: Unique value of AdcEmuxControlInterfaceId parameter",
+      "dependent: TMADC: primary hardware peripheral"
+    ],
+    "answer": "0 caller entries found. The provided evidence does not list any ADC driver functions that rely on “ADC: Hardware feature support,” so the function names cannot be determined from this data.\n\nWhat is shown are dependent design decisions/features that rely on this entity:\n- dependent: ADC: Concurrent access protection for data and registers modified at runtime\n- dependent: ADC: Integrity of application buffer\n- dependent: ADC: Unique value of AdcEmuxControlInterfaceId parameter\n- dependent: TMADC: primary hardware peripheral\n\nReferenced entities: ADC: Hardware feature support; Hardware feature support; ADC: Hardware trigger mechanisms; CDSP: dependent hardware peripheral; ADC: Dependency on hardware derivative",
+    "latency_ms": 7604.0,
+    "hit_at_1": true,
+    "expected": [
+      {
+        "text": "ADC: Concurrent access protection for data and registers modified at runtime",
+        "kb_id": "2A9F7C5D-4A0C-450F-8F4A-D12E71895138"
+      },
+      {
+        "text": "ADC: Unique value of AdcEmuxControlInterfaceId parameter",
+        "kb_id": "4C05A0D8-7ED4-41AC-B950-9BFFAEB37F9A"
+      },
+      {
+        "text": "ADC: Integrity of application buffer",
+        "kb_id": "EC7C4EE2-3D94-46D5-B7A6-133A4D4BDB4B"
+      },
+      {
+        "text": "TMADC: primary hardware peripheral",
+        "kb_id": "838D6665-D459-4F01-B8F4-1B21B651E0C7"
+      }
+    ]
+  },
+  {
+    "id": "an12",
+    "question": "Can you list all functions in the ADC module that depend on ADC: Hardware feature support?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "dependent: ADC: Concurrent access protection for data and registers modified at runtime",
+      "dependent: ADC: Integrity of application buffer",
+      "dependent: ADC: Unique value of AdcEmuxControlInterfaceId parameter",
+      "dependent: TMADC: primary hardware peripheral"
+    ],
+    "answer": "Insufficient evidence. The provided knowledge graph contains no \"caller:\" entries for ADC: Hardware feature support, so no ADC module functions can be listed as depending on it. The only items shown are \"dependent:\" design decisions, not functions:\n- ADC: Concurrent access protection for data and registers modified at runtime (dependent)\n- ADC: Integrity of application buffer (dependent)\n- ADC: Unique value of AdcEmuxControlInterfaceId parameter (dependent)\n- TMADC: primary hardware peripheral (dependent)\n\nReferenced entities: ADC: Dependency on hardware derivative; ADC: Hardware feature support; ADC: Implementation of on-chip signal monitoring feature; ADC: Dependency on DMA hardware trigger recognition mechanism",
+    "latency_ms": 12526.3,
+    "hit_at_1": true,
+    "expected": [
+      {
+        "text": "ADC: Concurrent access protection for data and registers modified at runtime",
+        "kb_id": "2A9F7C5D-4A0C-450F-8F4A-D12E71895138"
+      },
+      {
+        "text": "ADC: Unique value of AdcEmuxControlInterfaceId parameter",
+        "kb_id": "4C05A0D8-7ED4-41AC-B950-9BFFAEB37F9A"
+      },
+      {
+        "text": "ADC: Integrity of application buffer",
+        "kb_id": "EC7C4EE2-3D94-46D5-B7A6-133A4D4BDB4B"
+      },
+      {
+        "text": "TMADC: primary hardware peripheral",
+        "kb_id": "838D6665-D459-4F01-B8F4-1B21B651E0C7"
+      }
+    ]
+  },
+  {
+    "id": "an13",
+    "question": "Which ADC functions invoke ADC: Configuration of trigger source within the ADC driver?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "dependent: ADC: Well-spaced hardware-trigger events",
+      "dependent: Default value"
+    ],
+    "answer": "Insufficient evidence: there are no caller entries provided for “ADC: Configuration of trigger source within the ADC driver,” so no ADC functions invoking it can be identified. The evidence only shows dependents: “ADC: Well-spaced hardware-trigger events” and “Default value,” which depend on this configuration.\n\nReferenced entities: ADC: Configuration of trigger source within the ADC driver; Configuration of trigger source within the ADC driver; ADC: Hardware trigger mechanisms; Configuration of trigger source within the ADC driver at AdcGroup level; Adc_lPrepareHwTrig",
+    "latency_ms": 7011.8,
+    "hit_at_1": true,
+    "expected": [
+      {
+        "text": "ADC: Well-spaced hardware-trigger events",
+        "kb_id": "E33251F3-20C3-4A26-AB20-5D4B2F118B13"
+      },
+      {
+        "text": "Default value",
+        "kb_id": "A9E13ECB-FEBD-4ED0-9951-D9053118FC14"
+      }
+    ]
+  },
+  {
+    "id": "an08",
+    "question": "How many distinct functions in the AUTOSAR MCAL ADC driver call Adc_lGetHwUnitIndex?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "count: 0"
+    ],
+    "answer": "0. The knowledge graph shows no caller entries for Adc_lGetHwUnitIndex, so there are no distinct AUTOSAR MCAL ADC driver functions listed as calling it. Only a count of 0 is provided, with no additional caller relations or ASIL/type details in the evidence.\n\nReferenced entities: Adc_Bswmd.arxml; Multiplicity 0 of AdcHwUnitEcucPartitionRef; DET; ADC_TRIGG_SRC_SW; TpsEcuc_06051_ASR41: implementationConfigClass mismatch",
+    "latency_ms": 27986.0,
+    "hit_at_1": false,
+    "expected": [
+      {
+        "text": "8",
+        "entity_id": ""
+      }
+    ]
+  },
+  {
+    "id": "an14",
+    "question": "Enumerate all ADC driver functions that reference ADC: Configuration of trigger source within the ADC driver.",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "dependent: ADC: Well-spaced hardware-trigger events",
+      "dependent: Default value"
+    ],
+    "answer": "No caller entries are provided in the evidence; therefore, zero ADC driver functions are shown to reference “ADC: Configuration of trigger source within the ADC driver.” The only relation type present is “dependent,” with two dependent design decisions:\n- dependent: ADC: Well-spaced hardware-trigger events\n- dependent: Default value\n\nReferenced entities: Configuration of trigger source within the ADC driver; ADC: Configuration of trigger source within the ADC driver; ADC<_feature><_VariantName>_@@@@_SEC_CONFIG_DATA_POSTBUILD_ASIL_D_UNSPECIFIED; Adc_lPrepareHwTrig; ADC: Hardware trigger mechanisms",
+    "latency_ms": 9494.0,
+    "hit_at_1": true,
+    "expected": [
+      {
+        "text": "ADC: Well-spaced hardware-trigger events",
+        "kb_id": "E33251F3-20C3-4A26-AB20-5D4B2F118B13"
+      },
+      {
+        "text": "Default value",
+        "kb_id": "A9E13ECB-FEBD-4ED0-9951-D9053118FC14"
+      }
+    ]
+  },
+  {
+    "id": "an15",
+    "question": "Enumerate all ADC driver functions that reference ADC: Configurations at AdcChannel-level.",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "has_memsec: ADC<_feature><_VariantName>_@@@@_SEC_CONFIG_DATA_POSTBUILD_ASIL_D_UNSPECIFIED | The configuration structure variable contains the configurations for common resources of the ADC driver.",
+      "has_cfgParam: AdcCommonEcucPartitionRef | The parameter maps common hardware resources of the ADC IP to one of the EcuCPartitions.\r\n\r\n<i>Note: The partition refer",
+      "has_cfgParam: AdcSupplyLevel | The parameter defines the analog supply voltage range (VDDM) for the ADC IP. Based on the supply voltage, the hardware s",
+      "has_cfgParam: AdcDevErrorDetect | The parameter enables or disables the development error detection and reporting.\r\n\r\nTRUE: Detection and reporting of dev",
+      "has_cfgParam: AdcRuntimeErrorDetect | The parameter enables or disables the runtime error reporting.\r\n\r\nTRUE: Reporting of runtime errors is enabled\r\nFALSE: R",
+      "has_cfgParam: AdcSafetyErrorDetect | The parameter enables or disables the detection and reporting of safety related errors.\r\n\r\nTRUE: Detection and reporting",
+      "has_cfgParam: AdcInitDeInitApiMode | The parameter selects the operating modes for ADC initialization and de-initialization APIs.\r\n\r\n<i>Note: The parameter s",
+      "has_cfgParam: AdcRuntimeApiMode | The parameter selects the operating modes for ADC runtime APIs.\r\n\r\n<i>Note: </i>\r\n<i>- The parameter is configurable onl",
+      "has_cfgParam: AdcInitCheckApi | The parameter determines the availability of the Adc_InitCheck() API at runtime.\r\n\r\nTRUE: Adc_InitCheck() API is availab",
+      "has_cfgParam: AdcDeInitApi | The parameter determines the availability of the Adc_DeInit() API at runtime.\r\n\r\nTRUE: Adc_DeInit() API is available at "
+    ],
+    "answer": "Insufficient evidence. The provided knowledge graph contains no caller: entries for functions referencing “ADC: Configurations at AdcChannel-level.” It only shows has_cfgParam relations for common-resource parameters (e.g., AdcSupplyLevel, AdcDevErrorDetect, AdcRuntimeApiMode, AdcVersionInfoApi) within the ASIL D post-build config memory section ADC<_feature><_VariantName>_@@@@_SEC_CONFIG_DATA_POSTBUILD_ASIL_D_UNSPECIFIED. Without caller: lines for AdcChannel-level configurations, the ADC driver functions cannot be enumerated.\n\nReferenced entities: Adc_k<PartitionName>GlobalConfig; AdcGeneral; ADC<_feature><_VariantName>_@@@@_SEC_CONFIG_DATA_POSTBUILD_ASIL_D_UNSPECIFIED; ADC_CONFIGROOT<_feature><_VariantName>_@@@@_SEC_CONFIG_DATA_POSTBUILD_ASIL_D_UNSPECIFIED; Adc_Config[_<PartitionName>_<VariantName>]",
+    "latency_ms": 11547.6,
+    "hit_at_1": false,
+    "expected": [
+      {
+        "text": "ADC: Unique value of the AdcHwResultRegister parameter",
+        "kb_id": "CFFEB3A5-97B9-4236-81CB-4A91008F1F33"
+      },
+      {
+        "text": "TMADC: primary hardware peripheral",
+        "kb_id": "838D6665-D459-4F01-B8F4-1B21B651E0C7"
+      }
+    ]
+  },
+  {
+    "id": "an16",
+    "question": "How many functions in the ADC driver depend on ADC: Configurations at AdcChannel-level?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "has_memsec: ADC<_feature><_VariantName>_@@@@_SEC_CONFIG_DATA_POSTBUILD_ASIL_D_UNSPECIFIED | The configuration structure variable contains the configurations for common resources of the ADC driver.",
+      "has_memsec: ADC<_feature><_VariantName>_@@@@_SEC_CONFIG_DATA_POSTBUILD_ASIL_D_UNSPECIFIED",
+      "has_memsec: ADC_@@@@_SEC_CODE_ASIL_D",
+      "has_details: (unnamed)",
+      "references_via_MCALUTIL_SWPMSK: MCALUTIL_SWPMSK | Macro atomically swaps respective bits of the value pointed by DATA32BITPTR and DATA as the bits set in MASK.",
+      "references_via_Dem_SetEventStatus: Dem_SetEventStatus | Queues the reported events from the BSW modules (API is only used by BSW modules). The interface has an asynchronous beh",
+      "references_via_Adc_lGetHwUnitIndex: Adc_lGetHwUnitIndex | The local function extracts AdcHwUnit index from HwUnitIdMap.",
+      "references_via_Adc_lReportError: Adc_lReportError | The local function calls the appropriate error handlers.",
+      "references_via_Adc_lTmadcStateChkWithDelay: Adc_lTmadcStateChkWithDelay | The local function validates the state of all the TMADC kernels, associated to the partition, within specified delay."
+    ],
+    "answer": "Insufficient evidence to determine the number. The provided knowledge graph shows has_memsec entries for ADC<_feature><_VariantName>_@@@@_SEC_CONFIG_DATA_POSTBUILD_ASIL_D_UNSPECIFIED (POSTBUILD ASIL D config for common resources) and ADC_@@@@_SEC_CODE_ASIL_D, and references_via relations to MCALUTIL_SWPMSK, Dem_SetEventStatus, Adc_lGetHwUnitIndex, Adc_lReportError, and Adc_lTmadcStateChkWithDelay. However, there are no caller: or dependent: entries linking functions to “ADC: Configurations at AdcChannel-level.” Without such relations, the count of ADC driver functions depending on AdcChannel-level configurations cannot be derived from the given evidence.\n\nReferenced entities: Adc_k<PartitionName>GlobalConfig; Adc_lDeInit; Adc_lInit; ADC: Dependency on the AdcChannelLimitCheck parameter; Multiplicity 0 of the AdcEcucPartitionRef parameter",
+    "latency_ms": 17541.8,
+    "hit_at_1": false,
+    "expected": [
+      {
+        "text": "ADC: Unique value of the AdcHwResultRegister parameter",
+        "kb_id": "CFFEB3A5-97B9-4236-81CB-4A91008F1F33"
+      },
+      {
+        "text": "TMADC: primary hardware peripheral",
+        "kb_id": "838D6665-D459-4F01-B8F4-1B21B651E0C7"
+      }
+    ]
+  },
+  {
+    "id": "an18",
+    "question": "How many distinct ADC driver functions call Adc_lGetConfigPtr?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "has_memsec: ADC_@@@@_SEC_CODE_ASIL_D",
+      "has_details: (unnamed)",
+      "references_via_MCALUTIL_SWPMSK: MCALUTIL_SWPMSK | Macro atomically swaps respective bits of the value pointed by DATA32BITPTR and DATA as the bits set in MASK.",
+      "references_via_Dem_SetEventStatus: Dem_SetEventStatus | Queues the reported events from the BSW modules (API is only used by BSW modules). The interface has an asynchronous beh",
+      "references_via_Adc_lGetHwUnitIndex: Adc_lGetHwUnitIndex | The local function extracts AdcHwUnit index from HwUnitIdMap.",
+      "references_via_Adc_lReportError: Adc_lReportError | The local function calls the appropriate error handlers.",
+      "references_via_Adc_lTmadcStateChkWithDelay: Adc_lTmadcStateChkWithDelay | The local function validates the state of all the TMADC kernels, associated to the partition, within specified delay."
+    ],
+    "answer": "Insufficient evidence to determine the count. The provided knowledge graph shows no caller: entries for Adc_lGetConfigPtr, so the number of distinct ADC driver functions invoking it cannot be derived. The evidence only indicates Adc_lGetConfigPtr resides in ADC_@@@@_SEC_CODE_ASIL_D (ASIL D code section) and has references_via relations to MCALUTIL_SWPMSK, Dem_SetEventStatus, Adc_lGetHwUnitIndex, Adc_lReportError, and Adc_lTmadcStateChkWithDelay.\n\nReferenced entities: Adc_lInit; GlobalConfigPtr; Adc_lDeInit; ADC: Adc_BwdCurrentSourceType datatype; ADC: Dependency on the AdcChannelLimitCheck parameter",
+    "latency_ms": 14910.4,
+    "hit_at_1": false,
+    "expected": [
+      {
+        "text": "3",
+        "entity_id": ""
+      }
+    ]
+  },
+  {
+    "id": "an19",
+    "question": "Which ADC driver functions utilize ADC: AdcGroup level configurations for on-chip signal monitoring feature?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "dependent: ADC: Array size for monitoring AdcGroups",
+      "dependent: ADC: Dependency on common partition",
+      "dependent: ADC: Extra set of TCSes for monitoring AdcGroups",
+      "dependent: ADC: Synchronize supervision signal selection and start request for corresponding monitoring AdcGroup"
+    ],
+    "answer": "Insufficient evidence: there are 0 caller entries identifying any ADC driver functions that utilize the ADC: AdcGroup level configurations for the on-chip signal monitoring feature, so no function names can be provided from the given data.\nThe evidence only shows “dependent” relations (design decisions/features) tied to this configuration:\n- dependent: ADC: Array size for monitoring AdcGroups\n- dependent: ADC: Dependency on common partition\n- dependent: ADC: Extra set of TCSes for monitoring AdcGroups\n- dependent: ADC: Synchronize supervision signal selection and start request for corresponding monitoring AdcGroup\n\nReferenced entities: ADC: AdcGroup level configurations for on-chip signal monitoring feature; ADC: Implementation of on-chip signal monitoring feature; AdcGroup level configurations for on-chip signal monitoring feature; ADC: AdcHwUnit level configurations for on-chip signal monitoring feature",
+    "latency_ms": 12184.4,
+    "hit_at_1": true,
+    "expected": [
+      {
+        "text": "ADC: Dependency on common partition",
+        "kb_id": "B39F23C1-E49A-4D88-B3D0-F75281CAF5CB"
+      },
+      {
+        "text": "ADC: Array size for monitoring AdcGroups",
+        "kb_id": "B2D3BAF0-AEC9-4BDA-8F7C-4A2F093B4976"
+      },
+      {
+        "text": "ADC: Synchronize supervision signal selection and start request for corresponding monitoring AdcGroup",
+        "kb_id": "B82C8EC3-3A26-4800-BC5F-D82426DC8EA4"
+      },
+      {
+        "text": "ADC: Extra set of TCSes for monitoring AdcGroups",
+        "kb_id": "B6116E3D-3F00-4C3D-9382-BA218767DD59"
+      }
+    ]
+  },
+  {
+    "id": "an21",
+    "question": "Which ADC driver functions call Adc_lValidateGrp?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "caller: Adc_lValidateGrpStatus",
+      "caller: Adc_lValidateGroupNotification"
+    ],
+    "answer": "- Adc_lValidateGrpStatus (caller relation)\n- Adc_lValidateGroupNotification (caller relation)\n\nThese are the ADC driver functions identified as callers of Adc_lValidateGrp in the evidence. No ASIL level is specified in the provided data.\n\nReferenced entities: Adc_lValidateGrpResourceStatus; Adc_lValidateHwTriggerStatus; Adc_lValidateGrp; Adc_lValidatePartition; Adc_lValidateGrpStatus",
+    "latency_ms": 6179.1,
+    "hit_at_1": true,
+    "expected": [
+      {
+        "text": "Adc_lValidateGroupNotification",
+        "entity_id": ""
+      }
+    ]
+  },
+  {
+    "id": "an20",
+    "question": "How many functions within the ADC module depend on ADC: AdcGroup level configurations for on-chip signal monitoring feature?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "dependent: ADC: Array size for monitoring AdcGroups",
+      "dependent: ADC: Dependency on common partition",
+      "dependent: ADC: Extra set of TCSes for monitoring AdcGroups",
+      "dependent: ADC: Synchronize supervision signal selection and start request for corresponding monitoring AdcGroup"
+    ],
+    "answer": "Insufficient evidence to determine the number of functions: no caller entries are provided for ADC functions. However, the knowledge graph shows 4 dependent (design/feature) items within the ADC module tied to AdcGroup-level configurations for on-chip signal monitoring:\n- dependent: ADC: Array size for monitoring AdcGroups\n- dependent: ADC: Dependency on common partition\n- dependent: ADC: Extra set of TCSes for monitoring AdcGroups\n- dependent: ADC: Synchronize supervision signal selection and start request for corresponding monitoring AdcGroup\n\nReferenced entities: ADC: AdcGroup level configurations for on-chip signal monitoring feature; AdcGroup level configurations for on-chip signal monitoring feature; ADC: AdcHwUnit level configurations for on-chip signal monitoring feature; ADC: Implementation of on-chip signal monitoring feature",
+    "latency_ms": 15594.5,
+    "hit_at_1": true,
+    "expected": [
+      {
+        "text": "ADC: Dependency on common partition",
+        "kb_id": "B39F23C1-E49A-4D88-B3D0-F75281CAF5CB"
+      },
+      {
+        "text": "ADC: Array size for monitoring AdcGroups",
+        "kb_id": "B2D3BAF0-AEC9-4BDA-8F7C-4A2F093B4976"
+      },
+      {
+        "text": "ADC: Synchronize supervision signal selection and start request for corresponding monitoring AdcGroup",
+        "kb_id": "B82C8EC3-3A26-4800-BC5F-D82426DC8EA4"
+      },
+      {
+        "text": "ADC: Extra set of TCSes for monitoring AdcGroups",
+        "kb_id": "B6116E3D-3F00-4C3D-9382-BA218767DD59"
+      }
+    ]
+  },
+  {
+    "id": "an22",
+    "question": "How many distinct ADC driver functions call Adc_lValidatePartition?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "caller: Adc_lValidateGroupNotification"
+    ],
+    "answer": "1.\n\nCaller (function): Adc_lValidateGroupNotification — relation type: caller to Adc_lValidatePartition.\n\nNo additional callers are present in the provided evidence.\n\nReferenced entities: Adc_lValidatePartition; Multiplicity 0 of AdcHwUnitEcucPartitionRef; Adc_lInit; Adc_lDeInit; Multiplicity 0 of the AdcEcucPartitionRef parameter",
+    "latency_ms": 5917.5,
+    "hit_at_1": true,
+    "expected": [
+      {
+        "text": "1",
+        "entity_id": ""
+      }
+    ]
+  },
+  {
+    "id": "an24",
+    "question": "How many distinct ADC driver functions call Dem_SetEventStatus?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "caller: Adc_lCdspErrorEventHandler",
+      "caller: Adc_lDeInit",
+      "caller: Adc_lInit",
+      "caller: Adc_lReportError",
+      "caller: Adc_lResetCdspCores",
+      "caller: Adc_lResetStopPostProcessedGrp",
+      "caller: Adc_lStartEruCh",
+      "caller: Dma_lReportError"
+    ],
+    "answer": "7. The caller evidence shows seven ADC driver functions call Dem_SetEventStatus: Adc_lCdspErrorEventHandler, Adc_lDeInit, Adc_lInit, Adc_lReportError, Adc_lResetCdspCores, Adc_lResetStopPostProcessedGrp, and Adc_lStartEruCh. One additional caller, Dma_lReportError, is non-ADC and thus excluded from the ADC count. Relation type: caller; ASIL level: not provided in the evidence.\n\nReferenced entities: Dem_SetEventStatus; Adc_lDeInit; ADC_E_REG_READBACK_FAILURE; ADC: Well-spaced hardware-trigger events; Adc_lInit",
+    "latency_ms": 8262.4,
+    "hit_at_1": false,
+    "expected": [
+      {
+        "text": "8",
+        "entity_id": ""
+      }
+    ]
+  },
+  {
+    "id": "an17",
+    "question": "Which ADC driver functions in the AUTOSAR MCAL codebase call Adc_lGetPartitionIndex?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "neighbour: C5EFB687-B395-4A86-BB69-287175BE0028",
+      "neighbour: Adc.arxml",
+      "neighbour: Adc.xdm",
+      "neighbour: plugin.properties",
+      "neighbour: plugin.xml",
+      "neighbour: Adc.m",
+      "neighbour: ant_generator.xml",
+      "neighbour: MANIFEST.MF"
+    ],
+    "answer": "Insufficient evidence. The provided knowledge graph excerpt only shows neighbour relations to artifacts (Adc.arxml, Adc.xdm, Adc.m, plugin.xml, plugin.properties, ant_generator.xml, MANIFEST.MF, and node C5EFB687-B395-4A86-BB69-287175BE0028) and contains no caller entries for Adc_lGetPartitionIndex. Without any \"caller:\" lines, I cannot identify which ADC driver functions invoke Adc_lGetPartitionIndex. Please provide the knowledge graph lines with \"caller:\" relations for Adc_lGetPartitionIndex.\n\nReferenced entities: Adc_Bswmd.arxml; AppRma; Adc.arxml; DET; Multiplicity 0 of AdcHwUnitEcucPartitionRef",
+    "latency_ms": 49177.7,
+    "hit_at_1": false,
+    "expected": [
+      {
+        "text": "Adc_lValidateGroupNotification",
+        "entity_id": ""
+      }
+    ]
+  },
+  {
+    "id": "an25",
+    "question": "Which functions in the AUTOSAR MCAL ADC driver call Mcal_ReportSafetyError?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "dependent: ADC: Default value of the AdcSafetyErrorDetect parameter",
+      "caller: Adc_lReportError",
+      "caller: Dma_lReportError"
+    ],
+    "answer": "- Adc_lReportError\n- Dma_lReportError\n\nThese are the functions listed as caller: relations to Mcal_ReportSafetyError. Additionally, there is a dependent: relation indicating “ADC: Default value of the AdcSafetyErrorDetect parameter” depends on this target. No ASIL level is specified in the provided evidence.\n\nReferenced entities: Safety error reporting; Mcal_ReportSafetyError; v2.1; Adc_Bswmd.arxml; DET",
+    "latency_ms": 13073.7,
+    "hit_at_1": true,
+    "expected": [
+      {
+        "text": "Adc_lReportError",
+        "entity_id": ""
+      },
+      {
+        "text": "Dma_lReportError",
+        "entity_id": ""
+      }
+    ]
+  },
+  {
+    "id": "an26",
+    "question": "How many distinct functions in the ADC driver call Adc_lGetGrpIndex?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "has_memsec: ADC_@@@@_SEC_CODE_ASIL_D",
+      "has_details: (unnamed)",
+      "references_via_MCALUTIL_SWPMSK: MCALUTIL_SWPMSK | Macro atomically swaps respective bits of the value pointed by DATA32BITPTR and DATA as the bits set in MASK.",
+      "references_via_Dem_SetEventStatus: Dem_SetEventStatus | Queues the reported events from the BSW modules (API is only used by BSW modules). The interface has an asynchronous beh",
+      "references_via_Adc_lGetHwUnitIndex: Adc_lGetHwUnitIndex | The local function extracts AdcHwUnit index from HwUnitIdMap.",
+      "references_via_Adc_lReportError: Adc_lReportError | The local function calls the appropriate error handlers.",
+      "references_via_Adc_lTmadcStateChkWithDelay: Adc_lTmadcStateChkWithDelay | The local function validates the state of all the TMADC kernels, associated to the partition, within specified delay."
+    ],
+    "answer": "Insufficient evidence to determine the count. The provided knowledge graph snippet contains no caller entries for Adc_lGetGrpIndex. It only shows has_memsec: ADC_@@@@_SEC_CODE_ASIL_D (ASIL D) and references_via relations to other entities (MCALUTIL_SWPMSK, Dem_SetEventStatus, Adc_lGetHwUnitIndex, Adc_lReportError, Adc_lTmadcStateChkWithDelay), none of which indicate which functions call Adc_lGetGrpIndex. Therefore, the number of distinct ADC driver functions calling Adc_lGetGrpIndex cannot be determined from this evidence.\n\nReferenced entities: Adc_lInit; Adc_lDeInit; Multiplicity 0 of AdcHwUnitEcucPartitionRef; Multiplicity 0 of the AdcEcucPartitionRef parameter; Adc_lPrepareRegularGrpResources",
+    "latency_ms": 12966.4,
+    "hit_at_1": false,
+    "expected": [
+      {
+        "text": "3",
+        "entity_id": ""
+      }
+    ]
+  },
+  {
+    "id": "an27",
+    "question": "Which ADC driver functions call Adc_lGetGrpHwUnitId?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "has_memsec: ADC_@@@@_SEC_CODE_ASIL_D",
+      "has_details: (unnamed)",
+      "references_via_MCALUTIL_SWPMSK: MCALUTIL_SWPMSK | Macro atomically swaps respective bits of the value pointed by DATA32BITPTR and DATA as the bits set in MASK.",
+      "references_via_Dem_SetEventStatus: Dem_SetEventStatus | Queues the reported events from the BSW modules (API is only used by BSW modules). The interface has an asynchronous beh",
+      "references_via_Adc_lGetHwUnitIndex: Adc_lGetHwUnitIndex | The local function extracts AdcHwUnit index from HwUnitIdMap.",
+      "references_via_Adc_lReportError: Adc_lReportError | The local function calls the appropriate error handlers.",
+      "references_via_Adc_lTmadcStateChkWithDelay: Adc_lTmadcStateChkWithDelay | The local function validates the state of all the TMADC kernels, associated to the partition, within specified delay."
+    ],
+    "answer": "Insufficient evidence. The provided knowledge graph has no caller: entries for Adc_lGetGrpHwUnitId, so the ADC driver functions that call it cannot be identified. The evidence only shows references_via edges to other entities (MCALUTIL_SWPMSK, Dem_SetEventStatus, Adc_lGetHwUnitIndex, Adc_lReportError, Adc_lTmadcStateChkWithDelay) and a has_memsec mapping to ADC_@@@@_SEC_CODE_ASIL_D (ASIL D code section).\n\nReferenced entities: Adc_lDeInit; Adc_lInit; Multiplicity 0 of AdcHwUnitEcucPartitionRef; Sample code for de-initialization of driver; AdcPublishedInformation",
+    "latency_ms": 9835.7,
+    "hit_at_1": false,
+    "expected": [
+      {
+        "text": "Adc_lExtractRuntimeInfo",
+        "entity_id": ""
+      },
+      {
+        "text": "Adc_lValidateGrp",
+        "entity_id": ""
+      }
+    ]
+  },
+  {
+    "id": "an23",
+    "question": "Which functions in the AUTOSAR MCAL ADC driver call MCAL_GETEXECUTIONINDEX?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "neighbour: C5EFB687-B395-4A86-BB69-287175BE0028",
+      "neighbour: Adc.arxml",
+      "neighbour: Adc.xdm",
+      "neighbour: plugin.properties",
+      "neighbour: plugin.xml",
+      "neighbour: Adc.m",
+      "neighbour: ant_generator.xml",
+      "neighbour: MANIFEST.MF"
+    ],
+    "answer": "Insufficient evidence. The provided knowledge graph only lists neighbour entities (Adc.arxml, Adc.xdm, Adc.m, plugin.properties, plugin.xml, ant_generator.xml, MANIFEST.MF, C5EFB687-B395-4A86-BB69-287175BE0028) and contains no caller: entries for MCAL_GETEXECUTIONINDEX. Without caller: lines, I cannot identify which ADC MCAL driver functions invoke MCAL_GETEXECUTIONINDEX. Please provide the relevant caller: evidence to list the functions.\n\nReferenced entities: Adc_Bswmd.arxml; v2.1; Operating system; DET; MCAL_GETEXECUTIONINDEX",
+    "latency_ms": 33132.9,
+    "hit_at_1": false,
+    "expected": [
+      {
+        "text": "Adc_lValidateGroupNotification",
+        "entity_id": ""
+      },
+      {
+        "text": "Adc_lValidateDmaEvent",
+        "entity_id": ""
+      }
+    ]
+  },
+  {
+    "id": "an28",
+    "question": "How many distinct functions in the ADC driver call Adc_lStopRegularGrp?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "caller: Adc_lPreparePostProcessedGrp",
+      "caller: Adc_lPrepareRegularGrp"
+    ],
+    "answer": "2. The knowledge graph shows two caller relations to the target entity Adc_lStopRegularGrp: Adc_lPreparePostProcessedGrp and Adc_lPrepareRegularGrp. These are distinct ADC driver functions that call Adc_lStopRegularGrp.\n\nReferenced entities: Adc_lInit; Adc_lDeInit; Adc_lPrepareRegularGrpResources; Adc_lPrepareRegularGrp; Multiplicity 0 of the AdcEcucPartitionRef parameter",
+    "latency_ms": 10099.9,
+    "hit_at_1": true,
+    "expected": [
+      {
+        "text": "2",
+        "entity_id": ""
+      }
+    ]
+  },
+  {
+    "id": "an29",
+    "question": "Enumerate all ADC driver functions that use ADC: DMA result handling for single access AdcGroups.",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "has_cEleM: ADC: DMA result handling for single access AdcGroups | DMA based result handling for single access software triggered continuous and hardware triggered AdcGroups:\r\n<ul>\r\n\t<li>",
+      "has_cEleM: ADC: DMA result handling based on the AdcGroup configuration | In DMA result handling mode, depending on the AdcGroup configuration, the behavior of ADC driver is as follows:",
+      "has_cEleM: DMA result handling for software triggered one-shot AdcGroups",
+      "has_cEleM: DMA result handling for single access AdcGroups",
+      "has_cEleM: DMA result handling for streaming access AdcGroups"
+    ],
+    "answer": "0 functions found.\n\n- The provided evidence contains no caller: entries for “ADC: DMA result handling for single access AdcGroups” (has_cEleM), so no ADC driver functions that use it can be enumerated from this data.\n- Context: this element is a child of “ADC: DMA result handling based on the AdcGroup configuration” (has_cEleM) and describes “DMA based result handling for single access software triggered continuous and hardware triggered AdcGroups.”\n\nReferenced entities: ADC: DMA result handling based on the AdcGroup configuration; DMA result handling for single access AdcGroups; DMA result handling based on the AdcGroup configuration; ADC state diagram for AdcGroup in single access mode for DMA based result handling",
+    "latency_ms": 11508.9,
+    "hit_at_1": false,
+    "expected": [
+      {
+        "text": "ADC: State diagrams for AdcGroups",
+        "kb_id": "A41E2E1A-B3F0-458C-AC1A-F8D5F3812752"
+      },
+      {
+        "text": "ADC: Dependency on AdcGroupResultHandlingMode  and AdcGroupAccessMode  parameters",
+        "kb_id": "A53736E6-6F18-4055-A6FD-D7320C10C649"
+      }
+    ]
+  },
+  {
+    "id": "an30",
+    "question": "How many functions depend on ADC: DMA result handling for single access AdcGroups?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "has_cEleM: ADC: DMA result handling for single access AdcGroups | DMA based result handling for single access software triggered continuous and hardware triggered AdcGroups:\r\n<ul>\r\n\t<li>",
+      "has_cEleM: ADC: DMA result handling based on the AdcGroup configuration | In DMA result handling mode, depending on the AdcGroup configuration, the behavior of ADC driver is as follows:",
+      "has_cEleM: DMA result handling for software triggered one-shot AdcGroups",
+      "has_cEleM: DMA result handling for single access AdcGroups",
+      "has_cEleM: DMA result handling for streaming access AdcGroups"
+    ],
+    "answer": "0 functions.\n\nThe provided evidence shows only has_cEleM entries for “ADC: DMA result handling for single access AdcGroups” and related configuration topics (e.g., “ADC: DMA result handling based on the AdcGroup configuration,” “DMA result handling for software triggered one-shot AdcGroups,” “DMA result handling for streaming access AdcGroups”), but no caller: lines. Therefore, based solely on the given knowledge graph, there are no functions shown to depend on “ADC: DMA result handling for single access AdcGroups.”\n\nReferenced entities: DMA result handling for single access AdcGroups; ADC: DMA result handling based on the AdcGroup configuration; DMA result handling based on the AdcGroup configuration; ADC: DMA result handling for single access AdcGroups; ADC: State diagram for AdcGroup in single access mode for DMA based result handling",
+    "latency_ms": 11965.6,
+    "hit_at_1": false,
+    "expected": [
+      {
+        "text": "ADC: State diagrams for AdcGroups",
+        "kb_id": "A41E2E1A-B3F0-458C-AC1A-F8D5F3812752"
+      },
+      {
+        "text": "ADC: Dependency on AdcGroupResultHandlingMode  and AdcGroupAccessMode  parameters",
+        "kb_id": "A53736E6-6F18-4055-A6FD-D7320C10C649"
+      }
+    ]
+  },
+  {
+    "id": "an31",
+    "question": "Which ADC driver functions make use of Cdsp_Disable?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "has_rationale: Action on CDSP core disable failure | The CDSP core disable failure could be due to insufficient timeout due to deterioration of the CDSP hardware and is expe",
+      "has_decisions: ADC: Check and error reporting for unsuccessful CDSP core reset | The ADC driver shall verify that the CDSP reset is successful. In case the CDSP reset is not successful, the ADC driver "
+    ],
+    "answer": "Insufficient evidence. The provided knowledge graph includes only has_rationale (“Action on CDSP core disable failure”) and has_decisions (“ADC: Check and error reporting for unsuccessful CDSP core reset”) entries and contains no caller: lines. Therefore, no ADC driver function names that make use of Cdsp_Disable can be identified from the given evidence.\n\nReferenced entities: CDSP: dependent hardware peripheral; ADC: Action on CDSP core disable failure; CDSP software; CdspConfigPtr",
+    "latency_ms": 11493.3,
+    "hit_at_1": false,
+    "expected": [
+      {
+        "text": "Adc_lResetCdspCores",
+        "kb_id": "CD9BF6E6-B41C-45A0-B06F-2C4781C07F67"
+      },
+      {
+        "text": "Adc_lStopPostProcessedGrp",
+        "kb_id": "8168616D-D81F-419D-BB85-2202BB92FE1B"
+      }
+    ]
+  },
+  {
+    "id": "an32",
+    "question": "How many ADC routines reference Cdsp_Disable in their implementation?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "has_rationale: Action on CDSP core disable failure | The CDSP core disable failure could be due to insufficient timeout due to deterioration of the CDSP hardware and is expe",
+      "has_decisions: ADC: Check and error reporting for unsuccessful CDSP core reset | The ADC driver shall verify that the CDSP reset is successful. In case the CDSP reset is not successful, the ADC driver "
+    ],
+    "answer": "Insufficient evidence to determine the count. The provided knowledge graph only includes has_rationale (“Action on CDSP core disable failure”) and has_decisions (“ADC: Check and error reporting for unsuccessful CDSP core reset”) entries, and contains no caller: entries for Cdsp_Disable. Without caller listings, we cannot count how many ADC routines reference Cdsp_Disable.\n\nReferenced entities: ADC: Action on CDSP core disable failure; Dependency on AdcPostProcessingConfig container; CdspConfigPtr; ADC_CDSP_BASED_LIMIT_CHECK",
+    "latency_ms": 11469.6,
+    "hit_at_1": false,
+    "expected": [
+      {
+        "text": "Adc_lResetCdspCores",
+        "kb_id": "CD9BF6E6-B41C-45A0-B06F-2C4781C07F67"
+      },
+      {
+        "text": "Adc_lStopPostProcessedGrp",
+        "kb_id": "8168616D-D81F-419D-BB85-2202BB92FE1B"
+      }
+    ]
+  },
+  {
+    "id": "an33",
+    "question": "Enumerate all ADC driver functions that use MCALUTIL_COUNTLEADINGZEROS.",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "dependent: ADC: Default value of the AdcSafetyErrorDetect parameter"
+    ],
+    "answer": "The provided knowledge graph contains no caller entries for MCALUTIL_COUNTLEADINGZEROS, so no ADC driver functions can be enumerated from this evidence. The only relation shown is a dependent entry: “ADC: Default value of the AdcSafetyErrorDetect parameter” depends on MCALUTIL_COUNTLEADINGZEROS. No ASIL level or function names are provided.\n\nReferenced entities: Multiplicity 0 of AdcHwUnitEcucPartitionRef; AppRma; Safety error reporting; Mcu; Multiplicity 0 of the AdcEcucPartitionRef parameter",
+    "latency_ms": 9814.2,
+    "hit_at_1": false,
+    "expected": [
+      {
+        "text": "Adc_lInitCheckTimerAtomChannel",
+        "kb_id": "6FEF14F4-FDD3-4259-B1DA-F7453B5E1D93"
+      },
+      {
+        "text": "Adc_lInitTimerAtomChannel",
+        "kb_id": "7EE93073-9E44-4A56-B309-96219C6EF3FB"
+      },
+      {
+        "text": "Adc_lResetCdspCores",
+        "kb_id": "CD9BF6E6-B41C-45A0-B06F-2C4781C07F67"
+      },
+      {
+        "text": "Adc_lInitTimerTomChannel",
+        "kb_id": "FE45B471-E311-4E0C-AAAA-49EB284EE865"
+      },
+      {
+        "text": "Adc_lTmadcStateChkWithDelay",
+        "kb_id": "E276A13E-CDBD-435B-BF7D-03E06ADF762A"
+      },
+      {
+        "text": "Adc_lDeInitTimerAtomChannel",
+        "kb_id": "651575F2-8B4F-4E38-87C4-7F660F2EB6E1"
+      },
+      {
+        "text": "Adc_lInitCheckTimerTomChannel",
+        "kb_id": "EE14B2E5-FAE5-43ED-A0BE-2629FEFDAD4F"
+      },
+      {
+        "text": "Adc_lDeInitTimerTomChannel",
+        "kb_id": "C319E295-6EDC-4216-8C0F-61433FA0B828"
+      }
+    ]
+  },
+  {
+    "id": "an34",
+    "question": "How many ADC functions reference MCALUTIL_COUNTLEADINGZEROS?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "has_rationale: Dependency on the AdcChannelLimitCheck parameter | If the AdcGroup has multiple AdcChannels, each AdcChannel may have different boundary conditions which will lead to inco"
+    ],
+    "answer": "Insufficient evidence. The provided knowledge graph only shows a has_rationale entry about AdcChannelLimitCheck and AdcGroup/AdcChannels, and includes no caller: lines listing ADC functions that reference MCALUTIL_COUNTLEADINGZEROS. Without any caller entries, the number of referencing ADC functions cannot be determined from this evidence.\n\nReferenced entities: ADC: Dependency on the AdcChannelLimitCheck parameter; CfgGrpCount; CfgChCount; ADC: Dependency on the AdcRuntimeErrorDetect parameter; ADC: Default value of the AdcRuntimeErrorDetect parameter",
+    "latency_ms": 9005.7,
+    "hit_at_1": false,
+    "expected": [
+      {
+        "text": "Adc_lInitCheckTimerAtomChannel",
+        "kb_id": "6FEF14F4-FDD3-4259-B1DA-F7453B5E1D93"
+      },
+      {
+        "text": "Adc_lInitTimerAtomChannel",
+        "kb_id": "7EE93073-9E44-4A56-B309-96219C6EF3FB"
+      },
+      {
+        "text": "Adc_lResetCdspCores",
+        "kb_id": "CD9BF6E6-B41C-45A0-B06F-2C4781C07F67"
+      },
+      {
+        "text": "Adc_lInitTimerTomChannel",
+        "kb_id": "FE45B471-E311-4E0C-AAAA-49EB284EE865"
+      },
+      {
+        "text": "Adc_lTmadcStateChkWithDelay",
+        "kb_id": "E276A13E-CDBD-435B-BF7D-03E06ADF762A"
+      },
+      {
+        "text": "Adc_lDeInitTimerAtomChannel",
+        "kb_id": "651575F2-8B4F-4E38-87C4-7F660F2EB6E1"
+      },
+      {
+        "text": "Adc_lInitCheckTimerTomChannel",
+        "kb_id": "EE14B2E5-FAE5-43ED-A0BE-2629FEFDAD4F"
+      },
+      {
+        "text": "Adc_lDeInitTimerTomChannel",
+        "kb_id": "C319E295-6EDC-4216-8C0F-61433FA0B828"
+      }
+    ]
+  },
+  {
+    "id": "an36",
+    "question": "How many distinct ADC driver functions call Adc_lGrpStateTransition?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "has_memsec: ADC_@@@@_SEC_CODE_ASIL_D",
+      "has_details: (unnamed)",
+      "references_via_MCALUTIL_SWPMSK: MCALUTIL_SWPMSK | Macro atomically swaps respective bits of the value pointed by DATA32BITPTR and DATA as the bits set in MASK.",
+      "references_via_Dem_SetEventStatus: Dem_SetEventStatus | Queues the reported events from the BSW modules (API is only used by BSW modules). The interface has an asynchronous beh",
+      "references_via_Adc_lGetHwUnitIndex: Adc_lGetHwUnitIndex | The local function extracts AdcHwUnit index from HwUnitIdMap.",
+      "references_via_Adc_lReportError: Adc_lReportError | The local function calls the appropriate error handlers.",
+      "references_via_Adc_lTmadcStateChkWithDelay: Adc_lTmadcStateChkWithDelay | The local function validates the state of all the TMADC kernels, associated to the partition, within specified delay."
+    ],
+    "answer": "Insufficient evidence to determine the count. The provided knowledge graph has no caller: entries for Adc_lGrpStateTransition. The only relations shown are references_via to MCALUTIL_SWPMSK, Dem_SetEventStatus, Adc_lGetHwUnitIndex, Adc_lReportError, and Adc_lTmadcStateChkWithDelay, plus has_memsec: ADC_@@@@_SEC_CODE_ASIL_D. None of these indicate which ADC driver functions call Adc_lGrpStateTransition. Please provide caller: evidence for Adc_lGrpStateTransition to enable an exact count.\n\nReferenced entities: Adc_lInit; Multiplicity 0 of the AdcEcucPartitionRef parameter; Adc_lDeInit; Multiplicity 0 of AdcHwUnitEcucPartitionRef; Adc_lGrpStateTransition",
+    "latency_ms": 6220.4,
+    "hit_at_1": false,
+    "expected": [
+      {
+        "text": "6",
+        "entity_id": ""
+      }
+    ]
+  },
+  {
+    "id": "an38",
+    "question": "How many distinct ADC driver functions call Adc_lGetTimerModuleId?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "caller: Adc_lDeInitTimerAtomChannel",
+      "caller: Adc_lDeInitTimerTomChannel",
+      "caller: Adc_lInitCheckTimerAtomChannel",
+      "caller: Adc_lInitCheckTimerTomChannel",
+      "caller: Adc_lInitTimerAtomChannel",
+      "caller: Adc_lInitTimerTomChannel"
+    ],
+    "answer": "6. The caller relations show six distinct ADC driver functions invoke Adc_lGetTimerModuleId: Adc_lDeInitTimerAtomChannel, Adc_lDeInitTimerTomChannel, Adc_lInitCheckTimerAtomChannel, Adc_lInitCheckTimerTomChannel, Adc_lInitTimerAtomChannel, and Adc_lInitTimerTomChannel.\n\nReferenced entities: Adc_lGetTimerModuleId; Adc_lDeInit; Adc_lInit; Adc_lGetTimerHwType; Adc_lGetTimerModuleType",
+    "latency_ms": 4971.5,
+    "hit_at_1": true,
+    "expected": [
+      {
+        "text": "6",
+        "entity_id": ""
+      }
+    ]
+  },
+  {
+    "id": "an39",
+    "question": "Which ADC driver functions call Adc_lGetTimerModuleType?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "caller: Adc_lDeInitTimerAtomChannel",
+      "caller: Adc_lDeInitTimerTomChannel",
+      "caller: Adc_lInitCheckTimerAtomChannel",
+      "caller: Adc_lInitCheckTimerTomChannel",
+      "caller: Adc_lInitTimerAtomChannel",
+      "caller: Adc_lInitTimerTomChannel",
+      "caller: Adc_lStartTimerAtomCh",
+      "caller: Adc_lStartTimerTomCh",
+      "caller: Adc_lDeInitTimerChannel",
+      "caller: Adc_lInitTimerChannel"
+    ],
+    "answer": "The following ADC driver functions are callers of Adc_lGetTimerModuleType (relation type: caller):\n- Adc_lDeInitTimerAtomChannel\n- Adc_lDeInitTimerTomChannel\n- Adc_lInitCheckTimerAtomChannel\n- Adc_lInitCheckTimerTomChannel\n- Adc_lInitTimerAtomChannel\n- Adc_lInitTimerTomChannel\n- Adc_lStartTimerAtomCh\n- Adc_lStartTimerTomCh\n- Adc_lDeInitTimerChannel\n- Adc_lInitTimerChannel\n- Adc_lStartHwTrigger\n\nThese entries are taken directly from the knowledge graph evidence; no ASIL level information is provided.\n\nReferenced entities: Adc_lGetTimerHwType; Adc_lGetTimerModuleType; ADC: Adc_BwdCurrentSourceType datatype; Adc_lInit; Adc_lDeInit",
+    "latency_ms": 11727.6,
+    "hit_at_1": true,
+    "expected": [
+      {
+        "text": "Adc_lInitTimerChannel",
+        "entity_id": ""
+      },
+      {
+        "text": "Adc_lDeInitTimerChannel",
+        "entity_id": ""
+      },
+      {
+        "text": "Adc_lStartTimerAtomCh",
+        "entity_id": ""
+      },
+      {
+        "text": "Adc_lStartTimerTomCh",
+        "entity_id": ""
+      },
+      {
+        "text": "Adc_lStartHwTrigger",
+        "entity_id": ""
+      }
+    ]
+  },
+  {
+    "id": "an35",
+    "question": "Which AUTOSAR MCAL ADC driver functions call or otherwise make use of Adc_lResetRegularGrp?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "neighbour: C5EFB687-B395-4A86-BB69-287175BE0028",
+      "neighbour: Adc.arxml",
+      "neighbour: Adc.xdm",
+      "neighbour: plugin.properties",
+      "neighbour: plugin.xml",
+      "neighbour: Adc.m",
+      "neighbour: ant_generator.xml",
+      "neighbour: MANIFEST.MF"
+    ],
+    "answer": "Insufficient evidence. The provided knowledge graph only lists neighboring artifacts (e.g., Adc.arxml, Adc.xdm, plugin.xml) and does not include any “caller:” entries or call-graph relations for Adc_lResetRegularGrp. Therefore, I cannot identify which AUTOSAR MCAL ADC driver functions call or use Adc_lResetRegularGrp based on the given evidence.\n\nReferenced entities: Adc_Bswmd.arxml; AppRma; v2.1; DET; Adc.arxml",
+    "latency_ms": 33838.5,
+    "hit_at_1": false,
+    "expected": [
+      {
+        "text": "Adc_lResetStopRegularGrp",
+        "entity_id": ""
+      },
+      {
+        "text": "Adc_lValidResultEventHandler",
+        "entity_id": ""
+      }
+    ]
+  },
+  {
+    "id": "an40",
+    "question": "How many distinct ADC driver functions call Adc_lReportError?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "caller: Adc_lCdspErrorEventHandler",
+      "caller: Adc_lCdspResultEventHandler",
+      "caller: Adc_lDeInit",
+      "caller: Adc_lGetStreamLastPointer",
+      "caller: Adc_lInit",
+      "caller: Adc_lInitErrCheck",
+      "caller: Adc_lPreparePostProcessedGrp",
+      "caller: Adc_lPrepareRegularGrp",
+      "caller: Adc_lReadGroup",
+      "caller: Adc_lResetCdspCores"
+    ],
+    "answer": "17. The evidence lists 17 distinct ADC driver functions as callers of Adc_lReportError (relation type: caller), including Adc_lCdspErrorEventHandler, Adc_lCdspResultEventHandler, Adc_lDeInit, Adc_lInit, Adc_lReadGroup, and Adc_lValidatePartition.\n\nReferenced entities: Adc_lReportError; Dependency on the AdcSafetyErrorDetect parameter; ADC: Dependency on the AdcSafetyErrorDetect parameter; ADC: Dependency on the AdcRuntimeErrorDetect parameter; Dependency on the AdcRuntimeErrorDetect parameter",
+    "latency_ms": 11334.7,
+    "hit_at_1": true,
+    "expected": [
+      {
+        "text": "17",
+        "entity_id": ""
+      }
+    ]
+  },
+  {
+    "id": "an37",
+    "question": "Which AUTOSAR MCAL ADC driver functions call Adc_lGetTimerHwType?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "neighbour: C5EFB687-B395-4A86-BB69-287175BE0028",
+      "neighbour: Adc.arxml",
+      "neighbour: Adc.xdm",
+      "neighbour: plugin.properties",
+      "neighbour: plugin.xml",
+      "neighbour: Adc.m",
+      "neighbour: ant_generator.xml",
+      "neighbour: MANIFEST.MF"
+    ],
+    "answer": "Insufficient evidence. The provided knowledge graph snippet only lists neighbouring artifacts (e.g., Adc.arxml, Adc.xdm, Adc.m, plugin.xml) and contains no caller: relations for Adc_lGetTimerHwType. Therefore, I cannot identify which AUTOSAR MCAL ADC driver functions call Adc_lGetTimerHwType from this evidence.\n\nReferenced entities: Adc_Bswmd.arxml; AppRma; DET; Adc.arxml; v2.1",
+    "latency_ms": 47309.3,
+    "hit_at_1": false,
+    "expected": [
+      {
+        "text": "Adc_lInitTimerAtomChannel",
+        "entity_id": ""
+      },
+      {
+        "text": "Adc_lInitCheckTimerAtomChannel",
+        "entity_id": ""
+      },
+      {
+        "text": "Adc_lDeInitTimerAtomChannel",
+        "entity_id": ""
+      },
+      {
+        "text": "Adc_lInitTimerTomChannel",
+        "entity_id": ""
+      },
+      {
+        "text": "Adc_lInitCheckTimerTomChannel",
+        "entity_id": ""
+      },
+      {
+        "text": "Adc_lDeInitTimerTomChannel",
+        "entity_id": ""
+      },
+      {
+        "text": "Adc_lStartTimerAtomCh",
+        "entity_id": ""
+      },
+      {
+        "text": "Adc_lStartTimerTomCh",
+        "entity_id": ""
+      }
+    ]
+  }
+]

@@ -1,0 +1,62 @@
+WARNING:torchao:Skipping import of cpp extensions due to incompatible torch version 2.7.1+cu118 for torchao version 0.14.1             Please see https://github.com/pytorch/ao/issues/2919 for more info
+W0419 00:11:57.757000 9060 site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+INFO:sentence_transformers.SentenceTransformer:Use pytorch device_name: cpu
+INFO:sentence_transformers.SentenceTransformer:Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+
+=== V4 LLM-Only Demo ===
+Retrieval: SBERT-ranked Cypher ΓåÆ LLM-generated Cypher ΓåÆ BFS
+Synthesis: LLM for ALL question types (GNN never used)
+
+Loaded 40 questions (category=sh)
+Pre-warming models (SBERT + entity index + relation index)...
+
+Batches:   0%|          | 0/50 [00:00<?, ?it/s]
+Batches:   2%|ΓûÅ         | 1/50 [00:00<00:22,  2.17it/s]
+Batches:   4%|Γûì         | 2/50 [00:00<00:20,  2.29it/s]
+Batches:   6%|Γûî         | 3/50 [00:01<00:21,  2.18it/s]
+Batches:   8%|Γûè         | 4/50 [00:01<00:20,  2.24it/s]
+Batches:  10%|Γûê         | 5/50 [00:02<00:21,  2.08it/s]
+Batches:  12%|ΓûêΓûÅ        | 6/50 [00:02<00:20,  2.14it/s]
+Batches:  14%|ΓûêΓûì        | 7/50 [00:03<00:18,  2.28it/s]
+Batches:  16%|ΓûêΓûî        | 8/50 [00:03<00:18,  2.28it/s]
+Batches:  18%|ΓûêΓûè        | 9/50 [00:03<00:15,  2.66it/s]
+Batches:  20%|ΓûêΓûê        | 10/50 [00:04<00:13,  2.86it/s]
+Batches:  22%|ΓûêΓûêΓûÅ       | 11/50 [00:04<00:13,  2.97it/s]
+Batches:  24%|ΓûêΓûêΓûì       | 12/50 [00:04<00:12,  3.14it/s]
+Batches:  26%|ΓûêΓûêΓûî       | 13/50 [00:04<00:11,  3.29it/s]
+Batches:  28%|ΓûêΓûêΓûè       | 14/50 [00:05<00:10,  3.47it/s]
+Batches:  30%|ΓûêΓûêΓûê       | 15/50 [00:05<00:09,  3.58it/s]
+Batches:  32%|ΓûêΓûêΓûêΓûÅ      | 16/50 [00:05<00:09,  3.71it/s]
+Batches:  34%|ΓûêΓûêΓûêΓûì      | 17/50 [00:06<00:08,  3.73it/s]
+Batches:  36%|ΓûêΓûêΓûêΓûî      | 18/50 [00:06<00:08,  3.97it/s]
+Batches:  38%|ΓûêΓûêΓûêΓûè      | 19/50 [00:06<00:07,  4.22it/s]
+Batches:  40%|ΓûêΓûêΓûêΓûê      | 20/50 [00:06<00:06,  4.64it/s]
+Batches:  42%|ΓûêΓûêΓûêΓûêΓûÅ     | 21/50 [00:06<00:06,  4.83it/s]
+Batches:  44%|ΓûêΓûêΓûêΓûêΓûì     | 22/50 [00:06<00:05,  4.94it/s]
+Batches:  46%|ΓûêΓûêΓûêΓûêΓûî     | 23/50 [00:07<00:04,  5.42it/s]
+Batches:  48%|ΓûêΓûêΓûêΓûêΓûè     | 24/50 [00:07<00:04,  5.55it/s]
+Batches:  50%|ΓûêΓûêΓûêΓûêΓûê     | 25/50 [00:07<00:04,  5.52it/s]
+Batches:  52%|ΓûêΓûêΓûêΓûêΓûêΓûÅ    | 26/50 [00:07<00:04,  5.90it/s]
+Batches:  54%|ΓûêΓûêΓûêΓûêΓûêΓûì    | 27/50 [00:07<00:03,  5.94it/s]
+Batches:  56%|ΓûêΓûêΓûêΓûêΓûêΓûî    | 28/50 [00:07<00:03,  6.11it/s]
+Batches:  58%|ΓûêΓûêΓûêΓûêΓûêΓûè    | 29/50 [00:08<00:03,  6.20it/s]
+Batches:  60%|ΓûêΓûêΓûêΓûêΓûêΓûê    | 30/50 [00:08<00:03,  6.21it/s]
+Batches:  62%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûÅ   | 31/50 [00:08<00:03,  6.21it/s]
+Batches:  64%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûì   | 32/50 [00:08<00:02,  6.60it/s]
+Batches:  66%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûî   | 33/50 [00:08<00:02,  6.92it/s]
+Batches:  68%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûè   | 34/50 [00:08<00:02,  7.27it/s]
+Batches:  70%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûê   | 35/50 [00:08<00:01,  7.55it/s]
+Batches:  72%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûÅ  | 36/50 [00:09<00:01,  7.83it/s]
+Batches:  74%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûì  | 37/50 [00:09<00:01,  8.29it/s]
+Batches:  76%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûî  | 38/50 [00:09<00:01,  8.50it/s]
+Batches:  78%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûè  | 39/50 [00:09<00:01,  8.40it/s]
+Batches:  80%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê  | 40/50 [00:09<00:01,  8.67it/s]
+Batches:  82%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûÅ | 41/50 [00:09<00:01,  8.84it/s]
+Batches:  84%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûì | 42/50 [00:09<00:00,  9.07it/s]
+Batches:  88%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûè | 44/50 [00:09<00:00, 10.00it/s]
+Batches:  92%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûÅ| 46/50 [00:09<00:00, 11.01it/s]
+Batches:  96%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûî| 48/50 [00:10<00:00, 12.48it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 50/50 [00:10<00:00,  4.90it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 19.05it/s]

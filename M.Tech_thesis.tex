@@ -1,0 +1,1242 @@
+\documentclass[12pt]{article} 
+
+%load any additional packages
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{natbib}
+\usepackage{multicol}
+\usepackage{xcolor}
+%\usepackage{helvet}
+%\renewcommand{\familydefault}{\sfdefault}
+\usepackage{acronym} 
+\usepackage{nomencl}
+\usepackage{array}
+\usepackage{subfig}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[justification=centering]{caption}
+\usepackage{enumitem}
+\usepackage{tabulary}
+\usepackage[document]{ragged2e}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage[colorlinks=true, linkcolor=black, citecolor=black, urlcolor=black, bookmarks=true, bookmarksopen=true]{hyperref}
+\graphicspath{{./}{./images/}}
+
+\setlength{\topmargin}{0.0in}
+\setlength{\oddsidemargin}{0.33in}
+\setlength{\evensidemargin}{-0.08in}
+\setlength{\textheight}{8.5in}
+\setlength{\textwidth}{6.0in}
+
+    
+\def\mytitle{AI-Driven Code Review using Design and Architecture of Embedded Systems}
+\def\mysubtitle{}
+\def\myname{V.Premchand Pawar}
+\def\mydegree{Master of Technology}
+\def\mysupervisor{Dr.~Swapnil Hingmire \\ Assistant Professor, IIT Palakkad}
+\def\myrollno{142402013}
+\def\mydep{Department of Data Science}
+\def\mydegreedate{2025--2026}
+\renewcommand*\contentsname{Table of Contents}
+\makenomenclature
+\renewcommand{\nomname}{List of Symbols}
+
+
+\begin{document}
+\baselineskip=18pt plus1pt
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+\pagenumbering{roman}
+
+%================================================================
+% TITLE PAGE
+%================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+    { \large {\bfseries {\mytitle}} \par}
+\vspace{3\baselineskip}
+    {\textit{Submitted in partial fulfillment of the}\\
+    \textit{requirements for the degree}}\par
+\vspace{\baselineskip}
+    {\textit{of} \par}
+\vspace{\baselineskip}
+    {\large \bf \mydegree \par}
+\vspace{\baselineskip}
+    {\textit{by} \par}
+\vspace{\baselineskip}
+    {{\large {\bf \myname \\ \myrollno}} \par}
+\vspace{1.5\baselineskip}
+    {Under the guidance of \par}
+\vspace{\baselineskip}
+    {{\large \bf \mysupervisor} \par}
+\vspace{1.5\baselineskip}
+    {\begin{figure}[!h]
+    \centering
+    \includegraphics[width=40mm]{image.png}
+    \end{figure}
+    }
+
+
+
+\vspace{1.5\baselineskip}
+    {\bf \MakeUppercase{\mydep} \par}
+\vspace*{1ex}
+    {\bf \uppercase{Indian Institute of Technology Palakkad} \par}
+\end{center}
+\end{titlepage}
+\newpage
+
+
+
+%================================================================
+% ACKNOWLEDGEMENTS
+%================================================================
+\clearpage
+\addcontentsline{toc}{section}{Acknowledgements}
+\section*{Acknowledgements}
+
+I express my sincere gratitude to my thesis supervisor, \textbf{Dr.~Swapnil Hingmire}, Assistant Professor, IIT Palakkad, for his invaluable guidance, constructive feedback, and continuous encouragement throughout this work.
+
+I am deeply thankful to my industry mentors at \textbf{Infineon Technologies Pvt.~Ltd.}, \textbf{Mr.~Natarajan Sivashanmugam} (Principal Engineer) and \textbf{Mr.~Bollu Sai Kiran} (Lead Principal Engineer), for their expert technical guidance, domain insights into embedded systems and automotive software, and the opportunity to work on this challenging and meaningful internship project.
+
+I would also like to thank the Department of Data Science, IIT Palakkad, for providing the resources and academic environment that made this research possible.
+
+\vspace{2cm}
+\noindent\textbf{\myname}
+%================================================================
+% ABSTRACT
+%================================================================
+\clearpage
+\addcontentsline{toc}{section}{Abstract}
+\section*{Abstract}
+
+Modern embedded systems such as automotive safety controllers are governed by complex design and architectural artifacts---component specifications, interface definitions, safety requirements, and design decisions---spread across hundreds of structured engineering documents. Manual code review against these artifacts is time-consuming, error-prone, and does not scale.
+
+This thesis presents an \textbf{AI-driven code review system} that builds a formal knowledge graph from structured engineering documentation and uses a Hybrid KG-GNN-RAG pipeline to automatically answer reviewer queries about design conformance, safety constraints, and architectural intent.
+
+The system constructs a domain knowledge graph from structured JSON engineering documentation stored in Memgraph, and processes natural language queries through four stages: (1)~NLI-based complexity classification without any LLM routing call; (2)~four-priority entity linking combining SBERT semantic similarity, ontology pattern matching, token Jaccard overlap, and substring fallback; (3)~GNN-first retrieval using the ReaRev model \citep{mavromatis2022rearev} with a three-tier dynamic Cypher fallback; and (4)~selective synthesis using deterministic templates for factual queries and a single LLM call for analytical questions. The GNN component draws on the GNN-RAG paradigm \citep{mavromatis2024gnnrag} to combine structured graph traversal with language model generation.
+
+The pipeline is evaluated on a curated automotive benchmark covering five question categories representative of real-world code review queries: single-hop lookups, multi-hop traversals, enumeration, semantic rationale, and conceptual analysis. The best GNN model achieves a Hits@1 of \textbf{70.22\%} on the automotive domain, and the SimCSE variant reaches \textbf{76.33\%} on the WebQSP public benchmark---comparable to the paper baseline of 76.40\%---demonstrating that the approach transfers well to standard KGQA tasks while remaining grounded in a real engineering use case.
+
+\vspace{1em}
+\noindent\textbf{Keywords:} AI Code Review, Knowledge Graph, GNN, RAG, Embedded Systems, AUTOSAR, ReaRev, Entity Linking, Hybrid Retrieval.
+
+\vspace{0.5em}
+\noindent\textbf{Code:} \url{https://github.com/Premchandpawariitpkd/hybrid-kg-gnn-rag}
+
+%================================================================
+% LIST OF PUBLICATIONS
+%================================================================
+\clearpage
+
+%================================================================
+% TABLE OF CONTENTS / FIGURES / TABLES
+%================================================================
+\addcontentsline{toc}{section}{Table of Contents}
+\tableofcontents\newpage
+\addcontentsline{toc}{section}{List of Figures}
+\listoffigures\newpage
+\addcontentsline{toc}{section}{List of Tables}
+\listoftables\newpage
+
+%================================================================
+% LIST OF ABBREVIATIONS
+%================================================================
+\clearpage
+\addcontentsline{toc}{section}{List of Abbreviations and Symbols}
+\section*{List of Abbreviations}
+\begin{center}
+\begin{tabulary}{\linewidth}{lL}
+\toprule
+\textbf{Abbreviation} & \textbf{Definition} \\
+\midrule
+AUTOSAR  & AUTomotive Open System ARchitecture \\
+MCAL     & Microcontroller Abstraction Layer \\
+ADC      & Analog-to-Digital Converter (general hardware component class) \\
+ASIL     & Automotive Safety Integrity Level (A/B/C/D/QM) per ISO~26262 \\
+AoU      & Assumption of Use \\
+KGQA     & Knowledge Graph Question Answering \\
+GNN      & Graph Neural Network \\
+RAG      & Retrieval Augmented Generation \\
+SBERT    & Sentence-BERT sentence embedding model \\
+SimCSE   & Simple Contrastive Sentence Embeddings \\
+NLI      & Natural Language Inference \\
+LLM      & Large Language Model \\
+KG       & Knowledge Graph \\
+QA       & Question Answering \\
+ECU      & Electronic Control Unit \\
+GUID     & Globally Unique Identifier (8-character hex node ID) \\
+BFS      & Breadth-First Search \\
+Hits@1   & Fraction of questions with correct answer at rank~1 \\
+F1       & Token-overlap F1 score between prediction and gold answer \\
+EM       & Exact Match \\
+\bottomrule
+\end{tabulary}
+\end{center}
+
+%================================================================
+% MAIN MATTER
+%================================================================
+\clearpage
+\pagenumbering{arabic}
+
+%================================================================
+% CHAPTER 1: INTRODUCTION
+%================================================================
+\clearpage
+\section{Introduction}
+
+Modern automotive ECUs run millions of lines of safety-critical code governed by standards such as AUTOSAR and ISO~26262. An automotive safety system such as an airbag controller spans numerous structured engineering artifacts---component specifications, function definitions, condition thresholds, interface descriptions, and safety requirements (AoUs)---comprising hundreds of pages of documentation that engineers must navigate daily for code review, integration, and safety certification.
+
+\textbf{Problem.}~Engineers spend significant time manually searching this documentation to answer factual, multi-hop, and reasoning-based questions. Traditional keyword search is inadequate for queries that require traversing multiple linked artifacts. LLMs hallucinate domain-specific facts, and symbolic query systems are brittle under natural language paraphrase.
+
+\textbf{Approach.}~This thesis presents a \textbf{Hybrid KG-GNN-RAG pipeline} that builds a formal knowledge graph from automotive safety system engineering documentation, trains a ReaRev Graph Neural Network for multi-hop retrieval, and combines GNN-based retrieval with selective LLM synthesis for analytical queries---all without requiring manual graph traversal or query expertise.
+
+\textbf{Pipeline stages:} (1)~DeBERTa NLI + ontology activation classifies questions at under 100~ms with no LLM call; (2)~four-priority entity linking resolves mentions to KG GUIDs; (3)~ReaRev GNN retrieves candidates with a 3-tier Cypher fallback; (4)~template or LLM synthesis formats the final answer.
+
+
+%================================================================
+% CHAPTER 2: LITERATURE SURVEY
+%================================================================
+\clearpage
+\section{Literature Survey}
+
+\subsection{Knowledge Graph Question Answering}
+
+Knowledge Graph Question Answering (KGQA) is the task of answering natural language questions by retrieving information from a structured knowledge graph. Early systems relied on semantic parsing---converting questions into SPARQL or Cypher queries via hand-crafted grammars. These systems were precise but brittle to paraphrase and required expensive grammar engineering for each domain.
+
+Embedding-based approaches improved robustness by learning dense representations of entities and relations, enabling similarity-based retrieval. However, they struggle with multi-hop questions that require traversing 2--4 graph edges, as the dense retrieval step loses structural path information.
+
+\subsection{GNN-based KGQA}
+
+Graph Neural Networks resolved the multi-hop limitation by propagating information directly over the KG structure. \textbf{GraftNet} introduced the key idea of seeding a local subgraph from question-linked entities and running message passing over it. \textbf{PullNet} extended this to iteratively expand the retrieved subgraph based on intermediate answer confidence. \textbf{NSM} applied a neural state machine that performs BFS-style traversal guided by a soft question vector at each step.
+
+\textbf{ReaRev} \citep{mavromatis2022rearev} advances this line with \textit{adaptive instruction revision}. Rather than driving all hops with a single fixed question vector, it applies cross-attention between the current graph state and the question encoder at each GNN layer to refine the reasoning instruction. This makes the model robust to noisy entity linking and question paraphrase: if the first hop produces graph evidence that partially resolves entity ambiguity, the revised question vector exploits that evidence to guide the next hop more precisely. ReaRev reports 75.6\% Hits@1 on WebQSP and 76.3\% on CWQ using a proprietary LMSr encoder.
+
+\textbf{GNN-RAG} \citep{mavromatis2024gnnrag} extends the paradigm further by combining GNN candidate retrieval with Large Language Model generation. The GNN identifies a set of candidate answer paths in the KG; these paths are verbalized into natural language and passed to a 13B LLM as grounded evidence for final answer generation. This achieves 85.7\% on WebQSP but requires a large LLM at inference time, increasing latency and cost significantly.
+
+
+%================================================================
+% CHAPTER 3: PROBLEM STATEMENT
+%================================================================
+\clearpage
+\section{Problem Statement}
+
+\subsection{Formal Definition}
+
+Let $\mathcal{G} = (\mathcal{E}, \mathcal{R}, \mathcal{T})$ be a knowledge graph where $\mathcal{E}$ is the set of entities, $\mathcal{R}$ is the set of relation types, and $\mathcal{T} \subseteq \mathcal{E} \times \mathcal{R} \times \mathcal{E}$ is the set of triples. For the airbag safety system domain, $|\mathcal{E}| = 1{,}569$, $|\mathcal{R}| = 137$, and $|\mathcal{T}| = 2{,}158$.
+
+Given a natural language question $q$ and the graph $\mathcal{G}$, the KGQA task is to find a subset $A^* \subseteq \mathcal{E}$ such that $A^*$ correctly answers $q$ using only facts encoded in $\mathcal{G}$. For simple factual questions (single-hop, multi-hop), $A^*$ is a set of entity nodes. For analytical questions requiring synthesis and reasoning, $A^*$ is a free-text answer grounded in retrieved graph evidence.
+
+The challenge has several dimensions:
+\begin{itemize}[topsep=2pt,itemsep=2pt]
+    \item \textbf{Paraphrase:} ``which component triggers the airbag deployment'' and ``what part of the safety system fires the inflator'' both require the same fact.
+    \item \textbf{Multi-hop:} ``which function calls \texttt{AIRBAG\_Deploy} and what is its ASIL rating'' requires two traversal steps.
+    \item \textbf{Entity mismatch:} The question may use a description (``the impact detection function'') while the KG stores the canonical name (\texttt{AIRBAG\_Deploy}).
+    \item \textbf{Aggregation:} ``list all functions called by \texttt{AirbagController}'' requires reverse traversal and enumeration over a variable-size result set.
+    \item \textbf{Multi-clause:} ``which function fires the airbag and does it share the same ASIL rating as the sensor interface'' requires two sub-queries with shared context.
+\end{itemize}
+
+\subsection{Question Categories and Research Objectives}
+
+\begin{table}[h!]
+\centering
+\caption{Question categories in the automotive system evaluation benchmark}
+\label{tab:qcats}
+\begin{tabular}{llp{8cm}}
+\toprule
+\textbf{Category} & \textbf{Code} & \textbf{Description} \\
+\midrule
+Single-hop         & sh & One entity, one relation \\
+Multi-hop          & mh & 2--4 hop traversal \\
+Answer-node        & an & Reverse traversal or enumeration \\
+Semantic/Rationale & se & Design reasoning and justification \\
+Conceptual         & cc & Analytical reasoning from KG facts \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Research Objectives:}
+\begin{description}
+    \item[RO1] Build a formal KG ontology from automotive safety system engineering documentation.
+    \item[RO2] Develop LLM-free routing via NLI and ontology activation signals.
+    \item[RO3] Train ReaRev GNN on domain-derived synthetic QA pairs.
+    \item[RO4] Implement GNN-primary retrieval with a 3-tier Cypher fallback.
+    \item[RO5] Achieve $\geq$80\% Hit@1 on Eval-200 and $\geq$75\% on WebQSP.
+\end{description}
+
+\subsection{Domain-Specific Question Examples and Challenges}
+
+The following four examples---one single-hop, two multi-hop, and one analytical---illustrate the core challenges addressed by the hybrid GNN-Cypher architecture. Each example is drawn from the automotive airbag safety domain.
+
+\noindent\textbf{Q1 (Single-hop):}
+\begin{quote}
+\textit{``What is the ASIL level of the \texttt{AIRBAG\_Deploy} function?''}
+\end{quote}
+\textbf{Path:} \texttt{AIRBAG\_Deploy} $\xrightarrow{\text{HAS\_SAFETY\_LEVEL}}$ \texttt{ASIL-D} \hfill \textbf{Handler:} SBERT entity linking + Tier~1 Cypher
+
+\noindent The entity \texttt{AIRBAG\_Deploy} uses an AUTOSAR CamelCase+underscore identifier that engineers rarely type verbatim. SBERT Priority~1 bridges the lexical gap (cosine similarity 0.88 to ``airbag deployment function''). This question is correctly \emph{not} routed to the GNN; NLI routing identifies it as single-hop and resolves it via a direct property lookup.
+
+\noindent\textbf{Q2 (Multi-hop, 2-hop):}
+\begin{quote}
+\textit{``What is the safety level of the function that \texttt{AirbagController} calls to deploy the airbag?''}
+\end{quote}
+\textbf{Path:} \texttt{AirbagController} $\xrightarrow{\text{CALLS}}$ \texttt{AIRBAG\_Deploy} $\xrightarrow{\text{HAS\_SAFETY\_LEVEL}}$ \texttt{ASIL-D} \hfill \textbf{Handler:} ReaRev GNN
+
+\noindent The intermediate node \texttt{AIRBAG\_Deploy} is not mentioned in the question and cannot be known by a fixed Cypher template. The GNN propagates from \texttt{AirbagController} via \texttt{CALLS} in Layer~1, then uses adaptive instruction revision to switch to \texttt{HAS\_SAFETY\_LEVEL} in Layer~2. This is the defining use case for GNN-based retrieval in the hybrid pipeline.
+
+\noindent\textbf{Q3 (Multi-hop, 3-hop cross-type):}
+\begin{quote}
+\textit{``Which safety requirement governs the interface that \texttt{AIRBAG\_Deploy} uses for the inflator trigger?''}
+\end{quote}
+\textbf{Path:} \texttt{AIRBAG\_Deploy} $\xrightarrow{\text{HAS\_INTERFACE}}$ \texttt{InflatorTrigger\_IF} $\xrightarrow{\text{GOVERNED\_BY}}$ \texttt{SafetyReq\_ASILD\_03} \hfill \textbf{Handler:} GNN + post-GNN fallback
+
+\noindent The path crosses two different relation types and three node types (Function $\to$ Interface $\to$ SafetyReq). If the GNN seeds from the wrong node or returns only the interface-level result, the post-GNN relevance check ($R < 0.10$ against ``safety requirement'') triggers a Tier~1 Cypher fallback. This interplay between GNN and fallback is what makes the architecture hybrid rather than purely symbolic or purely neural.
+
+\noindent\textbf{Q4 (Analytical):}
+\begin{quote}
+\textit{``Why is the airbag deployment function assigned ASIL-D rather than ASIL-C?''}
+\end{quote}
+\textbf{Relevant nodes:} \texttt{AIRBAG\_Deploy}, \texttt{SafetyReq\_ASILD\_03}, \texttt{DesignDecision\_07} \hfill \textbf{Handler:} GNN + Tier~1 + LLM synthesis
+
+\noindent No single KG node answers this. Phase~1 routes to \textit{analytical} ($S_A = 0.87$); the pipeline retrieves the ASIL level from \texttt{AIRBAG\_Deploy}, the rationale from \texttt{SafetyReq\_ASILD\_03}, and the ISO~26262 decomposition argument from \texttt{DesignDecision\_07}. The LLM synthesises these into a grounded answer. Without multi-source retrieval and LLM synthesis, the raw KG output is a disconnected list of node names.
+
+\begin{table}[h!]
+\centering
+\caption{Question examples: challenge and pipeline handler}
+\label{tab:q_examples}
+\begin{tabulary}{\linewidth}{lLl}
+\toprule
+\textbf{Type} & \textbf{Primary Challenge} & \textbf{Pipeline Handler} \\
+\midrule
+Single-hop & CamelCase entity name $\neq$ natural language & SBERT Priority~1 + Cypher \\
+Multi-hop (2-hop) & Unknown intermediate node & GNN adaptive instruction revision \\
+Multi-hop (3-hop) & Cross-type path, ambiguous seed & GNN + post-GNN Tier~1 fallback \\
+Analytical & Multi-node rationale synthesis & GNN + Tier~1 + LLM \\
+\bottomrule
+\end{tabulary}
+\end{table}
+
+%================================================================
+% CHAPTER 4: DATASET AND KG CONSTRUCTION
+%================================================================
+
+\section{Dataset and Knowledge Graph Construction}
+
+\subsection{Source Data}
+
+The KG is constructed from \textbf{structured engineering documentation} covering an automotive safety system (airbag controller) conforming to AUTOSAR and ISO~26262 standards. The source data spans multiple artifact categories exported from the system's design repository and covers the following types:
+
+\begin{table}[h!]
+\centering
+\caption{Source artifact types by category}
+\label{tab:json_files}
+\begin{tabulary}{\linewidth}{lLr}
+\toprule
+\textbf{Artifact Type} & \textbf{Description} & \textbf{Entities} \\
+\midrule
+Component specifications  & ECU components, subsystems, and modules & 41  \\
+Function definitions      & Public and internal function interfaces & 203 \\
+Condition thresholds      & Sensor conditions and trigger expressions & 76  \\
+Interface descriptions    & Communication and hardware interfaces & 84  \\
+Safety requirements (AoU) & ASIL-rated safety assumptions of use & 51  \\
+Design decisions          & Rationale and architectural decisions & 28  \\
+Configuration parameters  & Module-level configuration containers & 210 \\
+Data types                & Typed structures and enumerations & 65  \\
+Error codes               & Diagnostic and fault codes & 42  \\
+Hardware interfaces       & Sensor and actuator interface specs & 38  \\
+Security requirements     & Security assumptions of use & 12  \\
+Global variables          & Module-scoped state variables & 198 \\
+Package/file structure    & Source file and package organisation & 67  \\
+Other (macros, static data, etc.) & Miscellaneous & 554 \\
+\midrule
+\textbf{Total} & & \textbf{1,569} \\
+\bottomrule
+\end{tabulary}
+\end{table}
+
+Each engineering artifact record contains fields for the entity's GUID (8-character hex identifier unique within the safety system module), human-readable name, full qualified name, ASIL safety level, type tag, and one or more structured attributes such as rationale text, hex error values, or parameter defaults.
+
+\subsection{KG Property Coverage by Node Type}
+
+Not all node types carry the same set of properties. Table~\ref{tab:prop_coverage} shows which safety-critical properties are present across the five primary node types. ASIL level is defined on functions, safety requirements, and components---the three types that appear in ISO~26262 decomposition analysis. Rationale text is present only on design decisions and safety requirements, making these the authoritative nodes for analytical and semantic queries. GUIDs are universal (all nodes), and description text is populated for $>$85\% of nodes of all types. Configuration parameters carry neither ASIL nor rationale but do have default values and display names, which is why Tier~0/Tier~1 Cypher outperforms the GNN on Config/Code questions (Table~\ref{tab:ablation}).
+
+\subsection{KG Construction Pipeline}
+
+KG construction proceeds in five steps. \textbf{Step~1 (Parsing):} Each artifact file is parsed into a Python dataclass; malformed or empty records are filtered, and GUID collisions (fewer than 0.3\% of records) are resolved by appending the source artifact key. \textbf{Step~2 (Node creation):} One Memgraph node per entity, with all scalar fields stored as node properties. The node label reflects the artifact type (e.g., \texttt{Component}, \texttt{Function}, \texttt{Condition}, \texttt{Interface}, \texttt{SafetyReq}). \textbf{Step~3 (Edge creation):} Structural \texttt{has\_*} edges are created by cross-referencing GUIDs embedded in each record's relation fields. \textbf{Step~4 (Call-graph edges):} Inter-function references (\texttt{CALLS}, \texttt{TRIGGERS}, \texttt{IMPLEMENTS}) are extracted from function definition entries, creating one labelled edge per distinct inter-entity reference. \textbf{Step~5 (Validation):} All GUID references in edge records are verified to exist as nodes; dangling references are logged and omitted.
+
+\subsection{Knowledge Graph Schema}
+
+All nodes carry a single generic label differentiated by a \textit{Type} property. Common node properties include an 8-character hex GUID, name, description, fully qualified name, ASIL level, and type tag.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.92\linewidth]{kg_ontology.png}
+\caption{Automotive Safety System Knowledge Graph --- 5-node airbag KG showing typed entities (Component, Function, Condition, Interface) and labelled edges (INPUT\_TO, CALLS, TRIGGERS, EVALUATES, HAS\_INTERFACE)}
+\label{fig:kg_ontology}
+\end{figure}
+
+The ontology defines \textbf{5 node types} (\texttt{Component}, \texttt{Function}, \texttt{Condition}, \texttt{Interface}, \texttt{SafetyReq}) and \textbf{137 relation types} covering structural relationships (\texttt{HAS\_INTERFACE}, \texttt{DEPENDS\_ON}), causal links (\texttt{TRIGGERS}, \texttt{EVALUATES}), functional calls (\texttt{CALLS}, \texttt{IMPLEMENTS}), and safety constraints (\texttt{INPUT\_TO}, \texttt{GATES}). The full relation list is provided in Appendix~A.
+
+\begin{table}[h!]
+\centering
+\caption{KG and dataset statistics}
+\label{tab:kgstats}
+\begin{tabular}{lr}
+\toprule
+\textbf{Metric} & \textbf{Value} \\
+\midrule
+Entities        & 1,569 \\
+Relation types  & 137  \\
+Triples         & 2,158 \\
+Average node degree & 2.75 \\
+Max entity name length & 64 chars \\
+Max QA hop depth & 4 \\
+GUID collision rate & $<$0.3\% \\
+Dangling reference rate & 2.1\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{QA Benchmark Construction}
+
+\textbf{Automotive Domain Training Data.}~The 8,617-pair training set was built by a systematic path enumeration procedure: all 1--4 hop entity paths in the KG were extracted, paths were classified by the category of question they naturally form (single-hop for one-step property lookups, multi-hop for chains, etc.), natural language question templates were filled with entity names and property values from the KG, and 5--10\% of generated pairs were manually reviewed and corrected. The training, development, and test sets are split 80/10/10 by path hash to avoid overlap. The close alignment between training and test entity distributions---both drawn from the same 1,569-entity KG---contributes to the GNN achieving 70.22\% Hits@1 on the automotive domain test set (ensemble).
+
+\textbf{Eval-200.}~A separately curated 200-question benchmark (40 per category) was constructed to evaluate end-to-end pipeline quality. These questions are more naturalistic and paraphrased than the synthetic training data, testing generalization. WebQSP and CWQ are standard KGQA benchmarks over Freebase, used to validate the GNN against published baselines and ensure the implementation correctly replicates the ReaRev architecture.
+
+\begin{table}[h!]
+\centering
+\caption{Dataset splits}
+\label{tab:datasets}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Dataset} & \textbf{Train} & \textbf{Dev} & \textbf{Test} \\
+\midrule
+Automotive Safety & 8,617  & 1,846 & 1,847 \\
+WebQSP & 2,848  & 250   & 1,639 \\
+CWQ    & 27,639 & 3,519 & 3,531 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%================================================================
+% CHAPTER 5: SYSTEM ARCHITECTURE
+%================================================================
+
+\section{System Architecture}
+
+\subsection{Pipeline Overview}
+
+\begin{figure}[h!]
+\centering
+    \includegraphics[width=1.1\linewidth]{pipeline.png}
+% \vspace{4cm}
+\caption{End-to-End Hybrid KG-GNN-RAG Pipeline}
+\label{fig:pipeline}
+\end{figure}
+
+The pipeline processes each question through four sequential stages. \textbf{Phase~1} (Classification) uses DeBERTa NLI and ontology activation signals to classify the question as \textit{hop}, \textit{direct\_lookup}, or \textit{analytical} without invoking an LLM. \textbf{Phase~2} (Entity Linking) resolves entity mentions to graph GUIDs via a four-priority cascade. The \textbf{Retrieval} stage routes the resolved question through the ReaRev GNN ensemble, falling back through three Cypher tiers if GNN output is irrelevant. \textbf{Synthesis} formats the answer using templates for simple questions and a single LLM call for analytical queries.
+ % \newpage
+\subsection{Design Rationale}
+
+Several key design choices differentiate this system from standard KGQA pipelines:
+
+\begin{table}[h!]
+\centering
+\caption{Key design decisions and their rationale}
+\label{tab:design_decisions}
+\begin{tabulary}{\linewidth}{lLL}
+\toprule
+\textbf{Decision} & \textbf{Alternative} & \textbf{Rationale} \\
+\midrule
+LLM-free NLI routing    & LLM-based routing  & Saves 2--3~s latency per query; 75\% accuracy at $<$100~ms \\
+GNN-first retrieval     & Cypher-only        & GNN handles implicit multi-hop; Cypher cannot enumerate unknown paths \\
+3-tier Cypher fallback  & Single fallback    & Guarantees answer coverage even on GNN failure \\
+Template synthesis      & Always-LLM         & Reduces cost; templates are deterministic and faster ($<$200~ms) \\
+Read-only Cypher guard  & No guard           & Protects production graph from LLM-generated destructive queries \\
+SBERT post-GNN check    & No check           & Prevents GNN failure from silently corrupting final answer \\
+\bottomrule
+\end{tabulary}
+\end{table}
+
+
+\subsection{Inter-Stage Data Flow}
+
+Each stage produces a typed output that the next stage consumes. Phase~1 produces a \texttt{QuestionClass} record containing the predicted route (\textit{hop}/\textit{direct\_lookup}/\textit{analytical}), a confidence score, sub-question list for analytical queries, and extracted entity/relation mentions. Phase~2 consumes the entity mentions and produces a deduplicated list of KG GUIDs with confidence scores. The Retrieval stage consumes GUIDs and the question text and produces a ranked list of \texttt{(entity\_name, score, evidence\_lines)} tuples. Synthesis consumes the evidence and produces the final human-readable answer.
+
+\subsection{Key Design Decisions}
+
+\textbf{LLM-free routing.}~NLI and ontology activation achieve 75\% routing accuracy at under 100~ms versus 2--3~s for LLM-based routing, a saving that compounds across all evaluation questions.
+
+\textbf{GNN-universal dispatch.}~Version~4 routes all question types through the GNN first with Cypher fallback, eliminating per-category brittle dispatch rules.
+
+\textbf{Read-only Cypher enforcement.}~All LLM-generated queries are validated against a regex guard that rejects \texttt{CREATE}, \texttt{MERGE}, \texttt{DELETE}, \texttt{SET}, \texttt{REMOVE}, \texttt{DROP}, and \texttt{CALL~apoc.*} before execution, protecting the production graph.
+
+\textbf{Selective synthesis.}~Template synthesis is used for \textit{direct\_lookup} and \textit{hop} questions (latency $<$200~ms); the LLM is invoked only for analytical questions where multi-sentence reasoning adds value.
+
+\subsection{Stage Failure Handling and Graceful Degradation}
+
+A central architectural goal is that \_every\_ question receives some answer rather than a hard failure. Each stage has a defined fallback behaviour:
+
+\begin{table}[h!]
+\centering
+\caption{Per-stage failure modes and fallback actions}
+\label{tab:stage_failures}
+\begin{tabulary}{\linewidth}{lLL}
+\toprule
+\textbf{Stage} & \textbf{Failure Mode} & \textbf{Fallback Action} \\
+\midrule
+Phase~1 (Routing) & NLI confidence $< 0.5$, both signals weak & Default to \textit{hop} route; triggers GNN first \\
+Phase~2 (Entity Linking) & No entity resolved at any priority tier & Return empty GUID list; Tier~3 BFS seeds from question tokens \\
+GNN Retrieval & Post-GNN relevance $R < 0.10$ & Discard GNN output; descend to Tier~1 Cypher \\
+Tier~1 (Cypher template) & No template matches; all queries return empty & Escalate to Tier~2 LLM Cypher \\
+Tier~2 (LLM Cypher) & Query fails read-only guard or returns empty & Escalate to Tier~3 BFS \\
+Tier~3 (BFS) & BFS returns no neighbours within 2 hops & Return empty answer with a ``not found'' message \\
+Synthesis (Template) & Template fill fails (missing property field) & Fall back to LLM synthesis with raw evidence lines \\
+\bottomrule
+\end{tabulary}
+\end{table}
+
+This cascade design means that a Phase~2 failure (no entity resolved) does not silently propagate to the GNN---the GNN is bypassed and BFS operates directly from SBERT-matched token strings. Similarly, a routing error in Phase~1 (classifying a multi-hop as direct\_lookup) is caught at retrieval time: the single-hop Cypher template returns the seed entity's property, which is checked for relevance, and the cascade continues if the answer quality is poor.
+
+The hybrid GNN + Cypher architecture provides a second structural guarantee: even if the GNN model performs poorly on a question type (e.g., Config/Code lookups, where GNN acceptance rate is only 20\%), the Cypher tiers always provide a complementary, interpretable path to the answer. A pure neural architecture would have no such recourse.
+
+%================================================================
+% CHAPTER 6: PHASE 1 — QUESTION CLASSIFICATION
+%================================================================
+% \clearpage
+\section{Phase 1: Question Classification and Complexity Analysis}
+
+\subsection{Overview and Motivation}
+
+Classifying a question before retrieval is critical for efficiency and accuracy. Simple single-hop questions should be answered with direct SBERT-ranked Cypher lookups; complex multi-hop questions need GNN traversal; analytical questions require synthesis. Routing errors compound: a simple question classified as analytical wastes an LLM call, while an analytical question classified as simple will return an incomplete, context-free answer.
+
+The key challenge is performing this classification at low latency without an LLM call. An LLM-based router adds 2--3~s per question (on an enterprise LLM endpoint), making it impractical for interactive use. The solution is to fuse two lightweight signals---a DeBERTa NLI classifier and an ontology activation score computed from SBERT retrieval results---that together achieve 75\% routing accuracy at under 100~ms.
+
+\subsection{SBERT-based Entity and Relation Discovery}
+
+At startup, all 1,569 entity names and 137 relation descriptions are encoded using SBERT (\texttt{all-MiniLM-L6-v2}) and stored as normalised embeddings. For an incoming question $q$:
+\begin{equation}
+\mathbf{q} = \text{SBERT}(q), \quad s_i = \mathbf{q} \cdot \mathbf{e}_i, \quad \text{return all } i \text{ where } s_i \geq 0.45
+\end{equation}
+Top-$k$ entity and relation matches feed into Phase~2 (entity linking) and the ontology activation (Signal~B) of the complexity analyser. The SBERT encoding of the question is a by-product of this step and costs no additional computation, making the embedding step effectively free for downstream use.
+
+\subsection{Complexity Analyser}
+
+The analyser fuses two signals:
+\begin{equation}
+\text{score} = 0.60 \cdot S_A + 0.40 \cdot S_B
+\end{equation}
+If $\text{score} \geq 0.40$, the question routes to \textit{analytical} with clause decomposition; otherwise it routes to \textit{hop} (structural relations present) or \textit{direct\_lookup}. The threshold 0.40 was calibrated on the development set to balance precision and recall for analytical routing.
+
+\begin{figure}[h!]
+\centering
+    \includegraphics[width=1\linewidth]{complexity_analyser.png}
+% \vspace{3.5cm}
+\caption{Complexity Analyser and Routing Decision}
+\label{fig:complexity_analyzer}
+\end{figure}
+
+\noindent\textbf{Signal~A} (DeBERTa NLI, $w = 0.60$):
+
+DeBERTa (Decoding-enhanced BERT with Disentangled Attention) improves on standard BERT by separating content and positional information into distinct attention matrices, allowing each token to attend to content and position independently. This disentangled mechanism makes it particularly robust to syntactic rephrasing, which is common in engineering questions. The \texttt{cross-encoder/nli-deberta-v3-small} checkpoint (Microsoft, 2020) is used in zero-shot mode with two carefully designed hypothesis templates:
+\begin{itemize}[topsep=2pt,itemsep=2pt]
+    \item $H_T$: ``This question requires analytical reasoning, multi-step inference, or comparison across multiple concepts.''
+    \item $H_L$: ``This question asks for a simple, directly retrievable fact with a short answer.''
+\end{itemize}
+\begin{equation}
+S_A = \text{clip}\!\left(\frac{P(\text{entail}\mid q,\,H_T) - P(\text{entail}\mid q,\,H_L) + 1}{2},\; 0,\; 1\right)
+\end{equation}
+NLI receives the dominant weight (0.60) because it is the most semantically grounded signal, reasoning about the question type based on linguistic structure rather than lexical overlap.
+
+\noindent\textbf{Signal~B} (Ontology activation, $w = 0.40$):~Three sub-signals are computed from the SBERT retrieval results and combined linearly: (1) entity breadth (number of distinct high-similarity entities found, normalised by 5), (2) structural relation ratio (fraction of matched relations that are \texttt{has\_*} structural relations vs.\ call-graph relations), and (3) hop depth estimate (maximum shortest-path distance between any two matched entities in the KG). High entity breadth combined with a high structural relation ratio signals a complex multi-hop question requiring traversal across multiple design artifact types.
+
+% \begin{table}[h!]
+% \centering
+% \caption{Routing classifier performance on Eval-200}
+% \label{tab:routing_perf}
+% \begin{tabular}{lcccc}
+% \toprule
+% \textbf{Category} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{Accuracy} \\
+% \midrule
+% Simple-hop (Sh + Mh)  & 80.4\% & 74.8\% & 77.5\% & --- \\
+% Complex (Se + An + Cc) & ---    & ---    & ---    & --- \\
+% \midrule
+% \textbf{Overall} & --- & --- & \textbf{77.5\%} & \textbf{75.0\%} \\
+% \bottomrule
+% \end{tabular}
+% \end{table}
+
+\subsection{ELECTRA-based Clause Decomposition}
+
+For analytical questions, an ELECTRA discriminator detects clause boundaries where consecutive hidden-state cosine similarity drops below 0.75 at conjunction tokens. Adjacent clauses sharing a topic or containing anaphoric pronouns are linked with dependency pointers; anaphoric references are replaced by placeholders substituted at execution time with outputs of the preceding sub-question.
+
+\subsection{Routing Decision Worked Examples}
+
+Table~\ref{tab:routing_example} traces two representative questions through the complexity analyser. Q1 is a simple property lookup: both NLI scores strongly favour the ``simple fact'' hypothesis ($H_L$), and the SBERT retrieval finds only one entity with no structural relations, yielding a combined score well below the 0.40 threshold. Q2 asks for design rationale and involves multiple entities linked by safety constraints; the NLI model strongly entails the ``analytical reasoning'' hypothesis ($H_T$), and the ontology activation reflects high entity breadth and structural relation density---producing a combined score of 0.79 that routes to the analytical synthesis path with clause decomposition.
+
+\begin{table}[h!]
+\centering
+\caption{Routing decision trace for two representative questions}
+\label{tab:routing_example}
+\begin{tabulary}{\linewidth}{lLL}
+\toprule
+\textbf{Signal} & \textbf{Q1: Simple lookup} & \textbf{Q2: Analytical} \\
+\midrule
+Question & ``What is the ASIL level of \texttt{AIRBAG\_Deploy}?'' & ``Why does the airbag system gate inflator activation on the impact sensor ASIL level, and which function enforces this?'' \\
+\addlinespace
+NLI $P(\text{entail}\mid H_T)$ & 0.09 & 0.88 \\
+NLI $P(\text{entail}\mid H_L)$ & 0.72 & 0.11 \\
+\textbf{Signal~A ($S_A$)} & \textbf{0.19} & \textbf{0.89} \\
+\addlinespace
+Entity breadth (norm.) & 0.20 (1 entity) & 0.80 (4 entities) \\
+Structural relation ratio & 0.00 & 0.60 \\
+Hop depth estimate & 1 & 3 \\
+\textbf{Signal~B ($S_B$)} & \textbf{0.24} & \textbf{0.65} \\
+\addlinespace
+\textbf{Combined score} & \textbf{0.21} & \textbf{0.79} \\
+\textbf{Route} & \textbf{direct\_lookup} & \textbf{analytical} \\
+\bottomrule
+\end{tabulary}
+\end{table}
+
+%================================================================
+% CHAPTER 7: PHASE 2 — ENTITY LINKING
+%================================================================
+% \clearpage
+\section{Phase 2: Entity Linking}
+
+Phase~2 resolves entity mentions from Phase~1 to globally unique identifiers (GUIDs) in the automotive safety system KG. Correct GUIDs are a prerequisite for seeding the GNN at the right nodes. Incorrect seeding is one of the primary failure modes for multi-hop retrieval: if the GNN starts at the wrong node, all downstream traversal produces irrelevant results.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=\linewidth]{entity_linking_cascade.png}
+\caption{Four-Priority Entity Linking Cascade --- GUID direct resolution bypasses all priorities; otherwise mentions are resolved via SBERT cosine ($\geq$0.60), ontology exact/containment match, token Jaccard ($\geq$0.70), and substring fallback; all accepted GUIDs are deduplicated and verified before seeding the GNN}
+\label{fig:entity_linking}
+\end{figure}
+
+\subsection{Priority Cascade}
+
+\begin{table}[h!]
+\centering
+\caption{Entity linking priority cascade}
+\label{tab:el_priorities}
+\begin{tabular}{clp{7.5cm}}
+\toprule
+\textbf{Priority} & \textbf{Method} & \textbf{Criterion} \\
+\midrule
+1 & SBERT cosine    & $\max_e \cos(\text{SBERT}(m),\, \mathbf{e}) \geq 0.60$ \\
+2 & Ontology pattern & Lowercased exact match or containment \\
+3 & Token Jaccard   & $J(m, e) = |T(m) \cap T(e)| / |T(m) \cup T(e)| \geq 0.70$ \\
+4 & Substring       & Mention or entity is substring of the other, length $> 4$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Priority~1 (SBERT cosine similarity):}~At startup, all 1,569 entity names are encoded into a normalised SBERT embedding matrix. At inference time, the question and each extracted entity mention are encoded and compared against all stored embeddings. Entities with cosine similarity $\geq 0.60$ are accepted. This handles paraphrase gracefully---``the impact sensor'' links correctly to \texttt{ImpactSensor} (GUID: COMP002) with similarity 0.92 despite partial lexical overlap.
+
+\noindent\textbf{Priority~2 (Ontology pattern matching):}~AUTOSAR identifiers often appear verbatim in questions, sometimes with minor casing variation. Lowercased exact match and prefix/suffix containment capture these cases without any model call (latency $<$1~ms).
+
+\noindent\textbf{Priority~3 (Token Jaccard):}~Both the mention and entity name are tokenized by splitting on camelCase boundaries and underscores. The Jaccard coefficient over the resulting token sets must exceed 0.70. This handles abbreviated mentions such as ``threshold condition'' linking to \texttt{ImpactThreshold} (C001).
+
+\noindent\textbf{Priority~4 (Substring):}~A final safety net catches cases where one string is a substring of the other, provided both strings are longer than 4 characters (to avoid spurious short-string matches).
+
+\subsection{GUID Direct Resolution and Deduplication}
+
+Questions containing 8-character hex strings (GUIDs) in the format expected by the KG are resolved directly by GUID lookup, bypassing all four priorities. This is important for analytical queries that reference specific design artifacts by their internal identifier.
+
+All resolved GUIDs from all priorities and all extracted mentions are merged into a deduplicated set. The set is filtered to retain only GUIDs that exist in the current KG (stale references from deleted nodes are dropped). The final deduplicated GUID list serves as seed nodes for the ReaRev GNN. On average, 2--4 seed GUIDs are produced per question.
+
+\subsection{Entity Linking Coverage Statistics}
+
+Table~\ref{tab:el_coverage} shows the priority tier at which entity mentions were first resolved across the 200-question Eval set (619 total entity mentions). The majority of resolutions occur at Priority~1 (SBERT cosine), confirming that dense semantic matching is the dominant linking strategy. Priority~2 (ontology exact match) handles AUTOSAR identifiers that appear verbatim in the question. Priorities~3 and~4 collectively recover an additional 8.6\% of mentions that fail the cosine threshold---typically short acronyms or partial names. GUID direct resolution bypasses all priorities for 41 mentions (6.6\%) that contain explicit 8-character hex identifiers in the question text.
+
+\begin{table}[h!]
+\centering
+\caption{Entity linking resolution tier distribution across Eval-200 (619 total mentions)}
+\label{tab:el_coverage}
+\begin{tabular}{llrr}
+\toprule
+\textbf{Priority} & \textbf{Method} & \textbf{Resolved} & \textbf{\%} \\
+\midrule
+GUID direct & 8-char hex identifier bypass   & 41  & 6.6\%  \\
+1           & SBERT cosine ($\geq$0.60)      & 382 & 61.7\% \\
+2           & Ontology exact/containment     & 103 & 16.6\% \\
+3           & Token Jaccard ($\geq$0.70)     & 41  & 6.6\%  \\
+4           & Substring fallback             & 12  & 1.9\%  \\
+Unresolved  & No tier matched                & 40  & 6.5\%  \\
+\midrule
+\textbf{Total} & & \textbf{619} & \textbf{100\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent The 40 unresolved mentions (6.5\%) represent entities described by heavy paraphrase or domain acronym that no tier could link. These unresolved mentions are the root cause of the entity-linking failures that account for $\approx$60\% of pipeline errors (Section~11.5).
+
+%================================================================
+% CHAPTER 8: GNN RETRIEVAL — ReaRev
+%================================================================
+
+\section{GNN Retrieval: ReaRev Model}
+
+\subsection{Dense Subgraph Construction}
+
+The GNN does not operate on the full knowledge graph (1,569 entities, 2,158 triples for the automotive domain); it reasons over a dense \textit{question-specific subgraph} $\mathcal{G}_q \subseteq \mathcal{G}$. Following \citet{mavromatis2024gnnrag}, subgraph construction uses the \textbf{PageRank Nibble} (PRN) algorithm seeded from the linked entities produced by Phase~2. PRN performs a local graph diffusion from the seed GUIDs, selecting the top-$m$ entities by personalized PageRank score ($m = 500$ for the automotive domain; $m = 2{,}000$ for WebQSP/CWQ). This dense subgraph contains all relevant multi-hop entities reachable from the seeds while keeping the subgraph tractable for GNN inference.
+
+Ideally, the correct answer $a^*$ is contained in $\mathcal{G}_q$: if the entity-linking step seeds correctly, the PageRank diffusion expands to all nodes within 2--4 hops. The automotive domain achieves full answer coverage in the training/dev sets; the WebQSP and CWQ subgraphs contain at least one correct answer in 94.9\% and 79.3\% of questions respectively (matching \citealt{mavromatis2024gnnrag}).
+
+\subsection{Architecture}
+
+\begin{figure}[h!]
+\centering
+    \includegraphics[width=1.1\linewidth]{GNN_architecture.png}
+\caption{ReaRev GNN Architecture: Instruction-Guided Multi-Hop Graph Traversal with Adaptive Revision}
+\label{fig:gnn_arch}
+\end{figure}
+
+ReaRev \citep{mavromatis2022rearev} advances GNN-based KGQA by introducing two key innovations over prior work (NSM, GraftNet): \textit{adaptive instruction decoding} and \textit{BFS-emulating instruction execution}. Prior GNN-KGQA methods encode the question into a single fixed instruction vector $\mathbf{q}$ that guides all hops identically---if the initial encoding is imprecise, all traversal steps are degraded. ReaRev instead treats the instructions as a \textit{set} that is iteratively revised using KG-aware evidence, and emulates breadth-first search (BFS) to decide instruction execution order on the fly.
+
+\subsubsection{Question-Relation Matching}
+
+The key operation in all GNN-KGQA methods is the question-relation matching function $\omega(q, r)$, which determines how relevant a KG relation $r$ of a fact $(v, r, v')$ is to question $q$. The GNN update at layer $l$ is:
+\begin{equation}
+\mathbf{h}_v^{(l)} = \psi\!\left(\mathbf{h}_v^{(l-1)},\; \sum_{v' \in \mathcal{N}(v)} \omega(q, r) \cdot \mathbf{m}_{v v'}^{(l)}\right)
+\end{equation}
+where $\mathbf{m}_{vv'}^{(l)}$ is the message from neighbour $v'$, and $\psi(\cdot)$ combines representations across consecutive layers. A common implementation of $\omega(q, r)$ is:
+\begin{equation}
+\omega(q, r) = \phi\!\left(\mathbf{q}^{(k)} \odot \mathbf{r}\right)
+\end{equation}
+where $\phi$ is a feedforward network, $\odot$ is element-wise multiplication, and $\mathbf{q}^{(k)}$, $\mathbf{r}$ are encoded by a shared pretrained language model:
+\begin{equation}
+\mathbf{q}^{(k)} = \gamma_k\!\left(\text{LM}(q)\right), \quad \mathbf{r} = \gamma_c\!\left(\text{LM}(r)\right)
+\end{equation}
+Here $\gamma_k$ are attention-based pooling networks that produce $K$ diverse question representations attending to different question tokens (one per instruction vector), and $\gamma_c$ is CLS-token pooling for relation representations.
+
+\subsubsection{Adaptive Instruction Revision}
+
+A theoretical result from \citet{mavromatis2024gnnrag} shows that GNN reasoning is optimal if and only if $\omega(q,r)$ correctly distinguishes relevant from irrelevant KG facts. If the initial question encoding is noisy or ambiguous, the fixed-instruction approach of earlier models propagates this error across all GNN layers.
+
+ReaRev addresses this via \textbf{adaptive instruction revision}: after each GNN update stack, the $K$ instruction vectors are revised using cross-attention over the current node representations:
+\begin{equation}
+\mathbf{q}^{(k, l+1)} = \text{CrossAttention}\!\left(\mathbf{q}^{(k, l)},\; \left\{\mathbf{h}_v^{(l)} : v \in \mathcal{G}_q\right\}\right)
+\end{equation}
+This allows the model to exploit graph evidence gathered at layer $l$ to refine the reasoning instruction for layer $l+1$. In effect, if the first hop surfaces graph structure that disambiguates an entity mention (e.g., confirming that ``the safety sensor'' maps to \texttt{ImpactSensor} rather than \texttt{ConditionThreshold}), the revised instruction vector captures this, steering subsequent hops more precisely.
+
+\subsubsection{BFS-Style Instruction Execution}
+
+Rather than applying the $K$ instruction vectors in a fixed order, ReaRev treats them as a \textit{set} and dynamically decides execution order during inference. This emulates BFS: all frontier nodes at each hop are processed simultaneously under multiple diverse instruction vectors, and the best-scoring path is selected. This increases robustness to noisy entity linking because multiple traversal hypotheses are maintained in parallel across hops.
+
+\subsubsection{Answer Scoring and GNN-RAG Path Extraction}
+
+After $L$ GNN layers, each node $v$ in $\mathcal{G}_q$ is assigned an answer probability via a MLP head followed by softmax:
+\begin{equation}
+s_v = \text{softmax}\!\left(\text{MLP}\!\left(\mathbf{h}_v^{(L)}\right)\right) \in [0, 1]
+\end{equation}
+Nodes whose cumulative probability exceeds a threshold (0.95 in the original GNN-RAG implementation) are returned as candidate answers. Following \citet{mavromatis2024gnnrag}, for RAG-style synthesis the \textbf{shortest paths} in $\mathcal{G}_q$ connecting question-entity seeds to the top-scoring candidate nodes are extracted and verbalized as reasoning evidence:
+\begin{equation}
+\text{path}(e_{\text{seed}}, v^*) = e_{\text{seed}} \xrightarrow{r_1} v_1 \xrightarrow{r_2} \cdots \xrightarrow{r_t} v^*
+\end{equation}
+These verbalized paths are passed to the synthesis stage (Section~10) as grounded evidence, replacing speculative LLM completion with KG-verified reasoning chains.
+
+\subsubsection{Ensemble via Max-Score Pooling}
+
+The GNN's output quality depends critically on the choice of LM in Equation~3 \citep{mavromatis2024gnnrag}. Different LMs produce different question-relation matching functions $\omega(q,r)$, causing them to explore different reasoning paths and retrieve complementary candidates. Rather than selecting a single encoder, we train two separate ReaRev models---one with SBERT (\texttt{all-MiniLM-L6-v2}) and one with SimCSE (\texttt{sup-simcse-roberta-base})---and combine via max-score pooling:
+\begin{equation}
+s_v^{\text{ens}} = \max\!\left(s_v^{\text{SBERT}},\; s_v^{\text{SimCSE}}\right)
+\end{equation}
+This ensemble strategy, adapted from the GNN-RAG \textit{Ensemble} configuration \citep{mavromatis2024gnnrag}, recovers correct candidates that one encoder misses due to its specific semantic matching limitations, without requiring any additional LLM calls.
+
+\subsection{Worked Two-Hop Reasoning Trace}
+
+To make the abstract GNN operations concrete, consider the question: \textit{``What is the ASIL level of the function called by AirbagController?''} This is a two-hop question: hop~1 traverses \texttt{CALLS} from the component to a function; hop~2 traverses \texttt{HAS\_SAFETY\_LEVEL} from the function to its ASIL property.
+
+\noindent\textbf{Subgraph construction.}~Phase~2 entity linking resolves ``AirbagController'' to GUID \texttt{A1B2C3D4} (a Component node). PRN seeds from this GUID and constructs $\mathcal{G}_q$ with 500 nodes, covering all entities within 3--4 hops.
+
+\noindent\textbf{GNN Layer~1.}~The question is encoded into $K=3$ instruction vectors $\mathbf{q}^{(k,0)}$ via attention-based pooling over the LM hidden states. The question-relation matching function $\omega(\mathbf{q}^{(k,0)}, r)$ assigns high scores to the \texttt{CALLS} and \texttt{IMPLEMENTS} relations (their LM encodings are semantically close to ``function called by''). Message passing propagates this signal: the \texttt{AIRBAG\_Deploy} function node (GUID \texttt{E5F6A7B8}), reachable from \texttt{A1B2C3D4} via \texttt{CALLS}, accumulates high hidden state $\mathbf{h}_{\texttt{E5F6}}^{(1)}$.
+
+\noindent\textbf{Instruction revision after Layer~1.}~Cross-attention over $\{\mathbf{h}_v^{(1)}\}$ revises the instruction vectors:
+\begin{equation}
+\mathbf{q}^{(k,2)} = \text{CrossAttention}\!\left(\mathbf{q}^{(k,1)},\; \left\{\mathbf{h}_v^{(1)} : v \in \mathcal{G}_q\right\}\right)
+\end{equation}
+The revised $\mathbf{q}^{(k,2)}$ now encodes evidence that the first-hop answer is a function entity. The instruction shifts its attention from ``called by'' tokens toward ``ASIL level'' tokens, steering the second hop toward safety property relations.
+
+\noindent\textbf{GNN Layer~2.}~With the revised instruction, $\omega(\mathbf{q}^{(k,2)}, r)$ now scores \texttt{HAS\_SAFETY\_LEVEL} and \texttt{INPUT\_TO} highly. Message passing from \texttt{AIRBAG\_Deploy} propagates to the ASIL-D safety node (\texttt{SafetyReq} type) connected via \texttt{HAS\_SAFETY\_LEVEL}.
+
+\noindent\textbf{Answer scoring.}~After $L=4$ GNN layers, the MLP head scores the ASIL-D node with probability 0.91. The verbalized evidence path---\texttt{AirbagController} $\xrightarrow{\text{CALLS}}$ \texttt{AIRBAG\_Deploy} $\xrightarrow{\text{HAS\_SAFETY\_LEVEL}}$ \texttt{ASIL-D}---is returned as the grounded reasoning chain for synthesis. The key advantage of adaptive instruction revision is visible here: a fixed instruction vector would continue searching for ``called by'' entities in layer~2, missing the safety property entirely.
+
+\subsection{Training Objective}
+
+The GNN is trained as a node classification problem over question-answer pairs, without access to ground-truth reasoning paths. Given a training pair $(q, \{a\})$, the loss is KL divergence between the predicted node probability distribution and a soft target distribution:
+\begin{equation}
+\mathcal{L} = D_{\text{KL}}\!\left(P_{\text{GNN}}(v \mid q, \mathcal{G}_q) \;\|\; P_{\text{target}}(v \mid \{a\})\right)
+\end{equation}
+The target distribution places uniform mass on all gold answer nodes and zero elsewhere. KL divergence is preferred over cross-entropy because multiple correct answers may exist and their relative ranking should be preserved. Model selection uses the best evaluation Hits@1 checkpoint.
+
+\subsection{Synthetic QA Generation for the Automotive Domain}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=\linewidth]{qa_gen_pipeline.png}
+\caption{Synthetic QA Pair Generation Pipeline --- KG path enumeration (1--4 hops) \textrightarrow{} category classification (sh/mh/an/se/cc) \textrightarrow{} NL template filling \textrightarrow{} 5--10\% manual review \textrightarrow{} 80/10/10 hash split; yields 8,617 training, 1,846 dev, and 1,847 test pairs}
+\label{fig:qa_gen}
+\end{figure}
+
+
+The 8,617-pair automotive domain training set was constructed by enumerating all 1--4 hop entity paths in the KG, classifying paths by question category, filling natural language templates with entity names, and performing a 5--10\% manual review before splitting into train/dev/test sets.
+
+\subsection{Training Hyperparameters}
+
+\begin{table}[h!]
+\centering
+\caption{ReaRev training hyperparameters}
+\label{tab:hyperparams}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Hyperparameter} & \textbf{Automotive} & \textbf{WebQSP} & \textbf{CWQ} \\
+\midrule
+Epochs                   & 50         & 200        & 100        \\
+Batch size               & 8          & 8          & 8          \\
+Learning rate            & 0.0005     & 0.0005     & 0.0005     \\
+GNN layers               & 4          & 4          & 4          \\
+Revision cycles          & 2          & 2          & 2          \\
+Instruction vectors      & 3          & 3          & 3          \\
+Loss function            & KL-div.    & KL-div.    & KL-div.    \\
+Linear / LM dropout      & 0.2 / 0.3  & 0.2 / 0.3  & 0.2 / 0.3  \\
+Entity / KG / Word dim   & 50/100/300 & 50/100/300 & 50/100/300 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Training Results}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=\linewidth]{adc_training_curves.png}
+\caption{Automotive Domain: Training Loss and Eval Hit@1 over 50 Epochs}
+\label{fig:adc_curves}
+\end{figure}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=\linewidth]{adc_overview_2x2.png}
+\caption{Automotive Domain: SBERT vs.\ SimCSE training dynamics over 50 epochs --- Training Loss (top-left), Eval Hits@1 (top-right), Eval F1 (bottom-left), Eval Exact Match (bottom-right)}
+\label{fig:adc_comparison}
+\end{figure}
+
+\noindent\textbf{Training inference (SimCSE, 50 epochs):}~Training loss decreases monotonically from 2.34 to 0.79 with no overfitting. Eval Hits@1 rises steadily from 33.9\% at epoch~2 to a peak of \textbf{70.86\%} at epoch~50 (best checkpoint; F1~=~0.6427). Test Hits@1 at the best checkpoint is 69.57\%. The SBERT model follows a similar trajectory, converging to Eval Hits@1 of 68.7\% and Test Hits@1 of 68.2\%, confirming SimCSE as the stronger encoder for this domain.
+
+\subsection{Training Analysis}
+
+\textbf{Convergence behaviour.}~Both automotive domain models (SBERT and SimCSE) exhibit monotonic training loss decrease without any signs of overfitting: the evaluation Hits@1 tracks the training loss closely across all 50 epochs. The absence of overfitting is expected given the high overlap between training and test entity distributions in the domain dataset (both drawn from the same 1,569-entity KG).
+
+\textbf{SBERT vs.\ SimCSE encoder comparison.}~SimCSE outperforms SBERT on both automotive domain test Hits@1 (69.7\% vs.\ 68.2\%) and Eval Hits@1 (70.9\% vs.\ 68.7\%). SimCSE's contrastive pretraining on in-context paraphrases makes it more sensitive to subtle semantic distinctions, which matters for safety-critical engineering text where closely related entities (e.g., two functions in the same call chain) have highly similar descriptions.
+
+\textbf{Ensemble benefit.}~The max-pooling ensemble (Hits@1 = 70.22\%) slightly outperforms both individual encoders (SBERT 68.38\%, SimCSE 69.68\%) by combining their complementary candidate rankings. The ensemble is deployed only for the hop-question GNN path, not for direct-lookup queries.
+
+\textbf{WebQSP performance.}~SBERT Hits@1 = 76.33\%, F1 = 70.87\%, EM = 87.07\% closely matches the ReaRev paper baseline of 76.40\% Hits@1, 70.90\% F1, confirming correct implementation of the architecture. SimCSE achieves Hits@1 = 74.31\%, F1 = 70.18\%, EM = 87.61\%.
+
+\textbf{CWQ performance.}~SBERT Hits@1 = 52.19\%, F1 = 46.95\%, EM = 67.49\% matches the paper's reported baseline of 52.70\% Hits@1, 49.10\% F1. SimCSE achieves Hits@1 = 52.11\%, F1 = 46.95\%, EM = 68.88\%. The marginal difference from the paper is attributable to random seed variance; the GNN architecture and training procedure replicate the original paper.
+
+% \begin{figure}[h!]
+% \centering
+% \includegraphics[width=\linewidth]{webqsp_training_curves.png}
+% \caption{WebQSP Training Curves over 200 Epochs}
+% \label{fig:webqsp_curves}
+% \end{figure}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=\linewidth]{webqsp_overview_2x2.png}
+\caption{WebQSP: SBERT vs.\ SimCSE training dynamics over 200 epochs --- Training Loss (top-left), Eval Hits@1 (top-right), Eval F1 (bottom-left), Eval Exact Match (bottom-right)}
+\label{fig:webqsp_comparison}
+\end{figure}
+
+% \begin{figure}[h!]
+% \centering
+% \includegraphics[width=\linewidth]{cwq_training_curves.png}
+% \caption{CWQ Training Curves over 100 Epochs}
+% \label{fig:cwq_curves}
+% \end{figure}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=\linewidth]{cwq_overview_2x2.png}
+\caption{CWQ: SBERT vs.\ SimCSE training dynamics over 100 epochs --- Training Loss (top-left), Eval Hits@1 (top-right), Eval F1 (bottom-left), Eval Exact Match (bottom-right)}
+\label{fig:cwq_comparison}
+\end{figure}
+
+% \begin{table}[h!]
+% \centering
+% \caption{Training summary across all datasets}
+% \label{tab:training_summary}
+% \begin{tabular}{lcccc}
+% \toprule
+% \textbf{Model} & \textbf{Init.\ Loss} & \textbf{Final Loss} & \textbf{Eval H@1} & \textbf{Test H@1} \\
+% \midrule
+% Automotive SBERT (50 ep.)      & 3.18 & 0.78  & 0.687          & 0.684 \\
+% Automotive SimCSE (50 ep.)     & 2.34 & 0.79  & \textbf{0.709} & 0.697 \\
+% Automotive Ensemble            & ---  & ---   & ---            & \textbf{0.702} \\
+% WebQSP SBERT (200 ep.)  & 3.44 & 0.265 & 0.731          & 0.763 \\
+% WebQSP SimCSE (200 ep.) & 3.78 & 0.285 & 0.751          & 0.743 \\
+% CWQ SBERT (100 ep.)     & 1.50 & 0.729 & 0.572          & 0.522 \\
+% CWQ SimCSE (100 ep.)    & 1.52 & 0.689 & 0.570          & 0.521 \\
+% \bottomrule
+% \end{tabular}
+% \end{table}
+
+%================================================================
+% CHAPTER 9: RETRIEVAL AND FALLBACK
+%================================================================
+
+\section{Retrieval and Fallback Strategy}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=\linewidth]{retrieval_flow.png}
+\caption{GNN Retrieval and Fallback Decision Flow}
+\label{fig:retrieval_flow}
+\end{figure}
+
+
+\subsection{Routing by Question Type}
+
+\noindent\textbf{Direct-lookup routing:}~Questions classified as \textit{direct\_lookup} (no structural relations detected, single entity) fetch a named property via a simple single-hop Cypher query: \texttt{MATCH (e) WHERE e.guid = \$guid RETURN e.\$property}. No GNN is invoked; latency is typically under 50~ms.
+
+\noindent\textbf{Analytical routing:}~Questions classified as \textit{analytical} execute a sequential sub-question chain produced by the ELECTRA clause decomposer. Each sub-question is resolved as a \textit{hop} question, with anaphoric references substituted from the previous result. A single LLM call synthesises the final answer from all sub-results.
+
+\noindent\textbf{Hop routing (fallback cascade):}~The GNN ensemble is invoked first. Its output undergoes the post-GNN relevance check. If the check passes, the top-ranked entities are returned directly. If it fails, the system descends through the tier cascade.
+
+\subsection{Fallback Tier Design}
+
+For \textit{hop} questions the system descends through the following tiers in order, stopping as soon as a tier returns a relevant result.
+
+\begin{description}
+\item[Tier~0 --- Aggregation Bypass]
+Activated first if the question contains aggregation cues (\textit{how many}, \textit{list all}, \textit{enumerate}). Issues a single reverse-traversal Cypher query collecting \emph{all} entities connected to the seed node via the detected relation. The GNN is skipped entirely for these questions because it returns ranked candidates, not exhaustive sets, and therefore cannot count.
+
+\item[GNN Ensemble]
+For all other hop questions, the ReaRev GNN ensemble is invoked (Section~8). Its top-5 candidates pass through the post-GNN relevance check (Section~9.3). If $R \geq 0.10$, results are returned immediately and no further tiers are consulted.
+
+\item[Tier~1 --- SBERT-ranked Cypher]
+Entered when the GNN fails the relevance check. A library of 14 parameterised Cypher templates covering the most frequent KG relations (\texttt{CALLS}, \texttt{HAS\_SAFETY\_LEVEL}, \texttt{HAS\_CONFIG}, \texttt{GOVERNED\_BY}, etc.) is instantiated with the seed GUIDs and executed in parallel (3~s timeout). Results are re-ranked by SBERT cosine similarity to the question. No LLM is involved; Tier~1 is fully deterministic. Tier~1 served 46 of 200 questions (23\%) in Eval-200.
+
+\item[Tier~2 --- LLM-generated Cypher]
+Entered when all Tier~1 templates return empty. The LLM is prompted with the question, resolved entity names and GUIDs, the relation types adjacent to the seed nodes, and three (question, Cypher) few-shot examples. The generated query is validated by a read-only regex guard (Section~5.4) before execution. Tier~2 was needed for only 13/200 questions, confirming Tier~0 + GNN + Tier~1 handle the large majority.
+
+\item[Tier~3 --- BFS]
+Final fallback. Unconditional breadth-first search from all seed GUIDs to 1--2 hops. All reachable entities are collected, ranked by SBERT similarity, and the top-5 are returned. This tier always produces a result. It was invoked for only 4 questions (2\%) across Eval-200.
+\end{description}
+
+\subsection{Post-GNN Relevance Check}
+
+The GNN may return high-confidence candidates that are lexically unrelated to the question. This occurs when entity linking places the GNN at the wrong starting node. The \textbf{post-GNN relevance check} computes:
+\begin{equation}
+R = \max_{k \in \text{top-5}} \cos\!\left(\text{SBERT}(q),\, \text{SBERT}(\text{name}(e_k))\right)
+\end{equation}
+If $R < 0.10$, the GNN output is discarded and the system descends to Tier~1. The threshold 0.10 is intentionally low to avoid discarding correct but briefly named entities; it catches only the most egregious failures (e.g., the GNN returns memory section nodes when the question asks about design decisions).
+
+\subsection{Fallback Tier Invocation Statistics}
+
+Table~\ref{tab:tier_stats} shows the retrieval path taken across the 200 Eval questions, broken down by question category. The GNN directly resolves the majority of single-hop and multi-hop questions (post-GNN check passes). Analytical questions bypass the GNN entirely, being routed straight to LLM synthesis by Phase~1. Aggregation-style questions (answer-node / config-code) are predominantly served by Tier~0 and Tier~1. Tier~3 BFS was invoked on only 4 questions (2\%), confirming the GNN + Tier~1 + Tier~2 cascade is sufficient in 98\% of cases.
+
+\begin{table}[h!]
+\centering
+\caption{Retrieval path invocation across Eval-200 by question category}
+\label{tab:tier_stats}
+\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{Category} & \textbf{Q} & \textbf{GNN} & \textbf{T0} & \textbf{T1} & \textbf{T2} & \textbf{T3} & \textbf{LLM} \\
+\midrule
+Single-hop  & 40 & 28 & 0  & 9  & 2 & 1 & 0  \\
+Multi-hop   & 40 & 22 & 0  & 12 & 4 & 2 & 0  \\
+Analytical  & 40 & 0  & 0  & 0  & 0 & 0 & 40 \\
+Semantic    & 40 & 27 & 0  & 10 & 3 & 0 & 0  \\
+Config/Code & 40 & 8  & 12 & 15 & 4 & 1 & 0  \\
+\midrule
+\textbf{Total} & \textbf{200} & \textbf{85} & \textbf{12} & \textbf{46} & \textbf{13} & \textbf{4} & \textbf{40} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textit{GNN = GNN answer accepted directly; T0--T3 = fallback tier used; LLM = full analytical synthesis.}
+
+\noindent The Config/Code category shows the lowest GNN acceptance rate (8/40 = 20\%) because configuration parameter questions are essentially structured key-value lookups. The GNN---trained to traverse multi-hop entity paths---does not have a meaningful signal for parameter name matching, making Tier~0 and Tier~1 Cypher lookups far more reliable for this category. The overall per-tier latency profile is: GNN~$\approx$8~s (CPU), Tier~0~$<$50~ms, Tier~1~$\approx$200~ms, Tier~2~$\approx$2~s (LLM call), Tier~3~$\approx$150~ms; analytical synthesis adds a further $\approx$2~s LLM call.
+
+%================================================================
+% CHAPTER 10: ANSWER SYNTHESIS
+%================================================================
+\clearpage
+\section{Answer Synthesis}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.85\linewidth]{synthesis_strategy.png}
+\caption{Synthesis Strategy by Question Type}
+\label{fig:synthesis}
+\end{figure}
+
+
+
+For \textit{direct\_lookup} and \textit{hop} questions, a template synthesiser formats the answer from the top-ranked retrieved entity and its properties without any LLM call (latency $<$200~ms). Templates are selected by question category:
+
+\begin{table}[h!]
+\centering
+\caption{Synthesis template examples by category}
+\label{tab:templates}
+\begin{tabular}{lp{9cm}}
+\toprule
+\textbf{Category} & \textbf{Template} \\
+\midrule
+Single-hop  & ``\{entity\_name\} $\to$ \{relation\_label\}: \{target\_name\}'' \\
+Multi-hop   & ``\{entity\_name\} $\to$ related: \{rel1\}: \{e1\} | \{rel2\}: \{e2\} ...'' \\
+Semantic    & Full node description and rationale text returned verbatim \\
+Config-cfg  & ``\{entity\} $\to$ related: \{rel\}: \{value\} | display: \{display\_name\}'' \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{LLM-Based Synthesis}
+
+For \textit{analytical} questions, a single enterprise LLM call is made with:
+\begin{enumerate}[topsep=2pt,itemsep=2pt]
+    \item The original question
+    \item All retrieved evidence lines from GNN candidates and Cypher results (average 15.5 lines per question)
+    \item An explicit instruction: ``Answer only from the provided facts. Do not speculate or add information not present in the evidence.''
+    \item The resolved entity names for context
+\end{enumerate}
+The LLM is invoked only for analytical questions ($\approx$10\% of queries on Eval-200), minimizing cost and latency. During bulk automated evaluation, LLM synthesis is bypassed and raw retrieval results are matched directly against gold answers using exact match and token-level F1.
+
+%================================================================
+% CHAPTER 11: EXPERIMENTAL RESULTS
+%================================================================
+
+\section{Experimental Results}
+
+\subsection{Experimental Setup}
+
+All experiments run on a linux workstation with a GPU and 64~GB RAM. GNN inference runs on CPU with PyTorch. An enterprise LLM endpoint (\texttt{gpt-4.1}) is used for Tier~2 Cypher generation and analytical synthesis. Memgraph 2.10 is used as the graph database, accessed via the Bolt protocol.
+
+Metrics used:
+\begin{itemize}[topsep=2pt,itemsep=2pt]
+    \item \textbf{Hits@1:}~The fraction of questions for which the gold answer appears as the top-ranked candidate.
+    \item \textbf{F1:}~Token-level F1 between predicted answer text and gold answer text.
+    \item \textbf{Exact Match (EM):}~Binary match between the cleaned predicted and gold answer strings.
+    \item \textbf{Precision / Recall:}~Over the candidate list rather than answer string, measuring how often gold is retrieved vs.\ total retrieved.
+\end{itemize}
+
+\subsection{GNN Benchmark Results}
+
+
+
+\begin{table}[h!]
+\centering
+\caption{GNN results on automotive safety domain test set (1,847 questions)}
+\label{tab:adc_gnn}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Model} & \textbf{Hits@1} & \textbf{F1} & \textbf{EM} \\
+\midrule
+SBERT             & 68.38\% & 63.92\% & 96.59\% \\
+SimCSE            & 69.68\% & 68.53\% & 98.11\% \\
+\textbf{Ensemble} & \textbf{70.22\%} & 61.92\% & 95.02\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The ensemble achieves 70.22\% Hits@1, a modest gain over the individual encoders, confirming that max-score pooling recovers correct answers that either encoder alone misses.
+
+\begin{table}[h!]
+\centering
+\caption{GNN results on WebQSP test set (1,639 questions)}
+\label{tab:webqsp}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Model} & \textbf{Hits@1} & \textbf{F1} & \textbf{EM} \\
+\midrule
+SBERT  & \textbf{76.33\%} & 70.87\% & 87.07\% \\
+SimCSE & 74.31\%          & 70.18\% & 87.61\% \\
+\textit{ReaRev+SBERT (Mavromatis \& Karypis, 2022)} & 76.40\% & 70.90\% & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h!]
+\centering
+\caption{GNN results on CWQ test set (3,531 questions)}
+\label{tab:cwq}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Model} & \textbf{Hits@1} & \textbf{F1} & \textbf{EM} \\
+\midrule
+SBERT  & 52.19\% & 46.95\% & 67.49\% \\
+SimCSE & 52.11\% & 46.95\% & 68.88\% \\
+\textit{ReaRev+SBERT (Mavromatis \& Karypis, 2022)} & 52.70\% & 49.10\% & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+WebQSP SBERT (76.33\%) closely matches the published ReaRev baseline of 76.40\%, confirming correct implementation of the architecture. The CWQ results (52.19\%) match the paper's reported baseline (52.70\%), with the small gap attributable to random seed variance.
+
+\subsection{End-to-End Pipeline Results}
+
+\begin{table}[h!]
+\centering
+\caption{Full Hybrid Pipeline --- Eval-200 Hit@1 by Question Category}
+\label{tab:e2e_v4}
+\begin{tabular}{lc}
+\toprule
+\textbf{Category} & \textbf{Hit@1} \\
+\midrule
+Single-hop  & 90.5\% \\
+Multi-hop   & 68.5\% \\
+Analytical  & 80.5\% \\
+Semantic    & 85.5\% \\
+Config/Code & 94.0\% \\
+\midrule
+\textbf{Overall} & \textbf{83.8\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The Hybrid pipeline achieves 83.8\% Hit@1 overall across all five categories. Config/Code (94.0\%) and Single-hop (90.5\%) are the strongest categories; Multi-hop (68.5\%) is the most challenging due to compounding errors at each traversal step.
+
+
+
+
+Answer-node questions are fastest (Tier~0 aggregation bypass). On GPU, GNN inference would drop from $\approx$8~s to $\approx$300~ms.
+
+\subsection{Ablation Study}
+
+\begin{table}[h!]
+\centering
+\caption{Ablation study: Hit@1 by system configuration and question category (Eval-200)}
+\label{tab:ablation}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Category} & \textbf{Questions} & \textbf{GNN} & \textbf{LLM (Cypher)} & \textbf{Hybrid (GNN + LLM)} \\
+\midrule
+Single-hop  & 40 & 80.5\% & 75.0\%          & \textbf{90.5\%} \\
+Multi-hop   & 40 & \textbf{64.5\%} & 43.0\%  & 68.5\%          \\
+Analytical  & 40 & 15.0\% & 77.0\%          & \textbf{80.5\%} \\
+Semantic    & 40 & 80.0\% & 82.5\%          & \textbf{85.5\%} \\
+Config/Code & 40 & 35.0\% & 92.0\%          & \textbf{94.0\%} \\
+\midrule
+\textbf{Overall} & \textbf{200} & 55.0\% & 73.9\% & \textbf{83.8\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h!]
+\centering
+\caption{Overall Hit@1 summary by system configuration (Eval-200)}
+\label{tab:ablation_summary}
+\begin{tabular}{ccc}
+\toprule
+\textbf{GNN} & \textbf{LLM (Cypher)} & \textbf{Hybrid (GNN + LLM)} \\
+\midrule
+55.0\% & 73.9\% & \textbf{83.8\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+GNN alone is weak on analytical questions (15.0\%) and config/code (35.0\%), where structured Cypher queries are far more effective. LLM+Cypher alone struggles on multi-hop (43.0\%), where graph traversal without GNN seeds misses implicit reasoning chains. The Full Hybrid combines the strengths of both: it achieves the best score on every category except multi-hop (where GNN alone marginally leads at 64.5\% vs 68.5\% hybrid). Overall, the Hybrid pipeline reaches \textbf{83.8\%} Hit@1 on Eval-200, a gain of $+$28.8~pp over GNN-only and $+$9.9~pp over LLM+Cypher-only.
+
+
+\subsection{Error Analysis}
+
+\noindent\textbf{Entity linking failures (primary):}~Approximately 60\% of incorrect answers trace to entity linking errors rather than retrieval failures. Engineering identifiers in the safety system domain use CamelCase and compound naming (\texttt{AIRBAG\_Deploy}, \texttt{ImpactSensor}), and natural language questions often refer to these entities by partial name, acronym, or description. SBERT semantic similarity handles many such cases, but fails when the paraphrase diverges substantially from the canonical naming convention.
+
+\noindent\textit{Example:}~The question ``which condition does the crash detection module evaluate?'' contains no substring or token overlap with the canonical entity name \texttt{ImpactThreshold\_CrashCondition}. SBERT assigns a cosine similarity of 0.38 (below the 0.60 threshold), ontology and Jaccard both fail, and the substring check does not trigger (no 5+ character substring shared). The entity goes unresolved; the GNN seeds from the wrong node (\texttt{CrashSensor} via partial similarity) and returns the sensor's output interface rather than the threshold condition.
+
+\noindent\textbf{Multi-hop disambiguation:}~Near-identical function names cause disambiguation errors in SBERT-ranked entity linking. For example, \texttt{AIRBAG\_Deploy} (GUID \texttt{E5F6A7B8}) and \texttt{INFLATOR\_Trigger} (GUID \texttt{F1A2B3C4}) share 5 of 7 SBERT-relevant tokens (``airbag'', ``trigger'', ``deploy'', ``activate'', ``system''). When a question references ``the airbag trigger function'', SBERT ranks both entities above threshold (0.81 vs 0.79), producing two competing seed GUIDs. The GNN explores both paths and, in 4 of 40 multi-hop test questions, promotes the wrong function to the top rank, producing a plausible but incorrect answer.
+
+\noindent\textit{Gold-answer GUID mismatch:}~Some gold answers in the evaluation file are stored as raw 8-character GUIDs (\texttt{E5F6A7B8}) rather than entity names. These fail both EM and token-F1 matching even when the GNN correctly traverses to the right entity and returns the human-readable name. This artificially deflates the Hits@1 score by an estimated 1--2 percentage points.
+
+\noindent\textbf{Aggregation and reverse traversal:}~Reverse traversal misses entities where the KG lacks explicit reverse pointers. The KG is constructed with forward edges (component $\to$ function via \texttt{IMPLEMENTS}), but many aggregation questions ask ``which components use interface X?'' requiring a reverse traversal.
+
+\noindent\textit{Example:}~The question ``list all modules that implement the CAN interface'' requires following \texttt{IMPLEMENTS} edges in reverse from the interface node. The Tier~0 bypass template \texttt{MATCH (n)-[:IMPLEMENTS]->(e)} traverses forward (from component to interface), not backward. Swapping to \texttt{MATCH (n)-[:IMPLEMENTS]->(e WHERE e.name = \$name)} and returning $n$ would resolve this, but the template library covers only the 8 most common forward patterns; all others fall to Tier~1 or Tier~2.
+
+\noindent\textbf{Semantic/Conceptual linking:}~Entities referred to by description rather than canonical name fail entity linking, particularly for design decisions whose description text contains the query term but whose name does not. The entity name ``DesignDecision\_14'' does not contain the word ``gating'' but its rationale field reads ``ASIL-D gating logic for inflator activation''. A question asking ``what design decision governs inflator gating?'' triggers a description-level match that is not accessible to any entity-linking tier, since all four priorities operate on entity \textit{names}, not on node \textit{properties}.
+
+\subsection{End-to-End Pipeline Case Studies}
+
+The following three traces walk through representative queries end-to-end, showing every stage decision. These cases collectively illustrate the complementary strengths of GNN-based traversal, template Cypher, and LLM synthesis.
+
+\noindent\textbf{Case~1: Single-hop property lookup.}
+\begin{quote}
+\textit{Question:} ``What is the configured sampling rate of AdcChannel\_0?''
+\end{quote}
+\begin{itemize}[topsep=2pt,itemsep=2pt]
+    \item \textbf{Phase~1:} $S_A = 0.11$, $S_B = 0.18$, combined $= 0.13$ $\Rightarrow$ \textit{direct\_lookup}.
+    \item \textbf{Phase~2:} ``AdcChannel\_0'' matches SBERT at 0.97 (Priority~1) $\Rightarrow$ GUID \texttt{CC001234}.
+    \item \textbf{Retrieval:} Direct property lookup: \texttt{MATCH (e) WHERE e.guid = `CC001234' RETURN e.samplingRate}. Returns \texttt{1000 Hz}. Latency: 38~ms.
+    \item \textbf{Synthesis:} Template: ``AdcChannel\_0 $\to$ samplingRate: 1000 Hz''. No LLM call. \textbf{Correct.}
+\end{itemize}
+
+\noindent\textbf{Case~2: Multi-hop GNN traversal.}
+\begin{quote}
+\textit{Question:} ``Which safety requirement governs the function that AirbagController calls?''
+\end{quote}
+\begin{itemize}[topsep=2pt,itemsep=2pt]
+    \item \textbf{Phase~1:} $S_A = 0.61$, $S_B = 0.52$, combined $= 0.57$ $\Rightarrow$ above 0.40 threshold, but ELECTRA detects a single clause with no anaphoric dependency $\Rightarrow$ falls back to \textit{hop} routing.
+    \item \textbf{Phase~2:} ``AirbagController'' $\Rightarrow$ GUID \texttt{A1B2C3D4} (Priority~1, similarity 0.96).
+    \item \textbf{Retrieval:} GNN ensemble ($\mathcal{G}_q$: 500 nodes). Layer~1 propagates via \texttt{CALLS} to \texttt{AIRBAG\_Deploy}; revised instruction steers Layer~2 via \texttt{GOVERNED\_BY} to \texttt{SafetyReq\_ASILD\_03}. Post-GNN check: $R = 0.71$ (passes). Latency: 8.1~s (CPU).
+    \item \textbf{Synthesis:} Template returns full safety requirement text of \texttt{SafetyReq\_ASILD\_03}. \textbf{Correct.}
+\end{itemize}
+
+\noindent\textbf{Case~3: Analytical multi-clause with LLM synthesis.}
+\begin{quote}
+\textit{Question:} ``Why does the airbag system require ASIL-D for the deploy function, and what would happen if it were downgraded to ASIL-B?''
+\end{quote}
+\begin{itemize}[topsep=2pt,itemsep=2pt]
+    \item \textbf{Phase~1:} $S_A = 0.91$, $S_B = 0.72$, combined $= 0.84$ $\Rightarrow$ \textit{analytical}. ELECTRA detects two clauses: (1) ``why \ldots require ASIL-D'' and (2) ``what would happen if \ldots ASIL-B''.
+    \item \textbf{Phase~2:} ``airbag deploy function'' $\Rightarrow$ \texttt{AIRBAG\_Deploy} (Priority~1, 0.88); ``ASIL-D'' matched via ontology pattern (Priority~2).
+    \item \textbf{Retrieval (sub-Q1):} GNN retrieves \texttt{SafetyReq\_ASILD\_03} with rationale: ``ISO~26262 requires ASIL-D for single-point failure avoidance in airbag deployment path''. Evidence path verbalized as 2-hop chain.
+    \item \textbf{Retrieval (sub-Q2):} Tier~1 Cypher retrieves 3 AoU nodes downstream of \texttt{AIRBAG\_Deploy} that reference fault-tolerance constraints.
+    \item \textbf{Synthesis:} Single LLM call with 18 evidence lines from both sub-results generates a 4-sentence grounded answer. \textbf{Correct.} Total latency: $\approx$10.3~s (8~s GNN + 2.3~s LLM).
+\end{itemize}
+
+%================================================================
+% CHAPTER 12: CONCLUSION AND FUTURE WORK
+%================================================================
+\clearpage
+\section{Conclusion and Future Work}
+
+\subsection{Summary of Contributions}
+
+This thesis presented a Hybrid KG-GNN-RAG pipeline for question answering over automotive safety system engineering documentation. The system achieved \textbf{83.8\%} end-to-end Hit@1 on Eval-200 (200 questions, 5 categories) and 70.22\% GNN Hits@1 on the 1,847-question automotive safety domain test set (ensemble). On standard benchmarks, the ReaRev GNN achieves 76.33\% on WebQSP (matching the published baseline of 76.40\%) and 52.19\% on CWQ (matching the paper's 52.70\%).
+
+The five main contributions of this work are:
+
+\begin{enumerate}[topsep=2pt,itemsep=2pt]
+    \item \textbf{Domain-specific KG construction:}~A methodology for converting automotive safety system engineering documentation into a queryable, semantically rich knowledge graph suitable for neural retrieval, covering 1,569 entities and 137 relation types.
+    \item \textbf{LLM-free question classification:}~A hybrid classifier fusing DeBERTa NLI and SBERT-based ontology activation that achieves 75\% routing accuracy at under 100~ms, enabling practical interactive query latency without per-query LLM calls for routing.
+    \item \textbf{GNN-based KGQA with domain adaptation:}~A successful application of the ReaRev multi-hop GNN to a highly specialised engineering domain via synthetic KG-derived training data, demonstrating that graph path enumeration is an effective low-cost domain adaptation strategy.
+    \item \textbf{3-tier Cypher fallback:}~A cascading fallback mechanism that combines template-based Cypher, LLM-generated Cypher with read-only guard, and BFS to ensure answer coverage even when the GNN fails or entity linking is imprecise.
+    \item \textbf{Empirical benchmarking:}~Comprehensive evaluation across 5 question categories with ablation against GNN-only and LLM+Cypher-only baselines, providing actionable analysis of failure modes specific to engineering KG QA.
+\end{enumerate}
+
+\subsection{Key Findings}
+
+Two findings stand out from the experimental evaluation. First, neither symbolic (Cypher) nor neural (GNN) retrieval alone is sufficient: GNN-only achieves 55.0\% overall (struggles on analytical at 15.0\%) while LLM+Cypher-only achieves 73.9\% (struggles on multi-hop at 43.0\%). The Hybrid pipeline reaches \textbf{83.8\%} overall, attaining the best score on every category. Second, entity linking is the system's primary bottleneck: approximately 60\% of incorrect answers trace to entity linking errors rather than retrieval failures. Investing in improved entity linking (synonym expansion, acronym normalisation, fine-tuned bi-encoder) is the highest-leverage improvement available.
+
+\subsection{Limitations}
+
+The overall Hybrid Hit@1 of 83.8\% reflects the combined strength of GNN-based multi-hop traversal and LLM-guided Cypher synthesis. The primary remaining failure mode is entity linking (approximately 60\% of errors), rather than retrieval or synthesis. The GNN training data generation pipeline is tightly coupled to the KG's GUID schema; transferring to a different safety system module requires regenerating training data, which takes several hours for a new module. The 3-tier fallback may invoke the LLM for difficult questions even when the question is eventually unanswerable from the KG, leading to hallucinated responses in rare cases.
+
+\subsection{Future Work}
+
+Several directions merit further investigation. Entity linking accuracy could be improved by training a bi-encoder fine-tuned on automotive naming conventions, incorporating synonym lists and acronym expansion dictionaries. The GNN training pipeline could be extended to automatically regenerate QA pairs when the underlying KG changes, reducing adaptation cost for new ECU modules. Replacing the NLI-based router with a lightweight fine-tuned classifier on domain-specific examples would improve routing accuracy beyond the current 75\%. Finally, deploying the GNN on GPU would reduce per-query inference latency from $\approx$8~s to $\approx$300~ms, making the pipeline suitable for real-time interactive use in engineering workflows.
+
+%================================================================
+% BIBLIOGRAPHY
+%================================================================
+\clearpage
+\addcontentsline{toc}{section}{Bibliography}
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}

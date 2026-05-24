@@ -1,0 +1,712 @@
+WARNING:torchao:Skipping import of cpp extensions due to incompatible torch version 2.7.1+cu118 for torchao version 0.14.1             Please see https://github.com/pytorch/ao/issues/2919 for more info
+W0419 01:06:35.497000 23684 site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+INFO:sentence_transformers.SentenceTransformer:Use pytorch device_name: cpu
+INFO:sentence_transformers.SentenceTransformer:Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+
+=== V4 LLM-Only Demo ===
+Retrieval: SBERT-ranked Cypher ΓåÆ LLM-generated Cypher ΓåÆ BFS
+Synthesis: LLM for ALL question types (GNN never used)
+
+Loaded 40 questions (category=an)
+Pre-warming models (SBERT + entity index + relation index)...
+
+Batches:   0%|          | 0/50 [00:00<?, ?it/s]
+Batches:   2%|ΓûÅ         | 1/50 [00:00<00:23,  2.07it/s]
+Batches:   4%|Γûì         | 2/50 [00:00<00:23,  2.08it/s]
+Batches:   6%|Γûî         | 3/50 [00:01<00:22,  2.12it/s]
+Batches:   8%|Γûè         | 4/50 [00:01<00:19,  2.30it/s]
+Batches:  10%|Γûê         | 5/50 [00:02<00:18,  2.39it/s]
+Batches:  12%|ΓûêΓûÅ        | 6/50 [00:02<00:18,  2.44it/s]
+Batches:  14%|ΓûêΓûì        | 7/50 [00:02<00:16,  2.59it/s]
+Batches:  16%|ΓûêΓûî        | 8/50 [00:03<00:16,  2.58it/s]
+Batches:  18%|ΓûêΓûè        | 9/50 [00:03<00:14,  2.88it/s]
+Batches:  20%|ΓûêΓûê        | 10/50 [00:03<00:13,  3.01it/s]
+Batches:  22%|ΓûêΓûêΓûÅ       | 11/50 [00:04<00:12,  3.21it/s]
+Batches:  24%|ΓûêΓûêΓûì       | 12/50 [00:04<00:11,  3.32it/s]
+Batches:  26%|ΓûêΓûêΓûî       | 13/50 [00:04<00:10,  3.49it/s]
+Batches:  28%|ΓûêΓûêΓûè       | 14/50 [00:04<00:09,  3.63it/s]
+Batches:  30%|ΓûêΓûêΓûê       | 15/50 [00:05<00:09,  3.78it/s]
+Batches:  32%|ΓûêΓûêΓûêΓûÅ      | 16/50 [00:05<00:08,  3.94it/s]
+Batches:  34%|ΓûêΓûêΓûêΓûì      | 17/50 [00:05<00:07,  4.27it/s]
+Batches:  36%|ΓûêΓûêΓûêΓûî      | 18/50 [00:05<00:06,  4.59it/s]
+Batches:  38%|ΓûêΓûêΓûêΓûè      | 19/50 [00:05<00:06,  4.72it/s]
+Batches:  40%|ΓûêΓûêΓûêΓûê      | 20/50 [00:06<00:05,  5.02it/s]
+Batches:  42%|ΓûêΓûêΓûêΓûêΓûÅ     | 21/50 [00:06<00:05,  5.01it/s]
+Batches:  44%|ΓûêΓûêΓûêΓûêΓûì     | 22/50 [00:06<00:05,  5.00it/s]
+Batches:  46%|ΓûêΓûêΓûêΓûêΓûî     | 23/50 [00:06<00:04,  5.41it/s]
+Batches:  48%|ΓûêΓûêΓûêΓûêΓûè     | 24/50 [00:06<00:04,  5.77it/s]
+Batches:  50%|ΓûêΓûêΓûêΓûêΓûê     | 25/50 [00:06<00:04,  5.94it/s]
+Batches:  52%|ΓûêΓûêΓûêΓûêΓûêΓûÅ    | 26/50 [00:07<00:03,  6.39it/s]
+Batches:  54%|ΓûêΓûêΓûêΓûêΓûêΓûì    | 27/50 [00:07<00:03,  6.40it/s]
+Batches:  56%|ΓûêΓûêΓûêΓûêΓûêΓûî    | 28/50 [00:07<00:03,  6.74it/s]
+Batches:  58%|ΓûêΓûêΓûêΓûêΓûêΓûè    | 29/50 [00:07<00:03,  6.93it/s]
+Batches:  60%|ΓûêΓûêΓûêΓûêΓûêΓûê    | 30/50 [00:07<00:02,  6.97it/s]
+Batches:  62%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûÅ   | 31/50 [00:07<00:02,  7.10it/s]
+Batches:  64%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûì   | 32/50 [00:07<00:02,  7.45it/s]
+Batches:  66%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûî   | 33/50 [00:08<00:02,  7.63it/s]
+Batches:  68%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûè   | 34/50 [00:08<00:02,  7.88it/s]
+Batches:  70%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûê   | 35/50 [00:08<00:01,  8.19it/s]
+Batches:  72%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûÅ  | 36/50 [00:08<00:01,  8.31it/s]
+Batches:  74%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûì  | 37/50 [00:08<00:01,  8.72it/s]
+Batches:  76%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûî  | 38/50 [00:08<00:01,  8.87it/s]
+Batches:  78%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûè  | 39/50 [00:08<00:01,  9.10it/s]
+Batches:  80%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê  | 40/50 [00:08<00:01,  9.34it/s]
+Batches:  82%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûÅ | 41/50 [00:08<00:00,  9.51it/s]
+Batches:  84%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûì | 42/50 [00:09<00:00,  9.61it/s]
+Batches:  88%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûè | 44/50 [00:09<00:00, 10.57it/s]
+Batches:  92%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûÅ| 46/50 [00:09<00:00, 11.72it/s]
+Batches:  96%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûî| 48/50 [00:09<00:00, 13.25it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 50/50 [00:09<00:00,  5.27it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 21.20it/s]
+INFO:sentence_transformers.SentenceTransformer:Use pytorch device_name: cpu
+INFO:sentence_transformers.SentenceTransformer:Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 12.80it/s]
+  Models ready.
+
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][A
+
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][A[A
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 16.36it/s]
+
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 15.90it/s]
+
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 13.53it/s]
+INFO:sentence_transformers.SentenceTransformer:Use pytorch device_name: cpu
+INFO:sentence_transformers.SentenceTransformer:Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][A
+
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][A[A
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 67.61it/s]
+
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 53.65it/s]
+
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 47.82it/s]
+Device set to use cpu
+Initializing Infineon LLM client...
+Initializing Infineon LLM client...
+Initializing Infineon LLM client...
+Infineon LLM client initialized successfully.
+Infineon LLM client initialized successfully.
+Infineon LLM client initialized successfully.
+
+[1] an02  [hop]  26216ms  Γ£ô
+  Q: How many functions within the ADC module depend on ADC: Usage of DMA linked-list operation for DMA-based result handling?
+  Evidence (2 lines): dependent: ADC: Array size for monitoring AdcGroups...
+  Answer: 0
+
+The evidence lists no caller: function entries for ΓÇ£ADC: Usage of DMA linked-list operation for DMA-based result handling.ΓÇ¥ Instead, there are two dependent: entries, which are design/feature entities, not functions:
+- dependent: ADC: Array size for monitoring AdcGroups
+- dependent: ADC: Extra se
+  Expected: ['ADC: Array size for monitoring AdcGroups', 'ADC: Extra set of TCSes for monitoring AdcGroups']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 19.69it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 44.79it/s]
+
+[2] an03  [hop]  27258ms  Γ£ô
+  Q: Which ADC driver functions call Adc_lReportError?
+  Evidence (10 lines): caller: Adc_lCdspErrorEventHandler...
+  Answer: The following ADC driver functions are callers of Adc_lReportError (relation type: caller):
+- Adc_lCdspErrorEventHandler
+- Adc_lCdspResultEventHandler
+- Adc_lDeInit
+- Adc_lGetStreamLastPointer
+- Adc_lInit
+- Adc_lInitErrCheck
+- Adc_lPreparePostProcessedGrp
+- Adc_lPrepareRegularGrp
+- Adc_lReadGroup
+- 
+  Expected: ['Adc_lInitErrCheck', 'Adc_lValidatePartition', 'Adc_lValidateGrp']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 13.42it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 18.69it/s]
+
+[3] an01  [hop]  28396ms  Γ£ù
+  Q: Which ADC driver functions utilize ADC: Usage of DMA linked-list operation for DMA-based result handling?
+  Evidence (6 lines): dependent: ADC: Array size for monitoring AdcGroups...
+  Answer: Insufficient evidence. The knowledge graph lists ΓÇ£dependent: ADC: Usage of DMA linked-list operation for DMA-based result handlingΓÇ¥ but provides no caller entries (function names) that utilize it. Without caller lines, the specific ADC driver functions cannot be identified from the provided evidence
+  Expected: ['ADC: Array size for monitoring AdcGroups', 'ADC: Extra set of TCSes for monitoring AdcGroups']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 50.71it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 64.99it/s]
+
+[4] an04  [hop]  13132ms  Γ£ù
+  Q: How many distinct functions in the ADC driver call Adc_lValidateGrpStatus?
+  Evidence (7 lines): caller: Adc_lValidateGrpStatus...
+  Answer: 7. The caller relations show seven distinct ADC driver functions that call or reference Adc_lValidateGrpStatus: Adc_lValidateGrpStatus, Adc_lGetStreamLastPointer, Adc_lPreparePostProcessedGrp, Adc_lPrepareRegularGrp, Adc_lReadGroup, Adc_lResetStopPostProcessedGrp, and Adc_lResetStopRegularGrp. These
+  Expected: ['6']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 13.92it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 35.28it/s]
+
+[5] an06  [hop]  13123ms  Γ£ô
+  Q: How many distinct ADC functions rely on ADC: Configuration at AdcGroup level for their operation?
+  Evidence (3 lines): dependent: ADC: Priority of result handling...
+  Answer: 0. The evidence shows no caller functions; only dependent entities are listed: ΓÇ£ADC: Priority of result handling,ΓÇ¥ ΓÇ£ADC: Sharing of hardware resources across AdcGroups,ΓÇ¥ and ΓÇ£TMADC: primary hardware peripheral,ΓÇ¥ each via the dependent relation to ΓÇ£ADC: Configuration at AdcGroup level.ΓÇ¥ These depende
+  Expected: ['ADC: Priority of result handling', 'TMADC: primary hardware peripheral', 'ADC: Sharing of hardware resources across AdcGroups']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 22.13it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 93.49it/s]
+
+[6] an05  [hop]  17192ms  Γ£ù
+  Q: Which ADC driver functions make use of ADC: Configuration at AdcGroup level?
+  Evidence (5 lines): dependent: ADC: Priority of result handling...
+  Answer: - Adc_lPreparePostProcessedGrpResources (caller; ADC driver function)
+- Adc_lPrepareRegularGrpResources (caller; ADC driver function)
+
+These functions are callers of ΓÇ£ADC: Configuration at AdcGroup level,ΓÇ¥ indicating they directly use that configuration.
+
+Referenced entities: ADC: AdcGroup symbolic 
+  Expected: ['ADC: Priority of result handling', 'TMADC: primary hardware peripheral', 'ADC: Sharing of hardware resources across AdcGroups']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 82.39it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 51.88it/s]
+
+[7] an07  [hop]  8803ms  Γ£ô
+  Q: Which AUTOSAR MCAL ADC driver functions call Adc_lExtractRuntimeInfo?
+  Evidence (2 lines): caller: Adc_lGetStreamLastPointer...
+  Answer: - Adc_lGetStreamLastPointer ΓÇö function; relation: caller of Adc_lExtractRuntimeInfo
+- Adc_lReadGroup ΓÇö function; relation: caller of Adc_lExtractRuntimeInfo
+
+Referenced entities: Adc_lExtractRuntimeInfo; Adc_Bswmd.arxml; AppRma; Adc.arxml; Adc_lExtractInterruptInfo
+  Expected: ['Adc_lReadGroup', 'Adc_lGetStreamLastPointer']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  8.95it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  8.94it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 87.73it/s]
+
+[8] an08  [hop]  6921ms  Γ£ô
+  Q: How many distinct functions in the AUTOSAR MCAL ADC driver call Adc_lGetHwUnitIndex?
+  Evidence (8 lines): caller: Adc_lDeInit...
+  Answer: 8. The following caller functions invoke Adc_lGetHwUnitIndex: Adc_lDeInit, Adc_lExtractInterruptInfo, Adc_lExtractRuntimeInfo, Adc_lGetStartupCalibStatus, Adc_lInit, Adc_lResetData, Adc_lValidateEvent, and Adc_lValidateGrp. This count is based on all ΓÇ£callerΓÇ¥ relations provided in the evidence.
+
+Ref
+  Expected: ['8']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 44.17it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 68.41it/s]
+
+[9] an09  [hop]  4676ms  Γ£ô
+  Q: List all ADC driver functions that utilize Adc_lGetTimerHwType.
+  Evidence (10 lines): caller: Adc_lDeInitTimerAtomChannel...
+  Answer: The following ADC driver functions are callers of Adc_lGetTimerHwType (relation type: caller):
+- Adc_lDeInitTimerAtomChannel
+- Adc_lDeInitTimerTomChannel
+- Adc_lInitCheckTimerAtomChannel
+- Adc_lInitCheckTimerTomChannel
+- Adc_lInitTimerAtomChannel
+- Adc_lInitTimerTomChannel
+- Adc_lStartTimerAtomCh
+- 
+  Expected: ['Adc_lInitCheckTimerAtomChannel', 'Adc_lInitTimerAtomChannel', 'Adc_lStartTimerTomCh']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 11.88it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 88.79it/s]
+
+[10] an10  [hop]  10303ms  Γ£ô
+  Q: What is the total number of ADC functions that rely on Adc_lGetTimerHwType?
+  Evidence (9 lines): caller: Adc_lCdspResultEventHandler...
+  Answer: 9. There are nine caller functions that rely on Adc_lGetTimerHwType: Adc_lCdspResultEventHandler, Adc_lDeInitTimerAtomChannel, Adc_lDeInitTimerTomChannel, Adc_lInitCheckTimerAtomChannel, Adc_lInitCheckTimerTomChannel, Adc_lInitTimerAtomChannel, Adc_lInitTimerTomChannel, Adc_lStartTimerAtomCh, and Ad
+  Expected: ['Adc_lInitCheckTimerAtomChannel', 'Adc_lInitTimerAtomChannel', 'Adc_lStartTimerTomCh']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 23.85it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 81.31it/s]
+
+
+[11] an12  [hop]  11952ms  Γ£ô
+  Q: Can you list all functions in the ADC module that depend on ADC: Hardware feature support?
+  Evidence (4 lines): dependent: ADC: Concurrent access protection for data and registers modified at runtime...
+  Answer: Insufficient evidence: the provided knowledge graph contains no caller entries and lists no function names. The only ΓÇ£dependentΓÇ¥ entities on ΓÇ£ADC: Hardware feature supportΓÇ¥ are non-function features:
+- ADC: Concurrent access protection for data and registers modified at runtime (dependent)
+- ADC: In
+  Expected: ['ADC: Concurrent access protection for data and registers modified at runtime', 'ADC: Unique value of AdcEmuxControlInterfaceId parameter', 'ADC: Integrity of application buffer']
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 24.28it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 82.03it/s]
+
+[12] an11  [hop]  16223ms  Γ£ô
+  Q: Which ADC driver functions rely on ADC: Hardware feature support?
+  Evidence (4 lines): dependent: ADC: Concurrent access protection for data and registers modified at runtime...
+  Answer: Insufficient evidence: no "caller:" entries (function names) are provided for ΓÇ£ADC: Hardware feature support,ΓÇ¥ so the graph does not identify any ADC driver functions that rely on it.
+The only recorded dependents (relation type: dependent) are non-function entities:
+- ADC: Concurrent access protecti
+  Expected: ['ADC: Concurrent access protection for data and registers modified at runtime', 'ADC: Unique value of AdcEmuxControlInterfaceId parameter', 'ADC: Integrity of application buffer']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  9.78it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  9.77it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 98.91it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 76.17it/s]
+
+[13] an14  [hop]  9758ms  Γ£ù
+  Q: Enumerate all ADC driver functions that reference ADC: Configuration of trigger source within the ADC driver.
+  Evidence (4 lines): dependent: ADC: Well-spaced hardware-trigger events...
+  Answer: The following ADC driver functions reference ΓÇ£ADC: Configuration of trigger source within the ADC driverΓÇ¥ (relation type: caller):
+- Adc_lPreparePostProcessedGrpResources
+- Adc_lPrepareRegularGrpResources
+
+Referenced entities: Configuration of trigger source within the ADC driver; ADC: Configuration
+  Expected: ['ADC: Well-spaced hardware-trigger events', 'Default value']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 16.67it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 88.68it/s]
+
+[14] an13  [hop]  13995ms  Γ£ô
+  Q: Which ADC functions invoke ADC: Configuration of trigger source within the ADC driver?
+  Evidence (4 lines): dependent: ADC: Well-spaced hardware-trigger events...
+  Answer: - caller (function): Adc_lPreparePostProcessedGrpResources
+- caller (function): Adc_lPrepareRegularGrpResources
+- dependent (feature/design decision): ADC: Well-spaced hardware-trigger events
+- dependent (configuration): Default value
+
+Referenced entities: ADC: Configuration of trigger source within
+  Expected: ['ADC: Well-spaced hardware-trigger events', 'Default value']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 12.04it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 90.26it/s]
+
+[15] an15  [hop]  9109ms  Γ£ù
+  Q: Enumerate all ADC driver functions that reference ADC: Configurations at AdcChannel-level.
+  Evidence (10 lines): has_memsec: ADC<_feature><_VariantName>_@@@@_SEC_CONFIG_DATA_POSTBUILD_ASIL_D_UNSPECIFIED | The conf...
+  Answer: Insufficient evidence. The provided knowledge graph only lists has_memsec: ADC<_feature><_VariantName>_@@@@_SEC_CONFIG_DATA_POSTBUILD_ASIL_D_UNSPECIFIED (a POSTBUILD ASIL_D configuration structure for common resources) and multiple has_cfgParam entries for common/driver-level parameters (e.g., AdcCo
+  Expected: ['ADC: Unique value of the AdcHwResultRegister parameter', 'TMADC: primary hardware peripheral']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 12.55it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 34.59it/s]
+
+[16] an16  [hop]  9124ms  Γ£ô
+  Q: How many functions in the ADC driver depend on ADC: Configurations at AdcChannel-level?
+  Evidence (2 lines): dependent: ADC: Unique value of the AdcHwResultRegister parameter...
+  Answer: 0. The evidence shows no caller entries (functions) that depend on ΓÇ£ADC: Configurations at AdcChannel-level.ΓÇ¥ Instead, the only dependent relations listed are non-function entities: ΓÇ£ADC: Unique value of the AdcHwResultRegister parameterΓÇ¥ and ΓÇ£TMADC: primary hardware peripheral.ΓÇ¥ No ASIL levels are 
+  Expected: ['ADC: Unique value of the AdcHwResultRegister parameter', 'TMADC: primary hardware peripheral']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 12.12it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 73.93it/s]
+
+[17] an17  [hop]  9233ms  Γ£ô
+  Q: Which ADC driver functions in the AUTOSAR MCAL codebase call Adc_lGetPartitionIndex?
+  Evidence (1 lines): caller: Adc_lValidateGroupNotification...
+  Answer: The knowledge graph shows the following caller relationship for Adc_lGetPartitionIndex. The ADC driver function that calls it is:
+
+- Adc_lValidateGroupNotification (relation type: caller)
+
+No other callers or dependents are provided in the evidence.
+
+Referenced entities: Adc_Bswmd.arxml; AppRma; Adc
+  Expected: ['Adc_lValidateGroupNotification']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 19.01it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 91.74it/s]
+
+[18] an18  [hop]  9898ms  Γ£ô
+  Q: How many distinct ADC driver functions call Adc_lGetConfigPtr?
+  Evidence (3 lines): caller: Adc_lInitErrCheck...
+  Answer: 3. The knowledge graph shows three distinct caller relations to Adc_lGetConfigPtr: Adc_lInitErrCheck, Adc_lValidateGrp, and Adc_lValidatePartition. These are the only caller entries provided, so the count is three based solely on the evidence.
+
+Referenced entities: Adc_lInit; GlobalConfigPtr; Adc_lD
+  Expected: ['3']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  6.52it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  6.52it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 27.12it/s]
+
+[19] an19  [hop]  10005ms  Γ£ô
+  Q: Which ADC driver functions utilize ADC: AdcGroup level configurations for on-chip signal monitoring feature?
+  Evidence (4 lines): dependent: ADC: Array size for monitoring AdcGroups...
+  Answer: Insufficient evidence to name any ADC driver functions. The knowledge graph provides only dependent entities (not function names) that rely on the ADC: AdcGroup-level configurations for on-chip signal monitoring:
+- dependent: ADC: Array size for monitoring AdcGroups
+- dependent: ADC: Dependency on c
+  Expected: ['ADC: Dependency on common partition', 'ADC: Array size for monitoring AdcGroups', 'ADC: Synchronize supervision signal selection and start request for corresponding monitoring AdcGroup']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 14.81it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 66.28it/s]
+
+[20] an20  [hop]  11559ms  Γ£ô
+  Q: How many functions within the ADC module depend on ADC: AdcGroup level configurations for on-chip signal monitoring feature?
+  Evidence (4 lines): dependent: ADC: Array size for monitoring AdcGroups...
+  Answer: 4. The knowledge graph shows four ADC-dependent items related to AdcGroup-level on-chip signal monitoring (relation type: dependent): "ADC: Array size for monitoring AdcGroups," "ADC: Dependency on common partition," "ADC: Extra set of TCSes for monitoring AdcGroups," and "ADC: Synchronize supervisi
+  Expected: ['ADC: Dependency on common partition', 'ADC: Array size for monitoring AdcGroups', 'ADC: Synchronize supervision signal selection and start request for corresponding monitoring AdcGroup']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 26.42it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 89.03it/s]
+
+[21] an21  [hop]  10892ms  Γ£ô
+  Q: Which ADC driver functions call Adc_lValidateGrp?
+  Evidence (8 lines): caller: Adc_lValidateGrpStatus...
+  Answer: The following ADC driver functions are callers of Adc_lValidateGrp (relation type: caller), i.e., they invoke or reference it:
+- Adc_lValidateGrpStatus
+- Adc_lValidateGroupNotification
+- Adc_lGetStreamLastPointer
+- Adc_lPreparePostProcessedGrp
+- Adc_lPrepareRegularGrp
+- Adc_lReadGroup
+- Adc_lResetSt
+  Expected: ['Adc_lValidateGroupNotification']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 11.63it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 98.58it/s]
+
+[22] an22  [hop]  10021ms  Γ£ô
+  Q: How many distinct ADC driver functions call Adc_lValidatePartition?
+  Evidence (1 lines): caller: Adc_lValidateGroupNotification...
+  Answer: 1
+
+Only one distinct ADC driver function is listed as a caller of Adc_lValidatePartition: the function Adc_lValidateGroupNotification (relation type: caller). No additional callers or dependents are provided in the evidence.
+
+Referenced entities: Adc_lValidatePartition; Multiplicity 0 of AdcHwUnitEc
+  Expected: ['1']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+
+[23] an23  [hop]  6750ms  Γ£ô
+  Q: Which functions in the AUTOSAR MCAL ADC driver call MCAL_GETEXECUTIONINDEX?
+  Evidence (2 lines): caller: Adc_lValidateDmaEvent...
+  Answer: The following AUTOSAR MCAL ADC driver functions are callers of MCAL_GETEXECUTIONINDEX (relation type: caller):
+- Adc_lValidateDmaEvent
+- Adc_lValidateGroupNotification
+
+Referenced entities: Adc_Bswmd.arxml; v2.1; Operating system; DET; MCAL_GETEXECUTIONINDEX
+  Expected: ['Adc_lValidateGroupNotification', 'Adc_lValidateDmaEvent']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][A
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 25.71it/s]
+
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 28.87it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][A
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 81.46it/s]
+
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 65.95it/s]
+
+
+[24] an26  [hop]  7598ms  Γ£ù
+  Q: How many distinct functions in the ADC driver call Adc_lGetGrpIndex?
+  Evidence (5 lines): caller: Adc_lExtractInterruptInfo...
+  Answer: 5. There are five distinct caller functions that invoke Adc_lGetGrpIndex: Adc_lExtractInterruptInfo, Adc_lExtractRuntimeInfo, Adc_lValidateGrp, Adc_lPreparePostProcessedGrp, and Adc_lPrepareRegularGrp. These are function-to-function "caller" relationships as shown in the evidence.
+
+Referenced entiti
+  Expected: ['3']
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 17.12it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 22.96it/s]
+
+[25] an24  [hop]  13312ms  Γ£ô
+  Q: How many distinct ADC driver functions call Dem_SetEventStatus?
+  Evidence (8 lines): caller: Adc_lCdspErrorEventHandler...
+  Answer: 8. The evidence shows 8 caller functions invoking Dem_SetEventStatus: Adc_lCdspErrorEventHandler, Adc_lDeInit, Adc_lInit, Adc_lReportError, Adc_lResetCdspCores, Adc_lResetStopPostProcessedGrp, Adc_lStartEruCh, and Dma_lReportError. These are all distinct functions with a caller relation to Dem_SetEv
+  Expected: ['8']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 81.92it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 80.06it/s]
+
+[26] an27  [hop]  7028ms  Γ£ô
+  Q: Which ADC driver functions call Adc_lGetGrpHwUnitId?
+  Evidence (2 lines): caller: Adc_lExtractRuntimeInfo...
+  Answer: The following ADC driver functions call Adc_lGetGrpHwUnitId (relation type: caller):
+- Adc_lExtractRuntimeInfo ΓÇö caller
+- Adc_lValidateGrp ΓÇö caller
+
+Referenced entities: Adc_lDeInit; Adc_lInit; Multiplicity 0 of AdcHwUnitEcucPartitionRef; Sample code for de-initialization of driver; AdcPublishedInfo
+  Expected: ['Adc_lExtractRuntimeInfo', 'Adc_lValidateGrp']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 24.53it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 101.80it/s]
+
+[27] an28  [hop]  7430ms  Γ£ù
+  Q: How many distinct functions in the ADC driver call Adc_lStopRegularGrp?
+  Evidence (5 lines): caller: Adc_lPreparePostProcessedGrp...
+  Answer: 5. The following distinct caller functions invoke Adc_lStopRegularGrp (relation type: caller): Adc_lPreparePostProcessedGrp, Adc_lPrepareRegularGrp, Adc_lResetStopRegularGrp, Adc_lValidResultEventHandler, and Adc_lPrepareGrp.
+
+Referenced entities: Adc_lInit; Adc_lDeInit; Adc_lPrepareRegularGrpResour
+  Expected: ['2']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 30.23it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 88.56it/s]
+
+[28] an25  [hop]  17302ms  Γ£ô
+  Q: Which functions in the AUTOSAR MCAL ADC driver call Mcal_ReportSafetyError?
+  Evidence (3 lines): dependent: ADC: Default value of the AdcSafetyErrorDetect parameter...
+  Answer: The following functions call Mcal_ReportSafetyError (relation type: caller):
+- Adc_lReportError
+- Dma_lReportError
+
+Additionally, the ADC: Default value of the AdcSafetyErrorDetect parameter is listed as a dependent on Mcal_ReportSafetyError.
+
+Referenced entities: Safety error reporting; Mcal_Report
+  Expected: ['Adc_lReportError', 'Dma_lReportError']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 14.94it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 97.42it/s]
+
+[29] an29  [hop]  5586ms  Γ£ô
+  Q: Enumerate all ADC driver functions that use ADC: DMA result handling for single access AdcGroups.
+  Evidence (2 lines): dependent: ADC: Dependency on AdcGroupResultHandlingMode  and AdcGroupAccessMode  parameters...
+  Answer: Insufficient evidence to enumerate any ADC driver functions using ΓÇ£ADC: DMA result handling for single access AdcGroups.ΓÇ¥ The provided entries include only dependent relations: ΓÇ£ADC: Dependency on AdcGroupResultHandlingMode and AdcGroupAccessMode parametersΓÇ¥ and ΓÇ£ADC: State diagrams for AdcGroups,ΓÇ¥ 
+  Expected: ['ADC: State diagrams for AdcGroups', 'ADC: Dependency on AdcGroupResultHandlingMode  and AdcGroupAccessMode  parameters']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 76.66it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 86.82it/s]
+
+[30] an31  [hop]  7126ms  Γ£ô
+  Q: Which ADC driver functions make use of Cdsp_Disable?
+  Evidence (2 lines): caller: Adc_lResetCdspCores...
+  Answer: - Adc_lResetCdspCores (relation: caller of Cdsp_Disable)
+- Adc_lStopPostProcessedGrp (relation: caller of Cdsp_Disable)
+
+Referenced entities: CDSP: dependent hardware peripheral; ADC: Action on CDSP core disable failure; CDSP software; CdspConfigPtr
+  Expected: ['Adc_lResetCdspCores', 'Adc_lStopPostProcessedGrp']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  8.51it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  8.50it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 91.00it/s]
+
+[31] an32  [hop]  7274ms  Γ£ô
+  Q: How many ADC routines reference Cdsp_Disable in their implementation?
+  Evidence (2 lines): caller: Adc_lResetCdspCores...
+  Answer: 2. The knowledge graph lists two callers that reference Cdsp_Disable: Adc_lResetCdspCores and Adc_lStopPostProcessedGrp. Both are relation type "caller." No additional dependents are provided in the evidence.
+
+Referenced entities: ADC: Action on CDSP core disable failure; Dependency on AdcPostProces
+  Expected: ['Adc_lResetCdspCores', 'Adc_lStopPostProcessedGrp']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 56.45it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 80.47it/s]
+
+[32] an30  [hop]  16122ms  Γ£ô
+  Q: How many functions depend on ADC: DMA result handling for single access AdcGroups?
+  Evidence (2 lines): dependent: ADC: Dependency on AdcGroupResultHandlingMode  and AdcGroupAccessMode  parameters...
+  Answer: 0. The evidence lists two dependents for ΓÇ£ADC: DMA result handling for single access AdcGroupsΓÇ¥ ΓÇö dependent: ADC: Dependency on AdcGroupResultHandlingMode and AdcGroupAccessMode parameters and dependent: ADC: State diagrams for AdcGroups ΓÇö but these are not functions. No caller or function-type depe
+  Expected: ['ADC: State diagrams for AdcGroups', 'ADC: Dependency on AdcGroupResultHandlingMode  and AdcGroupAccessMode  parameters']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 21.30it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 80.86it/s]
+
+[33] an34  [hop]  10427ms  Γ£ô
+  Q: How many ADC functions reference MCALUTIL_COUNTLEADINGZEROS?
+  Evidence (8 lines): caller: Adc_lDeInitTimerAtomChannel...
+  Answer: 8. The following caller functions reference MCALUTIL_COUNTLEADINGZEROS: Adc_lDeInitTimerAtomChannel, Adc_lDeInitTimerTomChannel, Adc_lInitCheckTimerAtomChannel, Adc_lInitCheckTimerTomChannel, Adc_lInitTimerAtomChannel, Adc_lInitTimerTomChannel, Adc_lResetCdspCores, and Adc_lTmadcStateChkWithDelay.
+
+
+  Expected: ['Adc_lInitCheckTimerAtomChannel', 'Adc_lInitTimerAtomChannel', 'Adc_lResetCdspCores']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  7.55it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  7.55it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 20.36it/s]
+
+
+[34] an33  [hop]  15085ms  Γ£ô
+  Q: Enumerate all ADC driver functions that use MCALUTIL_COUNTLEADINGZEROS.
+  Evidence (9 lines): dependent: ADC: Default value of the AdcSafetyErrorDetect parameter...
+  Answer: The following ADC driver functions are callers of MCALUTIL_COUNTLEADINGZEROS (relation type: caller):
+- Adc_lDeInitTimerAtomChannel
+- Adc_lDeInitTimerTomChannel
+- Adc_lInitCheckTimerAtomChannel
+- Adc_lInitCheckTimerTomChannel
+- Adc_lInitTimerAtomChannel
+- Adc_lInitTimerTomChannel
+- Adc_lResetCdspCor
+  Expected: ['Adc_lInitCheckTimerAtomChannel', 'Adc_lInitTimerAtomChannel', 'Adc_lResetCdspCores']
+
+[35] an35  [hop]  8082ms  Γ£ô
+  Q: Which AUTOSAR MCAL ADC driver functions call or otherwise make use of Adc_lResetRegularGrp?
+  Evidence (2 lines): caller: Adc_lResetStopRegularGrp...
+  Answer: The following AUTOSAR MCAL ADC driver functions are callers of Adc_lResetRegularGrp (relation type: caller):
+- Adc_lResetStopRegularGrp
+- Adc_lValidResultEventHandler
+
+Referenced entities: Adc_Bswmd.arxml; AppRma; v2.1; DET; Adc.arxml
+  Expected: ['Adc_lResetStopRegularGrp', 'Adc_lValidResultEventHandler']
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][A
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 14.90it/s]
+
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 15.90it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][A
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 60.98it/s]
+
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 77.05it/s]
+
+[36] an36  [hop]  7382ms  Γ£ô
+  Q: How many distinct ADC driver functions call Adc_lGrpStateTransition?
+  Evidence (6 lines): caller: Adc_lGetStreamLastPointer...
+  Answer: 6. The following ADC driver functions call Adc_lGrpStateTransition (relation type: caller): Adc_lGetStreamLastPointer, Adc_lPreparePostProcessedGrp, Adc_lPrepareRegularGrp, Adc_lReadGroup, Adc_lResetStopPostProcessedGrp, and Adc_lResetStopRegularGrp.
+
+Referenced entities: Adc_lInit; Multiplicity 0 o
+  Expected: ['6']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 24.29it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 98.46it/s]
+
+
+[37] an38  [hop]  7338ms  Γ£ù
+  Q: How many distinct ADC driver functions call Adc_lGetTimerModuleId?
+  Evidence (10 lines): caller: Adc_lDeInitTimerAtomChannel...
+  Answer: 11. The following functions are listed as callers (relation type: caller) of Adc_lGetTimerModuleId: Adc_lDeInitTimerAtomChannel, Adc_lDeInitTimerTomChannel, Adc_lInitCheckTimerAtomChannel, Adc_lInitCheckTimerTomChannel, Adc_lInitTimerAtomChannel, Adc_lInitTimerTomChannel, Adc_lStartTimerAtomCh, Adc_
+  Expected: ['6']
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  8.41it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  8.40it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 91.70it/s]
+
+[38] an37  [hop]  7756ms  Γ£ô
+  Q: Which AUTOSAR MCAL ADC driver functions call Adc_lGetTimerHwType?
+  Evidence (8 lines): caller: Adc_lDeInitTimerAtomChannel...
+  Answer: The following AUTOSAR MCAL ADC driver functions are callers of Adc_lGetTimerHwType per the knowledge graph:
+- Adc_lDeInitTimerAtomChannel
+- Adc_lDeInitTimerTomChannel
+- Adc_lInitCheckTimerAtomChannel
+- Adc_lInitCheckTimerTomChannel
+- Adc_lInitTimerAtomChannel
+- Adc_lInitTimerTomChannel
+- Adc_lStartT
+  Expected: ['Adc_lInitTimerAtomChannel', 'Adc_lInitCheckTimerAtomChannel', 'Adc_lDeInitTimerAtomChannel']
+
+[39] an39  [hop]  8233ms  Γ£ô
+  Q: Which ADC driver functions call Adc_lGetTimerModuleType?
+  Evidence (10 lines): caller: Adc_lDeInitTimerAtomChannel...
+  Answer: - Adc_lDeInitTimerAtomChannel
+- Adc_lDeInitTimerTomChannel
+- Adc_lInitCheckTimerAtomChannel
+- Adc_lInitCheckTimerTomChannel
+- Adc_lInitTimerAtomChannel
+- Adc_lInitTimerTomChannel
+- Adc_lStartTimerAtomCh
+- Adc_lStartTimerTomCh
+- Adc_lDeInitTimerChannel
+- Adc_lInitTimerChannel
+- Adc_lStartHwTrigger
+
+R
+  Expected: ['Adc_lInitTimerChannel', 'Adc_lDeInitTimerChannel', 'Adc_lStartTimerAtomCh']
+
+[40] an40  [hop]  12834ms  Γ£ô
+  Q: How many distinct ADC driver functions call Adc_lReportError?
+  Evidence (10 lines): caller: Adc_lCdspErrorEventHandler...
+  Answer: 17. The knowledge graph lists 17 distinct ΓÇ£callerΓÇ¥ entriesΓÇöADC driver functions such as Adc_lCdspErrorEventHandler, Adc_lInit, and Adc_lValidatePartitionΓÇöthat call Adc_lReportError. These are all direct caller relations to the target entity.
+
+Referenced entities: Adc_lReportError; Dependency on the 
+  Expected: ['17']
+
+============================================================
+LLM-Only Results: 32/40 Hit@1  (80.0%)
+Total questions: 40  |  Avg latency: 11511ms
+
+Per-category Hit@1:
+  an  ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûæΓûæΓûæΓûæ  32/40 (80.0%)
+============================================================
+
+Results saved to: v4/demo/an_results_v2.json

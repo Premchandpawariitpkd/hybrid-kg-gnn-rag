@@ -1,0 +1,804 @@
+WARNING:torchao:Skipping import of cpp extensions due to incompatible torch version 2.7.1+cu118 for torchao version 0.14.1             Please see https://github.com/pytorch/ao/issues/2919 for more info
+W0419 00:17:58.677000 12440 site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+INFO:sentence_transformers.SentenceTransformer:Use pytorch device_name: cpu
+INFO:sentence_transformers.SentenceTransformer:Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+
+=== V4 LLM-Only Demo ===
+Retrieval: SBERT-ranked Cypher ΓåÆ LLM-generated Cypher ΓåÆ BFS
+Synthesis: LLM for ALL question types (GNN never used)
+
+Loaded 40 questions (category=sh)
+Pre-warming models (SBERT + entity index + relation index)...
+
+Batches:   0%|          | 0/50 [00:00<?, ?it/s]
+Batches:   2%|ΓûÅ         | 1/50 [00:00<00:23,  2.10it/s]
+Batches:   4%|Γûì         | 2/50 [00:00<00:21,  2.20it/s]
+Batches:   6%|Γûî         | 3/50 [00:01<00:22,  2.10it/s]
+Batches:   8%|Γûè         | 4/50 [00:01<00:21,  2.16it/s]
+Batches:  10%|Γûê         | 5/50 [00:02<00:20,  2.21it/s]
+Batches:  12%|ΓûêΓûÅ        | 6/50 [00:02<00:19,  2.24it/s]
+Batches:  14%|ΓûêΓûì        | 7/50 [00:03<00:17,  2.49it/s]
+Batches:  16%|ΓûêΓûî        | 8/50 [00:03<00:16,  2.54it/s]
+Batches:  18%|ΓûêΓûè        | 9/50 [00:03<00:14,  2.83it/s]
+Batches:  20%|ΓûêΓûê        | 10/50 [00:03<00:13,  2.96it/s]
+Batches:  22%|ΓûêΓûêΓûÅ       | 11/50 [00:04<00:12,  3.13it/s]
+Batches:  24%|ΓûêΓûêΓûì       | 12/50 [00:04<00:11,  3.26it/s]
+Batches:  26%|ΓûêΓûêΓûî       | 13/50 [00:04<00:10,  3.40it/s]
+Batches:  28%|ΓûêΓûêΓûè       | 14/50 [00:05<00:10,  3.58it/s]
+Batches:  30%|ΓûêΓûêΓûê       | 15/50 [00:05<00:09,  3.59it/s]
+Batches:  32%|ΓûêΓûêΓûêΓûÅ      | 16/50 [00:05<00:09,  3.57it/s]
+Batches:  34%|ΓûêΓûêΓûêΓûì      | 17/50 [00:05<00:08,  3.92it/s]
+Batches:  36%|ΓûêΓûêΓûêΓûî      | 18/50 [00:05<00:07,  4.25it/s]
+Batches:  38%|ΓûêΓûêΓûêΓûè      | 19/50 [00:06<00:07,  4.39it/s]
+Batches:  40%|ΓûêΓûêΓûêΓûê      | 20/50 [00:06<00:06,  4.61it/s]
+Batches:  42%|ΓûêΓûêΓûêΓûêΓûÅ     | 21/50 [00:06<00:06,  4.69it/s]
+Batches:  44%|ΓûêΓûêΓûêΓûêΓûì     | 22/50 [00:06<00:05,  4.74it/s]
+Batches:  46%|ΓûêΓûêΓûêΓûêΓûî     | 23/50 [00:06<00:05,  5.11it/s]
+Batches:  48%|ΓûêΓûêΓûêΓûêΓûè     | 24/50 [00:07<00:04,  5.38it/s]
+Batches:  50%|ΓûêΓûêΓûêΓûêΓûê     | 25/50 [00:07<00:04,  5.58it/s]
+Batches:  52%|ΓûêΓûêΓûêΓûêΓûêΓûÅ    | 26/50 [00:07<00:04,  5.95it/s]
+Batches:  54%|ΓûêΓûêΓûêΓûêΓûêΓûì    | 27/50 [00:07<00:03,  6.02it/s]
+Batches:  56%|ΓûêΓûêΓûêΓûêΓûêΓûî    | 28/50 [00:07<00:03,  6.34it/s]
+Batches:  58%|ΓûêΓûêΓûêΓûêΓûêΓûè    | 29/50 [00:07<00:03,  6.52it/s]
+Batches:  60%|ΓûêΓûêΓûêΓûêΓûêΓûê    | 30/50 [00:08<00:03,  6.59it/s]
+Batches:  62%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûÅ   | 31/50 [00:08<00:02,  6.75it/s]
+Batches:  64%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûì   | 32/50 [00:08<00:02,  7.03it/s]
+Batches:  66%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûî   | 33/50 [00:08<00:02,  7.29it/s]
+Batches:  68%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûè   | 34/50 [00:08<00:02,  7.52it/s]
+Batches:  70%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûê   | 35/50 [00:08<00:01,  7.73it/s]
+Batches:  72%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûÅ  | 36/50 [00:08<00:01,  7.94it/s]
+Batches:  74%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûì  | 37/50 [00:08<00:01,  8.43it/s]
+Batches:  76%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûî  | 38/50 [00:08<00:01,  8.58it/s]
+Batches:  78%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûè  | 39/50 [00:09<00:01,  8.83it/s]
+Batches:  80%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê  | 40/50 [00:09<00:01,  9.14it/s]
+Batches:  82%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûÅ | 41/50 [00:09<00:00,  9.33it/s]
+Batches:  84%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûì | 42/50 [00:09<00:00,  9.39it/s]
+Batches:  88%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûè | 44/50 [00:09<00:00, 10.36it/s]
+Batches:  92%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûÅ| 46/50 [00:09<00:00, 11.47it/s]
+Batches:  96%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûî| 48/50 [00:09<00:00, 12.93it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 50/50 [00:09<00:00,  5.04it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 20.03it/s]
+INFO:sentence_transformers.SentenceTransformer:Use pytorch device_name: cpu
+INFO:sentence_transformers.SentenceTransformer:Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 15.11it/s]
+  Models ready.
+
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][A
+
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][A[A
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 40.72it/s]
+
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 43.02it/s]
+
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 34.67it/s]
+INFO:sentence_transformers.SentenceTransformer:Use pytorch device_name: cpu
+INFO:sentence_transformers.SentenceTransformer:Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+INFO:sentence_transformers.SentenceTransformer:Use pytorch device_name: cpu
+INFO:sentence_transformers.SentenceTransformer:Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+INFO:sentence_transformers.SentenceTransformer:Use pytorch device_name: cpu
+INFO:sentence_transformers.SentenceTransformer:Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 55.44it/s]
+INFO:sentence_transformers.SentenceTransformer:Use pytorch device_name: cpu
+INFO:sentence_transformers.SentenceTransformer:Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 18.08it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 16.49it/s]
+Device set to use cpu
+Device set to use cpu
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 50.77it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 31.65it/s]
+Initializing Infineon LLM client...
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][A
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 47.51it/s]
+
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 53.73it/s]
+Initializing Infineon LLM client...
+Initializing Infineon LLM client...
+Infineon LLM client initialized successfully.
+Infineon LLM client initialized successfully.
+Infineon LLM client initialized successfully.
+
+[1] sh01  [hop]  42816ms  Γ£ô
+  Q: What possible event status values are defined for Cdsp_EventStatusType?
+  Evidence (7 lines): has_er: CDSP_EVENT_NOT_OCCURRED | A particular event has not taken place....
+  Answer: The Cdsp_EventStatusType defines the following event status values (as per has_er relations):
+
+- CDSP_EVENT_NOT_OCCURRED ΓÇö A particular event has not taken place.
+- CDSP_EVENT_OCCURRED ΓÇö A particular event has taken place.
+- CDSP_FIFO_WRITE_ERROR_EVENT ΓÇö A write access was performed while the FIFO wa
+  Expected: ['CDSP_EVENT_OCCURRED', 'CDSP_EVENT_NOT_OCCURRED']
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 59.42it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 103.75it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 94.23it/s]
+
+[2] sh02  [hop]  47001ms  Γ£ù
+  Q: Which memory section is used to store Adc_kHwUnitGrpConfig post-build ASIL D unspecified configuration data?
+  Evidence (3 lines): _name: ADC _@@@@_SEC_CONFIG_DATA_POSTBUILD_ASIL_D_UNSPECIFIED | display: ADC _@@@@_SEC_CONFIG_DATA_P...
+  Answer: ADC _@@@@_SEC_CONFIG_DATA_POSTBUILD_ASIL_D_UNSPECIFIED. This is the memory map section for configuration data (post-build, ASIL D, unspecified) and is associated via has_memsec to Adc_Config[_<PartitionName>_<VariantName>], covering items like Adc_kHwUnitGrpConfig.
+
+Referenced entities: ADC<_feature
+  Expected: ['ADC_@@@@_SEC_CONFIG_DATA_POSTBUILD_ASIL_D_UNSPECIFIED']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 26.91it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 74.94it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 73.84it/s]
+
+
+[3] sh04  [hop]  43548ms  Γ£ô
+  Q: What design rationale is documented for the entity named 'ADC: Dependency on on-chip monitoring AdcChannels'?
+  Evidence (5 lines): _name: Constraints due to AdcGroup level configuration | display: Constraints due to AdcGroup level ...
+  Answer: The provided evidence does not include an entity named ΓÇ£ADC: Dependency on on-chip monitoring AdcChannels,ΓÇ¥ so its documented design rationale cannot be determined from this data. Related entries present are:
+- Constraints due to AdcGroup level configuration (Type: rationale), which states that conf
+  Expected: ['Dependency on on-chip monitoring AdcChannels']
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 14.95it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 95.90it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 103.36it/s]
+
+[4] sh05  [hop]  8565ms  Γ£ô
+  Q: Which error codes or diagnostic mode values are associated with Adc_DiagModeSelType?
+  Evidence (9 lines): (reverse) has_er: Adc_DiagModeSelType...
+  Answer: Adc_DiagModeSelType is associated (has_er) with the following diagnostic mode values:
+- ADC_DIAG_MODE_REGULAR ΓÇö Group is not configured with diagnostic feature
+- ADC_DIAG_MODE_CSD ΓÇö Group is configured with channel core self-diagnostic
+- ADC_DIAG_MODE_SUPERVISION ΓÇö Group is configured with Supervisi
+  Expected: ['ADC_DIAG_MODE_CSD', 'ADC_DIAG_MODE_SUPERVISION', 'ADC_DIAG_MODE_REGULAR']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 77.01it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 87.29it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 93.62it/s]
+
+
+[5] sh08  [hop]  8837ms  Γ£ô
+  Q: Which memory section is used to store Adc_kExecUnitToPartitionIdMap?
+  Evidence (3 lines): has_memsec: ADC_@@@@_SEC_CONST_ASIL_D_8 | The constant global data array maps the execution units to...
+  Answer: ADC_@@@@_SEC_CONST_ASIL_D_8.  
+Per the has_memsec relation, the constant global data array that maps execution units to partition indices (Adc_kExecUnitToPartitionIdMap) is placed in the ASIL D constant memory section ADC_@@@@_SEC_CONST_ASIL_D_8. (Reverse has_memsec also shows Adc_kData uses this sa
+  Expected: ['ADC_@@@@_SEC_CONST_ASIL_D_8']
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 51.29it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 93.82it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 94.07it/s]
+
+[6] sh06  [hop]  13685ms  Γ£ù
+  Q: What design decision is associated with the unique value of the AdcEmuxControlInterfaceId parameter in the ADC module?
+  Evidence (4 lines): has_rationale: Unique value of AdcEmuxControlInterfaceId parameter | The value of the AdcEmuxControl...
+  Answer: ADC: Configurations at AdcChannel-level. 
+Rationale (has_rationale): The AdcEmuxControlInterfaceId parameter has a unique value to identify different EMUX controller interfaces. 
+Decision (has_decisions): This supports the non-AUTOSAR, channel-level hardware resource configurations in the ADC module
+  Expected: ['ADC: Hardware feature support']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 67.43it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 90.08it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 100.26it/s]
+
+[7] sh07  [hop]  14350ms  Γ£ô
+  Q: Which configuration parameter is included within AdcConfigSet?
+  Evidence (3 lines): has_cfgParam: AdcSystemClockRef | The parameter refers to the system clock configured by the MCU dri...
+  Answer: - AdcSystemClockRef (relation: has_cfgParam) ΓÇö refers to the system clock configured by the MCU driver.
+
+The evidence also shows a reverse has_cfgParam relation involving AdcGeneral, but the explicit cfgParam included within AdcConfigSet is AdcSystemClockRef. No ASIL level is specified in the provid
+  Expected: ['AdcSystemClockRef']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 22.33it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 68.92it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 85.34it/s]
+
+[8] sh10  [hop]  10273ms  Γ£ô
+  Q: In which memory section is the function Adc_lValidateEvent placed?
+  Evidence (10 lines): has_memsec: ADC_@@@@_SEC_CODE_ASIL_D...
+  Answer: Adc_lValidateEvent is placed in the ADC_@@@@_SEC_CODE_ASIL_D memory section. This follows the has_memsec relation (ADC_@@@@_SEC_CODE_ASIL_D), indicating an ASIL D code section.
+
+Referenced entities: Adc_lResetData; Adc_lValidateGrpResourceStatus; Adc_lValidateCdspEvent; Adc_lValidatePartition; Adc_l
+  Expected: ['ADC_@@@@_SEC_CODE_ASIL_D']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 42.61it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 72.46it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 94.28it/s]
+
+[9] sh09  [hop]  16628ms  Γ£ô
+  Q: What is the rationale behind the dependency on the AdcOnChipMonitoringConfig container node in the ADC module?
+  Evidence (1 lines): has_rationale: Dependency on AdcOnChipMonitoringConfig container node | The on-chip monitoring chann...
+  Answer: Per has_rationale: ΓÇ£Dependency on AdcOnChipMonitoringConfig container node,ΓÇ¥ the on-chip monitoring channels observe signals internal to the micro-controller. Therefore, the ADC module depends on the AdcOnChipMonitoringConfig container node to configure these internal on-chip monitoring channels.
+
+R
+  Expected: ['Dependency on AdcOnChipMonitoringConfig container node']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 53.12it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 76.88it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 78.28it/s]
+
+[10] sh12  [hop]  8252ms  Γ£ô
+  Q: What design rationale explains the default value chosen for the AdcVersionInfoApi parameter in the ADC module?
+  Evidence (3 lines): has_rationale: Default value of the AdcVersionInfoApi parameter | The executable code size can be op...
+  Answer: The AdcVersionInfoApi configuration parameter (under AdcGeneral via reverse has_cfgParam) defaults to FALSE (has_desDec). The design rationale (has_rationale) is to optimize executable code size by disabling the Adc_GetVersionInfo() API at runtime.
+
+Referenced entities: ADC: Default value of the Adc
+  Expected: ['Default value of the AdcVersionInfoApi parameter']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 39.08it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 69.57it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 79.46it/s]
+
+[11] sh11  [hop]  19784ms  Γ£ù
+  Q: Which memory section is used to store Dma_Data variables that are cleared at startup for ASIL D local unspecified data?
+  Evidence (4 lines): has_memsec: DMA_@@@@_SEC_CONST_ASIL_D_32 | Array to hold the pointers to the partition specific RAM ...
+  Answer: Based on the provided evidence, Dma_<EcucPartitionName>Data and Dma_kData have the relation (reverse) has_memsec to DMA_@@@@_SEC_CONST_ASIL_D_32. This ASIL D section is described as an array holding pointers to partition-specific RAM data. The knowledge graph does not show a distinct ΓÇ£cleared at sta
+  Expected: ['DMA___@@@@_SEC_VAR_CLEARED_ASIL_D_LOCAL_UNSPECIFIED']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 28.11it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 60.37it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 68.64it/s]
+
+
+[12] sh13  [hop]  8952ms  Γ£ô
+  Q: In which memory section should the Adc_lDeInit function be placed for ASIL D compliance?
+  Evidence (10 lines): has_memsec: ADC_@@@@_SEC_CODE_ASIL_D...
+  Answer: Adc_lDeInit (local function) must reside in the ADC_@@@@_SEC_CODE_ASIL_D memory section. This is explicitly indicated by the relation has_memsec: ADC_@@@@_SEC_CODE_ASIL_D, associating the function with the ASIL D code section.
+
+Referenced entities: Adc_lDeInit; ADC_@@@@_SEC_CODE_ASIL_D; Adc_lDeInitE
+  Expected: ['ADC_@@@@_SEC_CODE_ASIL_D']
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 29.66it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 71.34it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 90.86it/s]
+
+[13] sh15  [hop]  9784ms  Γ£ù
+  Q: Which configuration parameters are associated with AdcChannel in the ADC driver?
+  Evidence (10 lines): has_cfgParam: AdcCommonEcucPartitionRef | The parameter maps common hardware resources of the ADC IP...
+  Answer: Insufficient evidence. The provided has_cfgParam entries (e.g., AdcCommonEcucPartitionRef, AdcSupplyLevel, AdcDevErrorDetect, AdcRuntimeErrorDetect, AdcSafetyErrorDetect, AdcInitDeInitApiMode, AdcRuntimeApiMode, AdcInitCheckApi, AdcDeInitApi, AdcEnableStartStopGroupApi, AdcHwTriggerApi) are module-l
+  Expected: ['AdcHwResultRegister', 'AdcChannelRangeSelect', 'AdcChannelLimitCheck']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 27.84it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 19.94it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 23.74it/s]
+
+[14] sh16  [hop]  8776ms  Γ£ô
+  Q: Which memory section is used for the implementation of Adc_lGetTimerHwType?
+  Evidence (9 lines): has_memsec: ADC_@@@@_SEC_CODE_ASIL_D...
+  Answer: ADC_@@@@_SEC_CODE_ASIL_D.
+
+Evidence: The has_memsec relation for Adc_lGetTimerHwType points to ADC_@@@@_SEC_CODE_ASIL_D, identifying the ASIL D code memory section used for its implementation.
+
+Referenced entities: Adc_lGetTimerHwType; Adc_MemMap.h; Adc_lResetData; Adc_<PartitionName>ActiveTimerGCCh
+  Expected: ['ADC_@@@@_SEC_CODE_ASIL_D']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 21.96it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 30.83it/s]
+
+[15] sh14  [hop]  15549ms  Γ£ô
+  Q: What are the reasons for the specific bitfield layout of the AdcGroup symbolic name ID in the ADC module?
+  Evidence (3 lines): has_rationale: Embedding result handling mode in AdcGroup symbolic name ID | Embedding result handli...
+  Answer: - has_rationale: Embedding AdcGroupId and AdcHwUnitId in AdcGroup symbolic name ID ΓÇö the AdcGroup index (AdcGroupId) is unique only within each AdcHwUnit, so embedding both ensures global uniqueness across the ADC module.
+- has_rationale: Embedding partition index in AdcGroup symbolic name ID ΓÇö the 
+  Expected: ['Embedding partition index in AdcGroup symbolic name ID', 'Embedding result handling mode in AdcGroup symbolic name ID', 'Embedding AdcGroupId and AdcHwUnitId in AdcGroup symbolic name ID']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 15.76it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 21.96it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][A
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 14.51it/s]
+
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 16.27it/s]
+
+[16] sh18  [hop]  9147ms  Γ£ô
+  Q: What design rationale is provided for the ADC: Unique value of AdcChannelId parameter?
+  Evidence (2 lines): has_rationale: Unique value of AdcChannelId parameter | The value of the AdcChannelId parameter is u...
+  Answer: has_rationale: Unique value of AdcChannelId parameter ΓÇö The value of the AdcChannelId parameter is used to uniquely identify the different AdcChannels within each AdcHwUnit. This ensures each channel can be distinguished unambiguously inside its AdcHwUnit.
+
+Referenced entities: ADC: Unique value of 
+  Expected: ['Unique value of AdcChannelId parameter']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 18.64it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 12.63it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 19.09it/s]
+
+[17] sh17  [hop]  12811ms  Γ£ô
+  Q: In which memory section should the function Adc_lPreparePostProcessedGrp be placed?
+  Evidence (10 lines): has_memsec: ADC_@@@@_SEC_CODE_ASIL_D...
+  Answer: ADC_@@@@_SEC_CODE_ASIL_D.
+
+Rationale: The evidence provides the has_memsec relation ADC_@@@@_SEC_CODE_ASIL_D for ASIL-D ADC driver code. Adc_lPreparePostProcessedGrp is a local ADC function for post-processed groups (cf. references_via_Adc_lResetPostProcessedGrp), so it should be placed in the ASIL-
+  Expected: ['ADC_@@@@_SEC_CODE_ASIL_D']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 21.56it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 26.46it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 24.77it/s]
+
+[18] sh19  [hop]  13345ms  Γ£ù
+  Q: What decisions are associated with the ADC: Dependency on AdcOnChipMonitoringConfig container node?
+  Evidence (2 lines): has_rationale: Dependency on AdcOnChipMonitoringConfig container node | The on-chip monitoring chann...
+  Answer: - has_rationale: Dependency on AdcOnChipMonitoringConfig (container node) ΓÇö Because onΓÇæchip monitoring channels monitor signals internal to the microΓÇæcontroller, configuration decisions must account for their internalΓÇæonly nature, constraining any reliance on external connections or multiplexing.
+
+R
+  Expected: ['ADC: Constraints on configuration of monitoring AdcGroups']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 34.43it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 22.95it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 23.81it/s]
+
+[19] sh20  [hop]  9891ms  Γ£ù
+  Q: Which memory section is assigned to MCALUTIL_SETBITATOMIC?
+  Evidence (3 lines): has_memsec: (unnamed)...
+  Answer: Insufficient evidence. The provided knowledge graph does not reference MCALUTIL_SETBITATOMIC under has_memsec or reverse has_memsec. The only reverse has_memsec shown is for Adc_Config[_<PartitionName>_<VariantName>], and the has_memsec entry is unnamed. Therefore, the memory section assigned to MCA
+  Expected: ['123B98A9_memsec']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 28.29it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 40.21it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 36.92it/s]
+
+[20] sh22  [hop]  7335ms  Γ£ô
+  Q: What design decision defines the default value for the AdcDevErrorDetect parameter?
+  Evidence (7 lines): has_rationale: Default value of the AdcDevErrorDetect parameter | The executable code size can be op...
+  Answer: The design decision is the entity ΓÇ£ADC: Default value of the AdcDevErrorDetect parameterΓÇ¥ under AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/Configuration/Containers and parameters. It defines AdcDevErrorDetect to default to FALSE, with has_rationale: ΓÇ£The executable code size can be 
+  Expected: ['ADC: Default value of the AdcDevErrorDetect parameter']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 65.69it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 76.78it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 100.44it/s]
+
+
+[21] sh23  [hop]  6356ms  Γ£ô
+  Q: In which memory section is the Adc_EnableGroupNotification function implemented?
+  Evidence (2 lines): has_memsec: ADC_@@@@_SEC_CODE_ASIL_D...
+  Answer: Adc_EnableGroupNotification is placed in the memory section ADC_@@@@_SEC_CODE_ASIL_D. This is indicated by the has_memsec relation, and the section name denotes a code section for ASIL D.
+
+Referenced entities: Adc_EnableGroupNotification; Adc_StartGroupConversion; Adc_EnableHardwareTrigger; AdcGrpNo
+  Expected: ['ADC_@@@@_SEC_CODE_ASIL_D']
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 29.18it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 71.21it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 89.54it/s]
+
+[22] sh21  [hop]  15393ms  Γ£ô
+  Q: Which memory section is used to store the code for Adc_lInitTimerAtomChannel?
+  Evidence (10 lines): (reverse) has_memsec: Adc_EnDisBrokenWireDetection...
+  Answer: ADC_@@@@_SEC_CODE_ASIL_D. 
+Evidence shows a has_memsec relation to the ASIL D code section ΓÇ£ADC_@@@@_SEC_CODE_ASIL_D,ΓÇ¥ with memory section definitions provided by Adc_MemMap.h (has_dependencies: Adc_MemMap.h).
+
+Referenced entities: ADC_@@@@_SEC_CODE_ASIL_D; Adc_lResetData; Adc_Data.h; Adc_Data.c; AD
+  Expected: ['ADC_@@@@_SEC_CODE_ASIL_D']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 34.76it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 71.82it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 66.70it/s]
+
+
+[23] sh25  [hop]  11185ms  Γ£ô
+  Q: Which memory section contains the implementation of Adc_lGetStreamLastPointer?
+  Evidence (10 lines): has_memsec: ADC_@@@@_SEC_CODE_ASIL_D...
+  Answer: ADC_@@@@_SEC_CODE_ASIL_D. 
+Per the has_memsec relation, Adc_lGetStreamLastPointer is placed in the ASIL D code memory section ADC_@@@@_SEC_CODE_ASIL_D, which is defined via Adc_MemMap.h (has_dependencies).
+
+Referenced entities: Adc_lGetStreamLastPointer; Adc_GetStreamLastPointer; Adc_Data.h; Adc_Mem
+  Expected: ['ADC_@@@@_SEC_CODE_ASIL_D']
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 44.31it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 81.35it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 103.00it/s]
+
+[24] sh24  [hop]  18382ms  Γ£ù
+  Q: What design decision determines the default value for AdcMissedHwTriggerNotification?
+  Evidence (7 lines): has_rationale: Default value of the AdcEnableMissedHwTrigger parameter | The executable code size ca...
+  Answer: The has_decisions entity ΓÇ£ADC: Interrupt handler for missed hardware trigger notificationΓÇ¥ determines the default for AdcMissedHwTriggerNotification by controlling the optional Adc_ErrorEventHandler() notification path. Aligned with the has_rationale ΓÇ£Default value of the AdcEnableMissedHwTrigger pa
+  Expected: ['ADC: Default value of the parameter']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 33.53it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 78.37it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 84.62it/s]
+
+[25] sh26  [hop]  14032ms  Γ£ù
+  Q: What design rationale explains the dependency of ADC on the AdcGroupResultHandlingMode parameter?
+  Evidence (4 lines): has_rationale: Dependency on the AdcGroupResultHandlingMode parameter for limit-checking | Limit-che...
+  Answer: The has_rationale states that ADC depends on the AdcGroupResultHandlingMode for limit-checking because this feature detects abnormal results and may require immediate notification. Additional has_rationale entries clarify that the chosen AdcGroupResultHandlingMode governs how events are serviced (e.
+  Expected: ['Dependency on the AdcGroupResultHandlingMode parameter for limit-checking']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 38.44it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 83.08it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 81.73it/s]
+
+[26] sh27  [hop]  14569ms  Γ£ô
+  Q: Which enumeration values are defined for Adc_GroupConvModeType to specify the conversion mode?
+  Evidence (5 lines): has_er: ADC_CONV_MODE_ONESHOT | Exactly one conversion of each channel in an AdcGroup is performed a...
+  Answer: Per the has_er relation for type Adc_GroupConvModeType (reverse has_cfgParam: AdcGroup), the defined conversion-mode enumeration values are:
+- ADC_CONV_MODE_ONESHOT ΓÇö exactly one conversion of each channel after the configured trigger event.
+- ADC_CONV_MODE_CONTINUOUS ΓÇö repeated conversions of each 
+  Expected: ['ADC_CONV_MODE_CONTINUOUS', 'ADC_CONV_MODE_ONESHOT']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 28.31it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 77.37it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 71.25it/s]
+
+[27] sh29  [hop]  10960ms  Γ£ô
+  Q: What error codes are possible for Adc_StartupCalibStatusType to indicate the calibration status?
+  Evidence (10 lines): has_memsec: ADC_@@@@_SEC_CODE_ASIL_D...
+  Answer: The has_er relations define the Adc_StartupCalibStatusType calibration-status codes (in ADC_@@@@_SEC_CODE_ASIL_D context). They are:
+
+- ADC_STARTUP_CALIB_NOT_TRIGGERED ΓÇö The start-up calibration of AdcHwUnit(s) configured for the current partition is not triggered.
+- ADC_STARTUP_CALIB_ONGOING ΓÇö The 
+  Expected: ['ADC_STARTUP_CALIB_OVER', 'ADC_STARTUP_CALIB_ONGOING', 'ADC_STARTUP_CALIB_NOT_TRIGGERED']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 59.79it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 77.73it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 97.51it/s]
+
+[28] sh28  [hop]  14366ms  Γ£ô
+  Q: What design decision is associated with Adc_lStopPostProcessedGrp regarding CDSP core disable failures?
+  Evidence (4 lines): has_rationale: Check for timely state transition of CDSP core |  Inappropriate CDSP core state while...
+  Answer: Design decision: ADC: Check and error reporting for unsuccessful CDSP core reset (has_decisions).  
+Rationales linked to Adc_lStopPostProcessedGrp include: (1) Action on CDSP core disable failure (has_rationale) ΓÇö failures may stem from insufficient timeout due to CDSP hardware deterioration; (2) Ch
+  Expected: ['ADC: Action on CDSP core disable failure']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 53.34it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 62.51it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 102.80it/s]
+
+[29] sh32  [hop]  9017ms  Γ£ô
+  Q: What design decisions define the minimum and default values for the AdcChannelSampTime parameter?
+  Evidence (2 lines): has_rationale: Minimum value of AdcChannelSampTime parameter | The sampling time should meet the rec...
+  Answer: - Minimum value of AdcChannelSampTime parameter ΓÇö has_rationale: The sampling time should meet the recommended value for the hardware to avoid inconsistent values.
+- Default value of AdcChannelSampTime parameter ΓÇö has_rationale: The default value of 800 ensures that the sampling time is large enough
+  Expected: ['ADC: Minimum value of the AdcChannelSampTime parameter', 'ADC: Default value of AdcChannelSampTime parameter']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 34.91it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 84.01it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 103.83it/s]
+
+[30] sh31  [hop]  14014ms  Γ£ô
+  Q: Which memory section is used to store the constant data for Adc_kData?
+  Evidence (10 lines): has_memsec: ADC_@@@@_SEC_CONST_ASIL_D_32 | The constant global data array holds pointers to the data...
+  Answer: ADC_@@@@_SEC_CONST_ASIL_D_32.
+
+Evidence:
+- Adc_kData is linked by reverse has_memsec to the memory section ADC_@@@@_SEC_CONST_ASIL_D_32 (has_memsec).
+- This CONST, ASIL-D section is described as holding the constant global data array with pointers used by the ADC driver.
+
+Referenced entities: Adc_kD
+  Expected: ['ADC_@@@@_SEC_CONST_ASIL_D_32']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 28.50it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 70.27it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 91.13it/s]
+
+[31] sh30  [hop]  15297ms  Γ£ô
+  Q: Which enumeration values are available in Adc_BwdCurrentSourceType for selecting the backward current source?
+  Evidence (4 lines): has_rationale: Adc_BwdCurrentSourceType datatype | Single parameter can be used to select enable bro...
+  Answer: The Adc_BwdCurrentSourceType datatype (has_rationale: single parameter to enable brokenΓÇæwire detection via one of two input current sources or disable it) provides these has_er enumeration values for selecting the backward current source:
+- ADC_NO_CURRENT_SOURCE ΓÇö No current source
+- ADC_PULL_DOWN_C
+  Expected: ['ADC_PULL_UP_CURRENT_SOURCE', 'ADC_NO_CURRENT_SOURCE', 'ADC_PULL_DOWN_CURRENT_SOURCE']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 33.34it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 73.77it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 83.86it/s]
+
+[32] sh33  [hop]  6987ms  Γ£ô
+  Q: What design rationale explains the use of fixed feedback coefficients in the ADC driver?
+  Evidence (1 lines): has_rationale: Fixed feedback coefficients | The feedback coefficients a<sub>00</sub>, a<sub>10</sub...
+  Answer: The has_rationale relation ΓÇ£Fixed feedback coefficientsΓÇ¥ states that the ADC driver uses fixed feedback coefficients a00, a10, and a20 set by the CDSP firmware. According to the evidence, they are fixed ΓÇ£to optimize pΓÇªΓÇ¥, but the specific optimization target is not fully provided in the available dat
+  Expected: ['Fixed feedback coefficients']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 21.61it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 69.99it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 88.40it/s]
+
+[33] sh35  [hop]  15324ms  Γ£ô
+  Q: What rationale underlies the dependency between AdcGroupTriggSrc and AdcGroupConversionMode parameters in the ADC driver?
+  Evidence (4 lines): has_rationale: Dependency on AdcGroupTriggSrc and AdcGroupConversionMode parameter | DMA-based resul...
+  Answer: The has_rationale evidence states that DMA-based result handling has no advantage over CPU-based result handling for software-triggered one-shot conversions, establishing a dependency between AdcGroupTriggSrc and AdcGroupConversionMode. Accordingly, the has_decisions entry ΓÇ£ADC: DMA result handling 
+  Expected: ['Dependency on AdcGroupTriggSrc and AdcGroupConversionMode parameter']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  7.91it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  7.90it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 78.31it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 101.12it/s]
+
+
+[34] sh34  [hop]  17492ms  Γ£ô
+  Q: What decisions were made regarding support for multiple hardware derivatives and partition limits in the context of ADC: Dependency on the hardware derivative?
+  Evidence (4 lines): has_rationale: Dependency on hardware derivative | The number of hardware triggers to ADC varies acr...
+  Answer: - has_decisions: Multiple derivatives support for TC4xx ΓÇö Decision: MCAL software uses a perΓÇæHWΓÇæderivative property file incorporating HWΓÇædependent property variables to support multiple TC4xx derivatives; has_rationale: Dependency on hardware derivative ΓÇö The number of hardware triggers to ADC vari
+  Expected: ['Multiple derivatives support for TC4xx', 'Maximum number of partitions']
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 20.17it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 24.56it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 84.68it/s]
+
+[35] sh37  [hop]  10345ms  Γ£ô
+  Q: Which memory section is used to store the Adc_lUnLockProtRuntime function?
+  Evidence (10 lines): has_memsec: ADC_@@@@_SEC_CODE_ASIL_D...
+  Answer: ADC_@@@@_SEC_CODE_ASIL_D.
+
+Evidence: The has_memsec relation specifies ADC_@@@@_SEC_CODE_ASIL_D as the memory section for ASIL-D code, which aligns with runtime functions tied to ADC_SFR_RUNTIME_WRITE32 (references_via_ADC_SFR_RUNTIME_WRITE32).
+
+Referenced entities: Adc_lUnLockProtRuntime; Adc_lRese
+  Expected: ['ADC_@@@@_SEC_CODE_ASIL_D']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  8.77it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  8.76it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 74.50it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 95.60it/s]
+
+[36] sh38  [hop]  10596ms  Γ£ô
+  Q: What design rationale supports the use of the ADC: Adc_BwdCurrentSourceType datatype?
+  Evidence (5 lines): has_rationale: Adc_BwdCurrentSourceType datatype | Single parameter can be used to select enable bro...
+  Answer: The entity ΓÇ£ADC: Adc_BwdCurrentSourceType datatypeΓÇ¥ (Architectural decisions) has_rationale ΓÇ£Adc_BwdCurrentSourceType datatypeΓÇ¥ (Type: rationale) stating that a single parameter can select enabling broken-wire detection with one of the two input current sources, or disable it, aligning with the corr
+  Expected: ['Adc_BwdCurrentSourceType datatype']
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  7.93it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  7.92it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 23.75it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 103.80it/s]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\git-repos\knowledgegraphs\v4\demo\llm_only.py", line 402, in <module>
+    main()
+    ~~~~^^
+  File "C:\git-repos\knowledgegraphs\v4\demo\llm_only.py", line 364, in main
+    f.result()  # re-raise any exception
+    ~~~~~~~~^^
+  File "C:\Users\Vindravath\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Vindravath\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\Vindravath\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "C:\git-repos\knowledgegraphs\v4\demo\llm_only.py", line 353, in _run_one
+    r = _answer_llm_only(q, question_id=qid, expected=expected,
+                         verbose=args.verbose)
+  File "C:\git-repos\knowledgegraphs\v4\demo\llm_only.py", line 131, in _answer_llm_only
+    p1 = classify_no_llm(question, verbose=verbose)
+  File "C:\git-repos\knowledgegraphs\v4\phase1.py", line 340, in classify_no_llm
+    result = analyzer.analyze(question, verbose=verbose)
+  File "C:\git-repos\knowledgegraphs\v4\complexity.py", line 114, in analyze
+    self._ontology_signals(question)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\git-repos\knowledgegraphs\v4\complexity.py", line 184, in _ontology_signals
+    self._build_indexes()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "C:\git-repos\knowledgegraphs\v4\complexity.py", line 269, in _build_indexes
+    sbert = self._get_sbert()
+  File "C:\git-repos\knowledgegraphs\v4\complexity.py", line 309, in _get_sbert
+    self._sbert = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
+                  ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vindravath\AppData\Local\Programs\Python\Python313\Lib\site-packages\sentence_transformers\SentenceTransformer.py", line 367, in __init__
+    self.to(device)
+    ~~~~~~~^^^^^^^^
+  File "C:\Users\Vindravath\AppData\Local\Programs\Python\Python313\Lib\site-packages\torch\nn\modules\module.py", line 1355, in to
+    return self._apply(convert)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Vindravath\AppData\Local\Programs\Python\Python313\Lib\site-packages\torch\nn\modules\module.py", line 915, in _apply
+    module._apply(fn)
+    ~~~~~~~~~~~~~^^^^
+  File "C:\Users\Vindravath\AppData\Local\Programs\Python\Python313\Lib\site-packages\torch\nn\modules\module.py", line 915, in _apply
+    module._apply(fn)
+    ~~~~~~~~~~~~~^^^^
+  File "C:\Users\Vindravath\AppData\Local\Programs\Python\Python313\Lib\site-packages\torch\nn\modules\module.py", line 915, in _apply
+    module._apply(fn)
+    ~~~~~~~~~~~~~^^^^
+  [Previous line repeated 4 more times]
+  File "C:\Users\Vindravath\AppData\Local\Programs\Python\Python313\Lib\site-packages\torch\nn\modules\module.py", line 942, in _apply
+    param_applied = fn(param)
+  File "C:\Users\Vindravath\AppData\Local\Programs\Python\Python313\Lib\site-packages\torch\nn\modules\module.py", line 1348, in convert
+    raise NotImplementedError(
+    ...<2 lines>...
+    ) from None
+NotImplementedError: Cannot copy out of meta tensor; no data! Please use torch.nn.Module.to_empty() instead of torch.nn.Module.to() when moving module from meta to a different device.
+
+[37] sh36  [hop]  27466ms  Γ£ô
+  Q: Which design decisions are influenced by the ADC: Dependency on the AdcGroupResultHandlingMode parameter?
+  Evidence (4 lines): has_rationale: Dependency on AdcGroupResultHandlingMode and AdcDmaChannelRef | Each TMADC service re...
+  Answer: - has_decisions: ADC: DMA result handling for streaming access AdcGroups ΓÇö choosing DMA-based result handling for streaming access software-triggered and hardware-triggered AdcGroups.
+- has_rationale: Mapping of each TMADC service request to a single service request node (one TOS and SRPN) ΓÇö influen
+  Expected: ['ADC: DMA result handling for streaming access AdcGroups']
+
+[38] sh39  [hop]  8394ms  Γ£ô
+  Q: What is the designated memory section for the Adc_lStartDmaChannel function?
+  Evidence (10 lines): has_memsec: ADC_@@@@_SEC_CODE_ASIL_D...
+  Answer: ADC_lStartDmaChannel is placed in the ADC_@@@@_SEC_CODE_ASIL_D memory section, as indicated by the has_memsec relation. This denotes an ASIL D code section for the function, which also references DMA interfaces (e.g., via references_via_Dma_ChUpdate and references_via_Dma_ChHwTriggerConfig).
+
+Refere
+  Expected: ['ADC_@@@@_SEC_CODE_ASIL_D']
+
+[39] sh40  [hop]  9921ms  Γ£ô
+  Q: What configuration parameters are defined within CommonPublishedInformation?
+  Evidence (10 lines): has_cfgParam: ArMajorVersion | Major version number of AUTOSAR specification on which the appropriat...
+  Answer: Within CommonPublishedInformation, the following has_cfgParam entries are defined:
+- ArMajorVersion ΓÇö Major version number of the AUTOSAR specification the implementation is based on.
+- ArMinorVersion ΓÇö Minor version number of the AUTOSAR specification.
+- ArPatchVersion ΓÇö Patch version number of the
+  Expected: ['ArMajorVersion', 'VendorId', 'SwMinorVersion']

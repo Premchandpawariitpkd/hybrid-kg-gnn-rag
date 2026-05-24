@@ -1,0 +1,920 @@
+[
+  {
+    "id": "mh01",
+    "question": "Which function is ultimately called by Adc_EnDisBrokenWireDetection through its data structure when an error needs to be reported?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "dependent: ADC: Default value of the AdcEnableDiagnostics parameter"
+    ],
+    "answer": "Insufficient evidence. The only provided knowledge graph entry is “dependent: ADC: Default value of the AdcEnableDiagnostics parameter,” which is a configuration parameter dependency and does not reference Adc_EnDisBrokenWireDetection, its data structure, any caller, or an error-reporting function. Therefore, the function ultimately called for error reporting cannot be determined from the given evidence.\n\nReferenced entities: Adc_EnDisBrokenWireDetection; ADC: API to support broken-wire detection for a running AdcGroup; Adc_BwdCurrentSourceType; Constraints on invoking Adc_EnDisBrokenWireDetection() API for the single-access AdcGroups; Constraints on invoking Adc_EnDisBrokenWireDetection() API for the on-chip monitoring AdcGroups",
+    "latency_ms": 43760.9,
+    "hit_at_1": false,
+    "expected": [
+      {
+        "text": "Adc_lReportError",
+        "kb_id": "E18DFAE9-7AE2-4EA6-AEE3-82D5A44CCFF0"
+      }
+    ]
+  },
+  {
+    "id": "mh04",
+    "question": "When Adc_lDeInitEruCh invokes Adc_lUnLockProt in the AUTOSAR ADC MCAL, which memory section contains the Adc_lUnLockProt function?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "caller: Adc_lDeInitEruCh"
+    ],
+    "answer": "Insufficient evidence. The knowledge graph only shows a caller relationship: Adc_lDeInitEruCh calls Adc_lUnLockProt, but it provides no information about the memory section where Adc_lUnLockProt is placed. Therefore, the memory section containing Adc_lUnLockProt cannot be determined from the given evidence.\n\nReferenced entities: Adc_lDeInit; Adc_MemMap.h; Adc_Data.h; Adc_lDeInitEruCh; ADC_<feature>_@@@@_SEC_VAR_CLEARED_ASIL_D_LOCAL_UNSPECIFIED",
+    "latency_ms": 6033.0,
+    "hit_at_1": false,
+    "expected": [
+      {
+        "text": "ADC_@@@@_SEC_CODE_ASIL_D",
+        "entity_id": ""
+      }
+    ]
+  },
+  {
+    "id": "mh03",
+    "question": "In the call chain starting from Adc_lValidateCdspEvent, which function is ultimately invoked through Adc_lReportError?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "caller: Adc_lCdspErrorEventHandler",
+      "caller: Adc_lCdspResultEventHandler",
+      "caller: Adc_lDeInit",
+      "caller: Adc_lGetStreamLastPointer",
+      "caller: Adc_lInit",
+      "caller: Adc_lInitErrCheck",
+      "caller: Adc_lPreparePostProcessedGrp",
+      "caller: Adc_lPrepareRegularGrp",
+      "caller: Adc_lReadGroup",
+      "caller: Adc_lResetCdspCores"
+    ],
+    "answer": "Adc_lValidateCdspEvent (function) is listed as a caller of the target entity, Adc_lReportError. Therefore, in that call chain, the function ultimately invoked is Adc_lReportError. The evidence does not specify any further callee invoked by Adc_lReportError.\n\nReferenced entities: Adc_lValidateCdspEvent; Adc_lValidateEvent; Adc_lReportError; Adc_lValidateHwTriggerStatus; Adc_lValidateDmaEvent",
+    "latency_ms": 50622.6,
+    "hit_at_1": false,
+    "expected": [
+      {
+        "text": "Mcal_ReportSafetyError",
+        "entity_id": ""
+      }
+    ]
+  },
+  {
+    "id": "mh02",
+    "question": "Which function is ultimately checked by Adc_lResetStopGrp when it processes group status after handling post-processed groups?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "caller: Adc_lResetStopGrp",
+      "caller: Adc_lCdspErrorEventHandler",
+      "caller: Adc_lPreparePostProcessedGrp",
+      "caller: Adc_lResetStopPostProcessedGrp",
+      "caller: Adc_lPrepareGrp"
+    ],
+    "answer": "Insufficient evidence: the knowledge graph does not name the function being checked. It only shows that Adc_lResetStopGrp is a caller of the target entity, and that the same target is also referenced by callers Adc_lCdspErrorEventHandler, Adc_lPreparePostProcessedGrp, Adc_lResetStopPostProcessedGrp, and Adc_lPrepareGrp. Thus, after handling post-processed groups, Adc_lResetStopGrp checks this common (unnamed) target referenced by those callers.\n\nReferenced entities: Adc_lResetStopPostProcessedGrp; Adc_lResetStopGrp; Adc_lResetStopRegularGrp; Adc_lResetPostProcessedGrp; Adc_lPreparePostProcessedGrp",
+    "latency_ms": 51214.3,
+    "hit_at_1": false,
+    "expected": [
+      {
+        "text": "Adc_lValidateGrpStatus",
+        "kb_id": "622B4DE0-9B3E-4C24-B133-87F6B33C790C"
+      }
+    ]
+  },
+  {
+    "id": "mh06",
+    "question": "Which memory section contains the function that Adc_lInitCheckTimerAtomChannel uses to obtain the timer module ID?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "caller: Adc_lDeInitTimerAtomChannel",
+      "caller: Adc_lDeInitTimerTomChannel",
+      "caller: Adc_lInitCheckTimerAtomChannel",
+      "caller: Adc_lInitCheckTimerTomChannel",
+      "caller: Adc_lInitTimerAtomChannel",
+      "caller: Adc_lInitTimerTomChannel",
+      "caller: Adc_lStartTimerAtomCh",
+      "caller: Adc_lStartTimerTomCh",
+      "caller: Adc_lDeInitTimerChannel",
+      "caller: Adc_lInitTimerChannel"
+    ],
+    "answer": "Insufficient evidence. The knowledge graph only shows that Adc_lInitCheckTimerAtomChannel is a caller of the function that returns the timer module ID (relation type: caller), along with other callers such as Adc_lInitTimerAtomChannel and Adc_lStartHwTrigger. It does not specify the memory section where that function is placed, so the memory section cannot be determined from the provided data.\n\nReferenced entities: Adc_lGetTimerModuleId; Adc_lGetTimerHwType; Adc_lGetTimerModuleType; ADC<_feature><_VariantName>_@@@@_SEC_CONFIG_DATA_POSTBUILD_ASIL_D_8; Adc_k<Adc_PartitionName>TimerGCChMask",
+    "latency_ms": 7873.1,
+    "hit_at_1": false,
+    "expected": [
+      {
+        "text": "ADC_@@@@_SEC_CODE_ASIL_D",
+        "kb_id": "12FC53BE-0A6F-430F-AA6D-FDAF1AEDF887_memsec"
+      }
+    ]
+  },
+  {
+    "id": "mh07",
+    "question": "What is the dedicated service request node used by the missed hardware trigger notification mechanism to handle missed hardware trigger events?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "has_cEleM: ADC: Dedicated service request node for handling missed hardware trigger event | Service request node 5 of each TMADC kernel is reserved for handling detection and notification of missed hardware trigg",
+      "has_rationale: Dedicated service request node for handling missed hardware trigger event | The default service request node, configured for the AdcGroup, is used to handle the result or boundary event for the Ad",
+      "has_cEleM: ADC: Missed hardware trigger notification mechanism | The TMADC hardware supports an error event when hardware triggers are ignored in following scenarios:\r\n- Both the hardwa",
+      "has_cEleM: Interrupt handler for missed hardware trigger notification",
+      "has_cEleM: Dedicated service request node for handling missed hardware trigger event",
+      "has_cEleM: AdcHwUnit-level configuration for missed hardware trigger notification"
+    ],
+    "answer": "Per has_cEleM “ADC: Dedicated service request node for handling missed hardware trigger event,” the mechanism uses Service request node 5 of each TMADC kernel to detect and notify missed hardware trigger events. As noted in has_rationale, the AdcGroup’s default service request node handles result/boundary events, while SRN 5 is reserved specifically for missed trigger notifications.\n\nReferenced entities: Dedicated service request node for handling missed hardware trigger event; ADC: Dedicated service request node for handling missed hardware trigger event; Missed hardware trigger notification mechanism; Missed hardware trigger error handling",
+    "latency_ms": 13430.7,
+    "hit_at_1": true,
+    "expected": [
+      {
+        "text": "ADC: Dedicated service request node for handling missed hardware trigger event",
+        "kb_id": "9AF20752-4B49-4E48-8D35-BD899196E906"
+      }
+    ]
+  },
+  {
+    "id": "mh08",
+    "question": "Starting from Adc_lValidateGroupNotification, which function is ultimately invoked through Adc_lValidateGrp?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "caller: Adc_lGetStreamLastPointer",
+      "caller: Adc_lPreparePostProcessedGrp",
+      "caller: Adc_lPrepareRegularGrp",
+      "caller: Adc_lReadGroup",
+      "caller: Adc_lResetStopPostProcessedGrp",
+      "caller: Adc_lResetStopRegularGrp",
+      "caller: Adc_lValidateGroupNotification",
+      "caller: Adc_lValidateGrpStatus"
+    ],
+    "answer": "Adc_lValidateGrp.  \nEvidence shows “caller: Adc_lValidateGroupNotification,” meaning this function calls (invokes) the function Adc_lValidateGrp.\n\nReferenced entities: Adc_lValidateGrpStatus; Adc_lValidateGrp; Adc_lValidateHwTriggerStatus; Adc_lValidateGrpResourceStatus; Adc_lGrpStateTransition",
+    "latency_ms": 17100.6,
+    "hit_at_1": false,
+    "expected": [
+      {
+        "text": "Adc_lGetGrpPartitionIndex",
+        "entity_id": ""
+      }
+    ]
+  },
+  {
+    "id": "mh05",
+    "question": "Which function ultimately handles the error reporting when Adc_lCdspErrorEventHandler triggers an error through its reporting mechanism?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "caller: Adc_lCdspErrorEventHandler",
+      "caller: Adc_lCdspResultEventHandler",
+      "caller: Adc_lDeInit",
+      "caller: Adc_lGetStreamLastPointer",
+      "caller: Adc_lInit",
+      "caller: Adc_lInitErrCheck",
+      "caller: Adc_lPreparePostProcessedGrp",
+      "caller: Adc_lPrepareRegularGrp",
+      "caller: Adc_lReadGroup",
+      "caller: Adc_lResetCdspCores"
+    ],
+    "answer": "The error is ultimately handled by the common error‑reporting function that Adc_lCdspErrorEventHandler calls (the target entity of these relations). This same target is called by all listed callers, including Adc_lCdspResultEventHandler, Adc_lDeInit, Adc_lInit, Adc_lValidateCdspEvent, Adc_lValidateEvent, and Adc_lValidatePartition, and is depended on by “ADC: Default value of the AdcSafetyErrorDetect parameter.” The knowledge graph does not provide the explicit name of this error‑reporting function, so it cannot be named from the evidence.\n\nReferenced entities: Adc_lReportError; Adc_lCdspErrorEventHandler; AdcDemEventParameterRefs; Safety error reporting; Adc_ErrorEventHandler",
+    "latency_ms": 28061.4,
+    "hit_at_1": false,
+    "expected": [
+      {
+        "text": "Det_ReportRuntimeError",
+        "kb_id": "6DFF1863-7E6B-4FD5-A76B-6504D4BBD0A7"
+      }
+    ]
+  },
+  {
+    "id": "mh10",
+    "question": "In the call chain starting from Adc_lDeInitTimerChannel and passing through Adc_lDeInitTimerAtomChannel, which function is ultimately called?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "caller: Adc_lDeInitTimerChannel"
+    ],
+    "answer": "Insufficient evidence. The only provided knowledge-graph edge is a caller relation: caller: Adc_lDeInitTimerChannel, with no links showing that Adc_lDeInitTimerChannel calls Adc_lDeInitTimerAtomChannel or any further callee. Therefore, the ultimate function in the chain cannot be determined from the given evidence. Please provide additional caller/dependent entries (e.g., for Adc_lDeInitTimerAtomChannel) to resolve the full call chain.\n\nReferenced entities: Adc_lDeInitTimerChannel; Adc_lInitTimerChannel; Adc_lDeInitTimerTomChannel; Adc_lValidateDmaEvent; Adc_lDeInitTimerAtomChannel",
+    "latency_ms": 9012.3,
+    "hit_at_1": false,
+    "expected": [
+      {
+        "text": "Gtm_GetBaseAddrAgc",
+        "entity_id": ""
+      }
+    ]
+  },
+  {
+    "id": "mh09",
+    "question": "Adc_lExtractInterruptInfo calls Adc_lGetHwUnitIndex; in which memory section is Adc_lGetHwUnitIndex stored?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "(reverse) has_memsec: Adc_EnDisBrokenWireDetection",
+      "has_memsec: ADC_@@@@_SEC_CODE_ASIL_D",
+      "references_via_ElementGuid: Adc_<PartitionName>HwUnit<HwUnitId>GrpData | The global data array holds set of AdcGroup data for the AdcHwUnit. A global array is needed to access AdcGroup-specific",
+      "references_via_ElementGuid: GrpState | Current state of the AdcGroup",
+      "references_via_ElementGuid: NotifCapability | Current notification capability of the AdcGroup",
+      "references_via_ElementGuid: Adc_k<PartitionName>Data | The constant global data structure variable holds the data associated to partition-specific resources of the ADC driver.",
+      "references_via_ElementGuid: HwUnitGroupMapPtr | Pointer to the map that contains the reference to the runtime data of AdcHwUnit, AdcGroup, and the Dma TCS' associated t",
+      "references_via_ElementGuid: Adc_k<PartitionName>_HwUnitGroupMapData | The global constant data array holds pointers to the data structure variables for the AdcHwUnits configured for a partit",
+      "references_via_ElementGuid: GrpDataPtr | Pointer to set of data for the AdcGroup belonging to the TMADC kernel corresponding to the AdcHwUnit",
+      "references_via_Adc_lGetHwUnitIndex: Adc_lGetHwUnitIndex | The local function extracts AdcHwUnit index from HwUnitIdMap."
+    ],
+    "answer": "Insufficient evidence. The graph shows that Adc_lExtractInterruptInfo references_via_Adc_lGetHwUnitIndex the function Adc_lGetHwUnitIndex, and that Adc_lExtractInterruptInfo itself has_memsec ADC_@@@@_SEC_CODE_ASIL_D (ASIL D code section). However, there is no has_memsec entry for Adc_lGetHwUnitIndex, so its memory section is not specified in the provided evidence.\n\nReferenced entities: ADC_@@@@_SEC_CODE_ASIL_D; Adc_lResetData; ADC_<feature>_@@@@_SEC_VAR_CLEARED_ASIL_D_LOCAL_UNSPECIFIED; Adc_MemMap.h; Adc_k<PartitionName>_ConfigPtr",
+    "latency_ms": 22013.5,
+    "hit_at_1": true,
+    "expected": [
+      {
+        "text": "ADC_@@@@_SEC_CODE_ASIL_D",
+        "entity_id": ""
+      }
+    ]
+  },
+  {
+    "id": "mh11",
+    "question": "Which function does Adc_lResetStopPostProcessedGrp ultimately trigger through its call chain when stopping a post-processed group?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "caller: Adc_lResetStopGrp",
+      "caller: Adc_lCdspErrorEventHandler",
+      "caller: Adc_lResetStopPostProcessedGrp",
+      "caller: Adc_lPreparePostProcessedGrp",
+      "caller: Adc_lPrepareGrp"
+    ],
+    "answer": "Insufficient evidence. The graph only shows that Adc_lResetStopPostProcessedGrp is a caller of an unspecified target function (relation type: caller), which is also called by Adc_lResetStopGrp, Adc_lCdspErrorEventHandler, Adc_lPreparePostProcessedGrp, and Adc_lPrepareGrp. The actual callee’s name (the function ultimately triggered) is not provided in the evidence, so it cannot be identified.\n\nReferenced entities: Adc_lResetStopPostProcessedGrp; Adc_lStopPostProcessedGrp; Adc_lResetPostProcessedGrp; Adc_lPreparePostProcessedGrp; Adc_lResetStopGrp",
+    "latency_ms": 16281.0,
+    "hit_at_1": false,
+    "expected": [
+      {
+        "text": "Cdsp_Disable",
+        "kb_id": "662234D5-17AC-45FC-8205-675A3D332736"
+      }
+    ]
+  },
+  {
+    "id": "mh13",
+    "question": "In the AUTOSAR MCAL ADC module, when Adc_lValidateEvent calls Adc_lReportError, which function is ultimately invoked through that path?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "caller: Adc_lValidateGrpStatus",
+      "caller: Adc_lCdspErrorEventHandler",
+      "caller: Adc_lCdspResultEventHandler",
+      "caller: Adc_lDeInit",
+      "caller: Adc_lGetStreamLastPointer",
+      "caller: Adc_lInit",
+      "caller: Adc_lInitErrCheck",
+      "caller: Adc_lPreparePostProcessedGrp",
+      "caller: Adc_lPrepareRegularGrp",
+      "caller: Adc_lReadGroup"
+    ],
+    "answer": "Insufficient evidence. The knowledge graph only shows a caller relation: “caller: Adc_lValidateEvent,” indicating that function calls the target entity (Adc_lReportError). It does not provide any dependent/callee information for Adc_lReportError, so the ultimately invoked function through that path cannot be determined from this evidence.\n\nReferenced entities: Adc_lValidateCdspEvent; Adc_lValidateEvent; Adc_lValidateHwTriggerStatus; Adc_lReportError; Adc_lValidateDmaEvent",
+    "latency_ms": 10449.0,
+    "hit_at_1": false,
+    "expected": [
+      {
+        "text": "Dem_SetEventStatus",
+        "entity_id": ""
+      }
+    ]
+  },
+  {
+    "id": "mh14",
+    "question": "In the ADC driver, Adc_lValidatePartition references Adc_lReportError; which memory section contains Adc_lReportError?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "caller: Adc_lValidateGroupNotification",
+      "caller: Adc_lCdspErrorEventHandler",
+      "caller: Adc_lCdspResultEventHandler",
+      "caller: Adc_lDeInit",
+      "caller: Adc_lGetStreamLastPointer",
+      "caller: Adc_lInit",
+      "caller: Adc_lInitErrCheck",
+      "caller: Adc_lPreparePostProcessedGrp",
+      "caller: Adc_lPrepareRegularGrp",
+      "caller: Adc_lReadGroup"
+    ],
+    "answer": "Insufficient evidence. The provided knowledge graph only shows caller relationships to Adc_lReportError (function), including Adc_lValidatePartition (caller), but it does not specify any memory section (e.g., MemMap) placement for Adc_lReportError. Therefore, the memory section containing Adc_lReportError cannot be determined from this evidence.\n\nReferenced entities: Adc_lValidatePartition; Adc_MemMap.h; Adc_lReportError; ADC_@@@@_SEC_CODE_ASIL_D; ADC: Dependency on the AdcSafetyErrorDetect parameter",
+    "latency_ms": 10141.1,
+    "hit_at_1": true,
+    "expected": [
+      {
+        "text": "ADC_@@@@_SEC_CODE_ASIL_D",
+        "entity_id": ""
+      }
+    ]
+  },
+  {
+    "id": "mh15",
+    "question": "In the call chain starting at Adc_lInitTimerAtomChannel, which function is ultimately invoked through Adc_lTimerResetDelay?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "caller: Adc_lInitTimerChannel",
+      "caller: Adc_lInitTimerAtomChannel",
+      "caller: Adc_lInitTimerTomChannel"
+    ],
+    "answer": "Adc_lTimerResetDelay is the function ultimately invoked. Evidence shows Adc_lInitTimerAtomChannel is a caller of Adc_lTimerResetDelay (relation: caller); other callers are Adc_lInitTimerChannel and Adc_lInitTimerTomChannel.\n\nReferenced entities: Adc_lInitTimerChannel; Adc_lInitTimerTomChannel; Adc_lInitCheckTimerTomChannel; Adc_lInitCheckTimerAtomChannel; Adc_lInitTimerAtomChannel",
+    "latency_ms": 7677.2,
+    "hit_at_1": false,
+    "expected": [
+      {
+        "text": "MCALUTIL_GETCOREID",
+        "entity_id": ""
+      }
+    ]
+  },
+  {
+    "id": "mh17",
+    "question": "Which memory section contains the function that Adc_lGetStartupCalibStatus uses to determine the hardware unit index?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "caller: Adc_lValidateGroupNotification",
+      "caller: Adc_lInitErrCheck",
+      "caller: Adc_lValidateGrp",
+      "caller: Adc_lValidatePartition"
+    ],
+    "answer": "Insufficient evidence. The provided knowledge graph only shows callers related to the target entity — Adc_lValidateGroupNotification, Adc_lInitErrCheck, Adc_lValidateGrp, and Adc_lValidatePartition — but contains no information about memory sections. Therefore, the memory section that contains the function used by Adc_lGetStartupCalibStatus to determine the hardware unit index cannot be determined from this evidence.\n\nReferenced entities: Adc_lGetPartitionIndex; ADC_@@@@_SEC_CONST_ASIL_D_8; Adc_lResetData; Adc_lGetConfigPtr; Adc_kExecUnitToPartitionIdMap",
+    "latency_ms": 8202.3,
+    "hit_at_1": false,
+    "expected": [
+      {
+        "text": "ADC_@@@@_SEC_CODE_ASIL_D",
+        "kb_id": "90233856-EC58-4072-9DA2-4C828C79DC83_memsec"
+      }
+    ]
+  },
+  {
+    "id": "mh16",
+    "question": "In the AUTOSAR MCAL ADC driver, when Adc_lStartHwTrigger invokes Adc_lGetTimerModuleType, which memory section contains the Adc_lGetTimerModuleType function?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "caller: Adc_lDeInitTimerAtomChannel",
+      "caller: Adc_lDeInitTimerTomChannel",
+      "caller: Adc_lInitCheckTimerAtomChannel",
+      "caller: Adc_lInitCheckTimerTomChannel",
+      "caller: Adc_lInitTimerAtomChannel",
+      "caller: Adc_lInitTimerTomChannel",
+      "caller: Adc_lStartTimerAtomCh",
+      "caller: Adc_lStartTimerTomCh"
+    ],
+    "answer": "Insufficient evidence. The knowledge graph only shows the callers of Adc_lGetTimerModuleType (caller: Adc_lDeInitTimerAtomChannel, caller: Adc_lDeInitTimerTomChannel, caller: Adc_lInitCheckTimerAtomChannel, caller: Adc_lInitCheckTimerTomChannel, caller: Adc_lInitTimerAtomChannel, caller: Adc_lInitTimerTomChannel, caller: Adc_lStartTimerAtomCh, caller: Adc_lStartTimerTomCh) and contains no memory section mapping. It also does not list Adc_lStartHwTrigger as a caller. Therefore, the memory section that contains Adc_lGetTimerModuleType cannot be determined from the provided evidence.\n\nReferenced entities: ADC_<feature>_@@@@_SEC_VAR_CLEARED_ASIL_D_LOCAL_UNSPECIFIED; AdcRuntimeApiMode; ADC_<feature>_@@@@_SEC_VAR_CLEARED_ASIL_D_LOCAL_256; Adc_lGetTimerHwType; ADC_CONFIGROOT<_feature><_VariantName>_@@@@_SEC_CONFIG_DATA_POSTBUILD_ASIL_D_UNSPECIFIED",
+    "latency_ms": 10401.6,
+    "hit_at_1": false,
+    "expected": [
+      {
+        "text": "ADC_@@@@_SEC_CODE_ASIL_D",
+        "entity_id": ""
+      }
+    ]
+  },
+  {
+    "id": "mh12",
+    "question": "In the AUTOSAR MCAL ADC driver, when Adc_lInitTimerChannel invokes Adc_lGetTimerModuleType, which memory section is Adc_lGetTimerModuleType placed in?",
+    "question_type": "hop",
+    "cypher_tier": "none",
+    "evidence": [
+      "No results found."
+    ],
+    "answer": "Insufficient evidence. The provided knowledge graph returns no results and contains no caller: or dependent: entries for Adc_lGetTimerModuleType or Adc_lInitTimerChannel, so the memory section placement of Adc_lGetTimerModuleType cannot be determined from this evidence.\n\nReferenced entities: ADC_<feature>_@@@@_SEC_VAR_CLEARED_ASIL_D_LOCAL_UNSPECIFIED; ADC_<feature>_@@@@_SEC_VAR_CLEARED_ASIL_D_LOCAL_256; ADC_<feature>_@@@@_SEC_VAR_CLEARED_ASIL_D_LOCAL_32; ADC_<feature>_@@@@_SEC_VAR_CLEARED_ASIL_D_LOCAL_8; ADC_<feature>_@@@@_SEC_CONST_ASIL_D_32",
+    "latency_ms": 42936.8,
+    "hit_at_1": false,
+    "expected": [
+      {
+        "text": "ADC_@@@@_SEC_CODE_ASIL_D",
+        "entity_id": ""
+      }
+    ]
+  },
+  {
+    "id": "mh18",
+    "question": "What is the rationale for the dependency that AdcPostProcessingConfig introduces on another configuration container?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "has_rationale: Dependency on AdcPostProcessingConfig container | The post-processed result of an AdcGroup configured with post-processing is based on multiple ADC inputs. The conversion",
+      "has_rationale: Dependency on AdcOnChipMonitoringConfig container node | The on-chip monitoring channels monitor the signals internal to the micro-controller. Hence, connecting external multipl"
+    ],
+    "answer": "has_rationale: Dependency on AdcPostProcessingConfig container — The post-processed result of an AdcGroup configured with post-processing is based on multiple ADC inputs, so the conversion depends on several sources. Therefore, AdcPostProcessingConfig introduces a dependency to the configuration container that coordinates those multiple inputs to produce the post-processed result.\n\nReferenced entities: ADC: Dependency on AdcPostProcessingConfig container; ADC: Dependency on AdcOnChipMonitoringConfig container node; Dependency on AdcPostProcessingConfig container and AdcHwResultRegister parameter; Dependency on AdcPostProcessingConfig container",
+    "latency_ms": 16781.4,
+    "hit_at_1": true,
+    "expected": [
+      {
+        "text": "Dependency on AdcOnChipMonitoringConfig container node",
+        "kb_id": "1FD0600F-A351-4970-A017-3240EDD6DA87"
+      }
+    ]
+  },
+  {
+    "id": "mh21",
+    "question": "In which memory section is the function ultimately called by Adc_lStartEruCh through its runtime protection exit placed?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "caller: Adc_lStartRegularGrp",
+      "dependent: ADC:The reentrancy of the function",
+      "caller: Adc_lStartHwTrigger"
+    ],
+    "answer": "Insufficient evidence. The provided graph only lists callers Adc_lStartRegularGrp and Adc_lStartHwTrigger and a dependent “ADC:The reentrancy of the function,” with no mention of Adc_lStartEruCh or any memory section information. Therefore, the memory section where the ultimately called function (via runtime protection exit) is placed cannot be determined from this evidence.\n\nReferenced entities: Adc_lResetData; Adc_lStartDmaChannel; ADC: Concurrent access protection for data and registers modified at runtime; Adc_lDeInit; Adc_Data.c",
+    "latency_ms": 8498.3,
+    "hit_at_1": false,
+    "expected": [
+      {
+        "text": "0B6410E0_memsec",
+        "kb_id": "0B6410E0-CE2F-47E6-9F94-75CF12AF51D3_memsec"
+      }
+    ]
+  },
+  {
+    "id": "mh20",
+    "question": "When Dma_GetEvents accesses its data structure, which function does that structure in turn reference through SchM_Enter_Dma_ChannelConfigUpdateRP?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "caller: Adc_lUpdateDmaSingleAccessGrpState"
+    ],
+    "answer": "caller: Adc_lUpdateDmaSingleAccessGrpState.\n\nBased on the available evidence, the only function identified as calling or referencing Dma_GetEvents is Adc_lUpdateDmaSingleAccessGrpState (relation type: caller). There is no evidence provided linking SchM_Enter_Dma_ChannelConfigUpdateRP or indicating any further function referenced through that mechanism.\n\nReferenced entities: Dma_GetEvents; Dma_EventsType; SchM_Enter_Dma_ChannelConfigUpdateRP[x]; DMA_@@@@_SEC_CONST_ASIL_D_32; SchM_Exit_Dma_ChannelConfigUpdateRP[x]",
+    "latency_ms": 12463.4,
+    "hit_at_1": true,
+    "expected": [
+      {
+        "text": "SchM_Enter_Dma_ChannelConfigUpdateRP[x]",
+        "kb_id": "81CFB71F-BA46-46DF-868D-29228A5FE686"
+      }
+    ]
+  },
+  {
+    "id": "mh23",
+    "question": "Adc_lSetupDmaTcsLinkedList calls Adc_lGetGrpBufferMode; in which memory section is the Adc_lGetGrpBufferMode function located?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "caller: Adc_lSetupDmaTcsLinkedList",
+      "caller: Adc_lValidResultEventHandler"
+    ],
+    "answer": "Insufficient evidence. The knowledge graph only shows caller relations for the function Adc_lGetGrpBufferMode: it is called by the functions Adc_lSetupDmaTcsLinkedList and Adc_lValidResultEventHandler (relation type: caller). No memory section (e.g., code/data segment) information is provided in the evidence, so the location of Adc_lGetGrpBufferMode cannot be determined from this data.\n\nReferenced entities: Adc_lResetData; Adc_lGetStreamLastPointer; Adc_lGetGrpBufferMode; Adc_lSetupDmaTcsLinkedList; Adc_lReadGroup",
+    "latency_ms": 7678.8,
+    "hit_at_1": false,
+    "expected": [
+      {
+        "text": "ADC_@@@@_SEC_CODE_ASIL_D",
+        "entity_id": ""
+      }
+    ]
+  },
+  {
+    "id": "mh19",
+    "question": "Which header files are ultimately required by Adc_Data.h through its dependency on another header?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "has_dependencies: Adc_MemMap.h | File (static) containing the memory section definitions used by the ADC driver",
+      "has_dependencies: Adc_PBcfg.h | Header file (generated) containing declaration of the post-build configuration data structures",
+      "has_dependencies: Adc_Cfg.h | Header file (generated) containing constants, pre-processor macros and AdcGroup symbolic names",
+      "has_dependencies: Std_Types.h | Standard type declaration file as defined by AUTOSAR. It is independent of compiler or platform.",
+      "(reverse) has_headers: (unnamed)",
+      "_name: Adc.h | display: Adc.h | _description: Header file (static) defining prototypes of data structures, APIs and interrupt handlers | _fqn: AURIX_3G/AURIX_3G_MCAL/Product/Adc/Architecture/Static view/File structure/C file structure",
+      "has_dependencies: IfxDma_bf.h | SFR header file for DMA",
+      "has_dependencies: IfxAdc_reg.h | SFR header file for Adc",
+      "has_dependencies: IfxScu_bf.h | SFR header file for SCU",
+      "has_dependencies: IfxScu_reg.h | SFR header file for SCU"
+    ],
+    "answer": "Insufficient evidence: the graph shows no has_dependencies edge for Adc_Data.h, so its downstream includes cannot be confirmed. The only internal chain present is Adc_Local.h has_dependencies Adc.h, and Adc.h has_dependencies the following headers: Adc_MemMap.h (File, static), Adc_PBcfg.h (Header file, generated), Adc_Cfg.h (Header file, generated), Std_Types.h (Standard type declaration file), IfxDma_bf.h (SFR header for DMA), IfxAdc_reg.h (SFR header for Adc), IfxScu_bf.h (SFR header for SCU), IfxScu_reg.h (SFR header for SCU), IfxDma_regdef.h (SFR header for DMA), Cdsp.h (Header file, static), IfxEgtm_bf.h (SFR header for Egtm), and IfxAdc_bf.h (SFR header for Adc).\n\nReferenced entities: Adc.h; Adc_Local.h; Adc_Data.h; Adc_Cfg.h; Adc_MemMap.h",
+    "latency_ms": 33623.7,
+    "hit_at_1": true,
+    "expected": [
+      {
+        "text": "Adc_Cfg.h",
+        "kb_id": "E0525B6D-A2D0-4DB9-AD6B-BEAE5C1D6FCE"
+      },
+      {
+        "text": "Adc_PBcfg.h",
+        "kb_id": "5FC84A36-1647-4AC5-808E-9F9C701E41C1"
+      },
+      {
+        "text": "Adc_MemMap.h",
+        "kb_id": "37748051-6EE3-4713-A929-15FE090C4A8E"
+      },
+      {
+        "text": "Std_Types.h",
+        "kb_id": "9B86C499-F591-4D3C-8A6C-5ED8FCAD72A1"
+      }
+    ]
+  },
+  {
+    "id": "mh25",
+    "question": "When Adc_lDeInit calls Adc_lTmadcStateChkWithDelay in the AUTOSAR MCAL ADC driver, which memory section contains Adc_lTmadcStateChkWithDelay?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "caller: Adc_lDeInit",
+      "caller: Adc_lInit"
+    ],
+    "answer": "Insufficient evidence. The knowledge graph only shows “caller” relations indicating that Adc_lDeInit and Adc_lInit call Adc_lTmadcStateChkWithDelay. It does not provide any memory section information for Adc_lTmadcStateChkWithDelay, so the containing memory section cannot be determined from this evidence.\n\nReferenced entities: Adc_MemMap.h; Adc_lDeInit; Adc_Data.h; Adc_Data.c; ADC_<feature>_@@@@_SEC_VAR_CLEARED_ASIL_D_LOCAL_UNSPECIFIED",
+    "latency_ms": 8399.0,
+    "hit_at_1": false,
+    "expected": [
+      {
+        "text": "ADC_@@@@_SEC_CODE_ASIL_D",
+        "entity_id": ""
+      }
+    ]
+  },
+  {
+    "id": "mh22",
+    "question": "In the ADC MCAL, when Adc_lValidatePartition reports an error through Adc_lReportError, which function is ultimately called?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "caller: Adc_lCdspErrorEventHandler",
+      "caller: Adc_lCdspResultEventHandler",
+      "caller: Adc_lDeInit",
+      "caller: Adc_lGetStreamLastPointer",
+      "caller: Adc_lInit",
+      "caller: Adc_lInitErrCheck",
+      "caller: Adc_lPreparePostProcessedGrp",
+      "caller: Adc_lPrepareRegularGrp",
+      "caller: Adc_lReadGroup",
+      "caller: Adc_lResetCdspCores"
+    ],
+    "answer": "Adc_lReportError. The knowledge graph shows “caller: Adc_lValidatePartition,” meaning Adc_lValidatePartition calls the target entity, which here is Adc_lReportError. Thus, when Adc_lValidatePartition reports an error, it ultimately invokes Adc_lReportError.\n\nReferenced entities: Adc_lReportError; Adc_lValidatePartition; Adc_lValidateHwTriggerStatus; Adc_lValidateGrpStatus; Adc_lValidateDmaEvent",
+    "latency_ms": 20380.2,
+    "hit_at_1": false,
+    "expected": [
+      {
+        "text": "Dem_SetEventStatus",
+        "entity_id": ""
+      }
+    ]
+  },
+  {
+    "id": "mh27",
+    "question": "From Adc_lInitTimerChannel, what function is ultimately called through Adc_lInitTimerAtomChannel in the call chain?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "caller: Adc_lInitTimerChannel"
+    ],
+    "answer": "Insufficient evidence. The only knowledge-graph relation provided is “caller: Adc_lInitTimerChannel,” which merely shows a caller relation but does not include Adc_lInitTimerAtomChannel or any downstream callees. No dependent entries or additional caller links are given to identify the ultimate function reached through Adc_lInitTimerAtomChannel. Therefore, the final function in that call chain cannot be determined from the provided evidence.\n\nReferenced entities: Adc_lInitTimerChannel; Adc_lInitTimerTomChannel; Adc_lInitTimerAtomChannel; Adc_lDeInitTimerChannel; Adc_lInitCheckTimerAtomChannel",
+    "latency_ms": 10445.0,
+    "hit_at_1": false,
+    "expected": [
+      {
+        "text": "Gtm_GetBaseAddrAgc",
+        "entity_id": ""
+      }
+    ]
+  },
+  {
+    "id": "mh26",
+    "question": "In which memory section is the base address retrieval function, used by Adc_lStartTimerAtomCh, placed?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "has_memsec: ADC_@@@@_SEC_CODE_ASIL_D",
+      "references_via_ElementGuid: Adc_<PartitionName>HwUnit<HwUnitId>GrpData | The global data array holds set of AdcGroup data for the AdcHwUnit. A global array is needed to access AdcGroup-specific",
+      "references_via_ElementGuid: GrpState | Current state of the AdcGroup",
+      "references_via_ElementGuid: NotifCapability | Current notification capability of the AdcGroup",
+      "references_via_ElementGuid: Adc_k<PartitionName>Data | The constant global data structure variable holds the data associated to partition-specific resources of the ADC driver.",
+      "references_via_ElementGuid: HwUnitGroupMapPtr | Pointer to the map that contains the reference to the runtime data of AdcHwUnit, AdcGroup, and the Dma TCS' associated t",
+      "references_via_ElementGuid: Adc_k<PartitionName>_HwUnitGroupMapData | The global constant data array holds pointers to the data structure variables for the AdcHwUnits configured for a partit",
+      "references_via_ElementGuid: GrpDataPtr | Pointer to set of data for the AdcGroup belonging to the TMADC kernel corresponding to the AdcHwUnit",
+      "references_via_Adc_lGetHwUnitIndex: Adc_lGetHwUnitIndex | The local function extracts AdcHwUnit index from HwUnitIdMap.",
+      "has_memsec: DMA_@@@@_SEC_CODE_ASIL_D"
+    ],
+    "answer": "DMA_@@@@_SEC_CODE_ASIL_D. \nEvidence: the base-address retrieval API McalUtil_GetGlobalAddress (references_via_McalUtil_GetGlobalAddress) is placed in the DMA_@@@@_SEC_CODE_ASIL_D memory section (has_memsec), indicating an ASIL D code section.\n\nReferenced entities: Adc_lResetData; Dma_lGetGlobalAddress; ADC_@@@@_SEC_CODE_ASIL_D; ADC_<feature>_@@@@_SEC_VAR_CLEARED_ASIL_D_LOCAL_UNSPECIFIED; DestAddr",
+    "latency_ms": 14544.0,
+    "hit_at_1": false,
+    "expected": [
+      {
+        "text": "C844D9A2_memsec",
+        "kb_id": "C844D9A2-AC98-4B74-8160-46C221B08F08_memsec"
+      }
+    ]
+  },
+  {
+    "id": "mh24",
+    "question": "In the call chain originating from Adc_lValidateGrpStatus and proceeding through Adc_lValidateGrpResourceStatus, which function is ultimately invoked?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "caller: Adc_lGetStreamLastPointer",
+      "caller: Adc_lPreparePostProcessedGrp",
+      "caller: Adc_lPrepareRegularGrp",
+      "caller: Adc_lReadGroup",
+      "caller: Adc_lResetStopPostProcessedGrp",
+      "caller: Adc_lResetStopRegularGrp",
+      "caller: Adc_lValidateGrpStatus"
+    ],
+    "answer": "Adc_lValidateGrpResourceStatus is the ultimately invoked function. Evidence shows a caller relation where Adc_lValidateGrpStatus (function) calls the target entity, and additional callers (functions) include Adc_lGetStreamLastPointer, Adc_lPreparePostProcessedGrp, Adc_lPrepareRegularGrp, Adc_lReadGroup, Adc_lResetStopPostProcessedGrp, and Adc_lResetStopRegularGrp, all referencing the same target function.\n\nReferenced entities: Adc_lValidateCdspEvent; Adc_lValidateGrpStatus; Adc_lValidateEvent; Adc_lValidateDmaEvent; Adc_lPreparePostProcessedGrpResources",
+    "latency_ms": 27442.6,
+    "hit_at_1": false,
+    "expected": [
+      {
+        "text": "ActiveChMask",
+        "entity_id": ""
+      }
+    ]
+  },
+  {
+    "id": "mh28",
+    "question": "Adc_lInitCheckTimerTomChannel calls Adc_lGetTimerHwType; which memory section contains Adc_lGetTimerHwType?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "caller: Adc_lDeInitTimerAtomChannel",
+      "caller: Adc_lDeInitTimerTomChannel",
+      "caller: Adc_lInitCheckTimerAtomChannel",
+      "caller: Adc_lInitCheckTimerTomChannel",
+      "caller: Adc_lInitTimerAtomChannel",
+      "caller: Adc_lInitTimerTomChannel",
+      "caller: Adc_lStartTimerAtomCh",
+      "caller: Adc_lStartTimerTomCh"
+    ],
+    "answer": "Insufficient evidence. The provided knowledge graph only shows that Adc_lInitCheckTimerTomChannel (caller) invokes Adc_lGetTimerHwType (along with other callers like Adc_lDeInitTimerTomChannel, Adc_lInitTimerTomChannel, Adc_lStartTimerTomCh, etc.), but it does not specify any memory section mapping. Therefore, the memory section containing Adc_lGetTimerHwType cannot be determined from the given evidence.\n\nReferenced entities: Adc_lGetTimerHwType; ADC_@@@@_SEC_CODE_ASIL_D; Adc_<PartitionName>ActiveTimerGCChMask; ADC<_feature><_VariantName>_@@@@_SEC_CONFIG_DATA_POSTBUILD_ASIL_D_8; Adc_lInitCheckTimerTomChannel",
+    "latency_ms": 11643.5,
+    "hit_at_1": true,
+    "expected": [
+      {
+        "text": "ADC_@@@@_SEC_CODE_ASIL_D",
+        "entity_id": ""
+      }
+    ]
+  },
+  {
+    "id": "mh29",
+    "question": "In which memory section is the function ultimately called by Adc_lUpdateDmaSingleAccessGrpState to clear DMA channel status placed?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "caller: Adc_lStartRegularGrp",
+      "caller: Adc_lPrepareRegularGrpResources",
+      "caller: Adc_lResetRegularGrp",
+      "caller: Adc_lValidateDmaChannelStatus",
+      "caller: Adc_lValidateDmaEvent",
+      "caller: Adc_lValidateGrpStatus"
+    ],
+    "answer": "Insufficient evidence. The provided knowledge graph only shows that the target entity is called by Adc_lStartRegularGrp, Adc_lPrepareRegularGrpResources, Adc_lResetRegularGrp, Adc_lValidateDmaChannelStatus, Adc_lValidateDmaEvent, and Adc_lValidateGrpStatus (relation type: caller). It does not identify the function ultimately called by Adc_lUpdateDmaSingleAccessGrpState to clear DMA status, nor does it provide any memory section placement information. Therefore, the memory section cannot be determined from the given evidence.\n\nReferenced entities: Adc_lValidateDmaEvent; ADC_<feature>_@@@@_SEC_VAR_CLEARED_ASIL_D_LOCAL_32; Adc_lStartDmaChannel; ActiveDmaChMapPtr; ADC: Maps to identify AdcGroup associated with DMA channel at runtime",
+    "latency_ms": 9777.7,
+    "hit_at_1": false,
+    "expected": [
+      {
+        "text": "DMA_@@@@_SEC_CODE_ASIL_D",
+        "kb_id": "F9D8532F-50D4-462A-8406-0B29521EAB24_memsec"
+      }
+    ]
+  },
+  {
+    "id": "mh31",
+    "question": "Which memory section stores the function Adc_lGetTimerModuleId that is called by Adc_lInitCheckTimerTomChannel?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "caller: Adc_lDeInitTimerAtomChannel",
+      "caller: Adc_lDeInitTimerTomChannel",
+      "caller: Adc_lInitCheckTimerAtomChannel",
+      "caller: Adc_lInitCheckTimerTomChannel",
+      "caller: Adc_lInitTimerAtomChannel",
+      "caller: Adc_lInitTimerTomChannel"
+    ],
+    "answer": "Insufficient evidence. The knowledge graph only shows “caller” relations for Adc_lGetTimerModuleId (including Adc_lInitCheckTimerTomChannel, Adc_lInitCheckTimerAtomChannel, Adc_lInitTimerTomChannel, Adc_lInitTimerAtomChannel, Adc_lDeInitTimerTomChannel, Adc_lDeInitTimerAtomChannel) and provides no memory section or MemMap information. Therefore, the memory section that stores Adc_lGetTimerModuleId cannot be determined from the provided evidence.\n\nReferenced entities: Adc_<PartitionName>ActiveTimerGCChMask; ADC_<feature>_@@@@_SEC_VAR_CLEARED_ASIL_D_LOCAL_8; Adc_k<Adc_PartitionName>TimerGCChMask; ADC<_feature><_VariantName>_@@@@_SEC_CONFIG_DATA_POSTBUILD_ASIL_D_8; Adc_lResetData",
+    "latency_ms": 10301.0,
+    "hit_at_1": false,
+    "expected": [
+      {
+        "text": "ADC_@@@@_SEC_CODE_ASIL_D",
+        "entity_id": ""
+      }
+    ]
+  },
+  {
+    "id": "mh30",
+    "question": "From Adc_lInitErrCheck, which function is ultimately invoked through Adc_lReportError?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "caller: Adc_lCdspErrorEventHandler",
+      "caller: Adc_lCdspResultEventHandler",
+      "caller: Adc_lDeInit",
+      "caller: Adc_lGetStreamLastPointer",
+      "caller: Adc_lInit",
+      "caller: Adc_lInitErrCheck",
+      "caller: Adc_lPreparePostProcessedGrp",
+      "caller: Adc_lPrepareRegularGrp",
+      "caller: Adc_lReadGroup",
+      "caller: Adc_lResetCdspCores"
+    ],
+    "answer": "Adc_lInitErrCheck is listed as a caller of the target entity, Adc_lReportError. Therefore, from Adc_lInitErrCheck, the function ultimately invoked is Adc_lReportError (relation type: caller). The evidence does not show any further callee beyond Adc_lReportError, so no additional invocation (e.g., DET/DEM) can be confirmed from the provided data.\n\nReferenced entities: Adc_lReportError; Adc_lInitErrCheck; Adc_lInit; ADC: Dependency on the AdcSafetyErrorDetect parameter; Adc_lValidateHwTriggerStatus",
+    "latency_ms": 22016.1,
+    "hit_at_1": false,
+    "expected": [
+      {
+        "text": "Det_ReportError",
+        "entity_id": ""
+      }
+    ]
+  },
+  {
+    "id": "mh33",
+    "question": "In the call chain starting at Adc_lInitTimerChannel, which function is ultimately invoked through Adc_lInitTimerTomChannel?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "caller: Adc_lInitTimerChannel"
+    ],
+    "answer": "Insufficient evidence. The only provided relation is “caller: Adc_lInitTimerChannel,” which shows Adc_lInitTimerChannel calls the (unspecified) target entity. There is no knowledge graph entry mentioning Adc_lInitTimerTomChannel or any “dependent:”/additional “caller:” that would identify the ultimately invoked function. Without those relations, the function invoked through Adc_lInitTimerTomChannel cannot be determined.\n\nReferenced entities: Adc_lInitTimerChannel; Adc_lInitTimerTomChannel; Adc_lInitTimerAtomChannel; Adc_lDeInitTimerChannel; Adc_lInitCheckTimerTomChannel",
+    "latency_ms": 12562.2,
+    "hit_at_1": false,
+    "expected": [
+      {
+        "text": "Gtm_GetBaseAddrTom",
+        "entity_id": ""
+      }
+    ]
+  },
+  {
+    "id": "mh34",
+    "question": "In the AUTOSAR MCAL ADC driver, which memory section contains the Adc_lGetTimerGCId function that Adc_lInitTimerTomChannel invokes?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "caller: Adc_lGetStreamLastPointer",
+      "caller: Adc_lReadGroup",
+      "caller: Adc_lInitCheckTimerTomChannel",
+      "caller: Adc_lInitTimerTomChannel",
+      "caller: Adc_lStartTimerTomCh"
+    ],
+    "answer": "Insufficient evidence. The provided knowledge graph only shows callers of Adc_lGetTimerGCId — including Adc_lInitTimerTomChannel (caller relation) — but does not specify any memory section for Adc_lGetTimerGCId. Therefore, the memory section containing this function cannot be determined from the given evidence.\n\nReferenced entities: Adc_lInit; Adc_lExtractRuntimeInfo; ADC_<feature>_@@@@_SEC_VAR_CLEARED_ASIL_D_LOCAL_UNSPECIFIED; ADC_<feature>_@@@@_SEC_VAR_CLEARED_ASIL_D_LOCAL_256; Adc_Bswmd.arxml",
+    "latency_ms": 11618.8,
+    "hit_at_1": false,
+    "expected": [
+      {
+        "text": "ADC_@@@@_SEC_CODE_ASIL_D",
+        "entity_id": ""
+      }
+    ]
+  },
+  {
+    "id": "mh32",
+    "question": "What is the reasoning behind the maximum number of AdcCdspFilterChainConfig containers allowed in the ADC configuration?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "has_rationale: Upper multiplicity of the AdcCdspFilterChainConfig container | The upper multiplicity of the AdcCdspFilterChainConfig container is chosen to optimize the software while also providing",
+      "has_rationale: Dependency on AdcOnChipMonitoringConfig container node | The on-chip monitoring channels monitor the signals internal to the micro-controller. Hence, connecting external multipl",
+      "has_rationale: Dependency on AdcPostProcessingConfig container | The post-processed result of an AdcGroup configured with post-processing is based on multiple ADC inputs. The conversion"
+    ],
+    "answer": "Per has_rationale: Upper multiplicity of the AdcCdspFilterChainConfig container, the maximum number is chosen to optimize the software while still accommodating dependent features. This reflects has_rationale: Dependency on AdcOnChipMonitoringConfig container node, where on-chip monitoring channels measure signals internal to the micro-controller, limiting the need for numerous distinct filter-chain configurations. It also reflects has_rationale: Dependency on AdcPostProcessingConfig container, since post-processing of an AdcGroup is based on multiple ADC inputs, so the filter-chain multiplicity is aligned with that multi-input processing capability.\n\nReferenced entities: ADC: Upper multiplicity of the AdcCdspFilterChainConfig container; ADC: Dependency on AdcOnChipMonitoringConfig container node; ADC: Dependency on AdcPostProcessingConfig container; Upper multiplicity of the AdcCdspFilterChainConfig container; AdcCdspFilterChainConfig",
+    "latency_ms": 31277.9,
+    "hit_at_1": true,
+    "expected": [
+      {
+        "text": "Upper multiplicity of the AdcCdspFilterChainConfig container",
+        "kb_id": "9230E00E-7497-4C71-9482-7DD69C4E6BA9"
+      }
+    ]
+  },
+  {
+    "id": "mh35",
+    "question": "Starting from Adc_lInitTimerChannel, which function is ultimately invoked through Adc_lInitTimerAtomChannel?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "caller: Adc_lInitTimerChannel"
+    ],
+    "answer": "Insufficient evidence. The only provided relation is caller: Adc_lInitTimerChannel, which indicates Adc_lInitTimerChannel calls the target function (likely Adc_lInitTimerAtomChannel). However, there are no dependent or additional caller entries showing what Adc_lInitTimerAtomChannel invokes next, so the ultimately invoked function cannot be determined from this evidence.\n\nReferenced entities: Adc_lInitTimerChannel; Adc_lInitTimerAtomChannel; Adc_lInitTimerTomChannel; Adc_lInitCheckTimerAtomChannel; Adc_lInit",
+    "latency_ms": 13412.6,
+    "hit_at_1": false,
+    "expected": [
+      {
+        "text": "MCALUTIL_COUNTLEADINGZEROS",
+        "entity_id": ""
+      }
+    ]
+  },
+  {
+    "id": "mh36",
+    "question": "Which memory section contains the referenced function Adc_lUnLockProtRuntime that Adc_lStartEruCh calls?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "caller: Adc_lStartEruCh",
+      "caller: Adc_lDeInitEruCh",
+      "caller: Adc_lStartHwTrigger",
+      "caller: Adc_lStartRegularGrp"
+    ],
+    "answer": "Insufficient evidence. The provided knowledge graph only shows caller relationships to Adc_lUnLockProtRuntime (called by Adc_lStartEruCh, Adc_lDeInitEruCh, Adc_lStartHwTrigger, and Adc_lStartRegularGrp) and does not specify any memory section placement. Therefore, the memory section containing Adc_lUnLockProtRuntime cannot be determined from this evidence.\n\nReferenced entities: Adc_lUnLockProtRuntime; Adc_lResetData; Adc_lUnLockProt; Adc_lStartDmaChannel; Adc_Data.h",
+    "latency_ms": 8757.1,
+    "hit_at_1": false,
+    "expected": [
+      {
+        "text": "ADC_@@@@_SEC_CODE_ASIL_D",
+        "entity_id": ""
+      }
+    ]
+  },
+  {
+    "id": "mh37",
+    "question": "When Adc_lValidResultEventHandler stops a regular group via its associated function, where is the code for that stop operation located in memory?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "has_memsec: ADC_@@@@_SEC_CODE_ASIL_D",
+      "has_dsInfo: (unnamed)",
+      "has_desDec: ADC: Ignoring first sample of monitoring AdcChannels | For monitoring AdcGroups, the first sample of each AdcChannel associated with the AdcGroup is ignored.",
+      "has_desDec: ADC: Retriggering software-triggered one-shot monitoring AdcGroups | Software-triggered one-shot monitoring AdcGroup is retriggered after availability of results triggered by the initial so",
+      "has_details: (unnamed)",
+      "references_via_ElementGuid: Adc_<PartitionName>HwUnit<HwUnitId>GrpData | The global data array holds set of AdcGroup data for the AdcHwUnit. A global array is needed to access AdcGroup-specific",
+      "references_via_ElementGuid: GrpState | Current state of the AdcGroup",
+      "references_via_ElementGuid: CurrSampCount | Number of streaming samples currently available for the AdcGroup",
+      "references_via_ElementGuid: NotifCapability | Current notification capability of the AdcGroup",
+      "references_via_Adc_lUpdateResultBuffer: Adc_lUpdateResultBuffer | The local function copies the conversion results of the AdcChannels, associated to the requested AdcGroup, from the corr"
+    ],
+    "answer": "The stop operation is implemented by the local function Adc_lStopRegularGrp (relation: references_via_Adc_lStopRegularGrp) and resides in the ASIL D code memory section identified by has_memsec: ADC_@@@@_SEC_CODE_ASIL_D. Therefore, when Adc_lValidResultEventHandler invokes this stop, it executes from the ADC_@@@@_SEC_CODE_ASIL_D section (ASIL D).\n\nReferenced entities: Adc_ValidResultEventHandler; Adc_lValidResultEventHandler; Limited functionality for implicitly-stopped AdcGroups; Adc_lResetStopRegularGrp; Adc_lResetStopPostProcessedGrp",
+    "latency_ms": 12517.8,
+    "hit_at_1": true,
+    "expected": [
+      {
+        "text": "ADC_@@@@_SEC_CODE_ASIL_D",
+        "kb_id": "5FE56DA0-BEEA-4723-963E-DB332AC1C369_memsec"
+      }
+    ]
+  },
+  {
+    "id": "mh38",
+    "question": "From Adc_lInit in the AUTOSAR MCAL ADC driver, which function is ultimately invoked through Adc_lReportError to report the diagnostic error?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "caller: Adc_lCdspErrorEventHandler",
+      "caller: Adc_lCdspResultEventHandler",
+      "caller: Adc_lDeInit",
+      "caller: Adc_lGetStreamLastPointer",
+      "caller: Adc_lInit",
+      "caller: Adc_lInitErrCheck",
+      "caller: Adc_lPreparePostProcessedGrp",
+      "caller: Adc_lPrepareRegularGrp",
+      "caller: Adc_lReadGroup",
+      "caller: Adc_lResetCdspCores"
+    ],
+    "answer": "Insufficient evidence. The knowledge graph shows that Adc_lInit is a caller of the target entity Adc_lReportError (relation type: caller: Adc_lInit), but it does not list what Adc_lReportError calls internally. Therefore, the “ultimate” diagnostic reporting function (e.g., DET/DEM) invoked by Adc_lReportError cannot be determined from the provided evidence.\n\nReferenced entities: Adc_lReportError; Safety error reporting; DET; Adc_lInitErrCheck",
+    "latency_ms": 13416.2,
+    "hit_at_1": false,
+    "expected": [
+      {
+        "text": "Det_ReportError",
+        "entity_id": ""
+      }
+    ]
+  },
+  {
+    "id": "mh39",
+    "question": "In the AUTOSAR MCAL ADC driver, which memory section contains Adc_lGetConfigPtr, the function that Adc_lValidatePartition references?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "caller: Adc_lValidateGroupNotification",
+      "caller: Adc_lInitErrCheck",
+      "caller: Adc_lValidateGrp",
+      "caller: Adc_lValidatePartition"
+    ],
+    "answer": "Insufficient evidence. The knowledge graph only shows that the function Adc_lGetConfigPtr (function) is referenced by the callers (relation type: caller) Adc_lValidateGroupNotification, Adc_lInitErrCheck, Adc_lValidateGrp, and Adc_lValidatePartition. However, no memory section information (e.g., code/const sections) is provided for Adc_lGetConfigPtr. Therefore, the memory section containing Adc_lGetConfigPtr cannot be determined from the given evidence.\n\nReferenced entities: Adc_lValidatePartition; Adc_MemMap.h; Adc_Data.h; Adc_Bswmd.arxml; Adc_Data.c",
+    "latency_ms": 13029.6,
+    "hit_at_1": false,
+    "expected": [
+      {
+        "text": "ADC_@@@@_SEC_CODE_ASIL_D",
+        "entity_id": ""
+      }
+    ]
+  },
+  {
+    "id": "mh40",
+    "question": "Which timer channel start function is ultimately called when Adc_lStartRegularGrp initiates a hardware-triggered group?",
+    "question_type": "hop",
+    "cypher_tier": "T1/T2/T3",
+    "evidence": [
+      "caller: Adc_lStartPostProcessedGrp",
+      "caller: Adc_lStartRegularGrp",
+      "caller: Adc_lPreparePostProcessedGrpResources",
+      "caller: Adc_lPrepareRegularGrpResources",
+      "caller: Adc_lPreparePostProcessedGrp",
+      "caller: Adc_lPrepareRegularGrp",
+      "caller: Adc_lValidateGrpStatus"
+    ],
+    "answer": "Insufficient evidence. The knowledge graph only shows that the target timer-channel start function (callee) is called by the following functions (caller relation): Adc_lStartRegularGrp, Adc_lStartPostProcessedGrp, Adc_lPrepareRegularGrpResources, Adc_lPreparePostProcessedGrpResources, Adc_lPrepareRegularGrp, Adc_lPreparePostProcessedGrp, and Adc_lValidateGrpStatus. It does not provide the actual name of the timer channel start function ultimately invoked by Adc_lStartRegularGrp for a hardware-triggered group.\n\nReferenced entities: Adc_lStartHwTrigger; Adc_lPrepareHwTrig; AdcTimerTriggerConfig; AdcGroupHwTriggerDelay; Adc_lValidateHwTriggerStatus",
+    "latency_ms": 15963.1,
+    "hit_at_1": false,
+    "expected": [
+      {
+        "text": "Adc_lStartTimerAtomCh",
+        "kb_id": "200C941D-15AF-4D88-9161-9084322C079B"
+      }
+    ]
+  }
+]
